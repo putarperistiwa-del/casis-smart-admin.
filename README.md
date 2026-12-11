@@ -20,6 +20,8 @@ Platform persiapan seleksi Polri untuk jalur AKPOL, BINTARA, TAMTAMA, dan SIPSS.
 Frontend diarahkan ke proyek Supabase CASIS SMART menggunakan Project URL dan **publishable key**. Publishable key memang digunakan di browser. Jangan pernah memasukkan `service_role` atau secret key ke file frontend.
 
 ## Publikasi web
+Website aktif: https://putarperistiwa-del.github.io/casis-smart-admin./
+
 1. Buka Settings → Pages pada repository GitHub.
 2. Atur Build and deployment → Source menjadi **GitHub Actions**.
 3. Buka tab Actions dan jalankan workflow **Deploy CASIS SMART to GitHub Pages** jika belum berjalan otomatis.
