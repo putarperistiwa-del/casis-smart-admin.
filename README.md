@@ -3,7 +3,8 @@
 Platform persiapan seleksi Polri untuk jalur AKPOL, BINTARA, TAMTAMA, dan SIPSS.
 
 ## Halaman aplikasi
-- Panel admin: `index.html`
+- Halaman depan: `index.html`
+- Panel admin: `admin.html`
 - Ruang peserta: `peserta.html`
 
 ## Teknologi
