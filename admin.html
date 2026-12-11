@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1426">
-<title>CASIS SMART — Admin</title>
+<title>BINTARA SMART — Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#0b1426;--panel:#14213a;--panel2:#101d33;--gold:#d8b45a;--muted:#a9b4c7;--line:#263650;--white:#f5f7fb;--green:#9de0b0;--red:#ff9b9b}
@@ -17,11 +17,11 @@
 <div class="card row"><div><h2 style="margin:0">Dashboard Admin</h2><div class="muted" id="who"></div></div><button class="secondary" id="logout">Keluar</button></div>
 <nav class="nav" id="nav"><button data-tab="tracks" class="active">Jalur seleksi</button><button data-tab="categories">Kategori</button><button data-tab="modules">Materi belajar</button><button data-tab="questions">Bank soal</button></nav>
 <div id="page"></div><div id="globalMsg" class="msg"></div>
-</section><p class="foot">CASIS SMART · Admin Web · Pengelola simulasi: <a href="./admin-simulasi.html">admin-simulasi.html</a>. Gunakan data dan norma seleksi yang telah diverifikasi.</p>
+</section><p class="foot">BINTARA SMART · Admin Web · Pengelola simulasi: <a href="./admin-simulasi.html">admin-simulasi.html</a>. Gunakan data dan norma seleksi yang telah diverifikasi.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id);let db=null,admin=null,tab='tracks',tracks=[],categories=[],modules=[],questions=[],editing=null;
-// Konfigurasi publik Supabase CASIS SMART. Hanya publishable key; tidak ada service_role key.
+// Konfigurasi publik Supabase BINTARA SMART. Hanya publishable key; tidak ada service_role key.
 const CASIS_SUPABASE_URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
 const CASIS_SUPABASE_KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
 if(localStorage.getItem('casis_url')!==CASIS_SUPABASE_URL)localStorage.setItem('casis_url',CASIS_SUPABASE_URL);
@@ -35,7 +35,7 @@ $('signin').onclick=async()=>{msg('loginMsg','Memeriksa akun...');const {data,er
 async function verifyAdmin(user){const {data:p,error}=await db.from('users').select('role,is_active,full_name').eq('id',user.id).single();if(error||!p||!p.is_active||!['super_admin','admin_materi'].includes(p.role)){await db.auth.signOut();show('login');msg('loginMsg','Akun tidak memiliki hak akses admin aktif.','bad');return;}admin=p;$('who').textContent=(p.full_name||user.email)+' · '+p.role;$('signed').textContent='Admin aktif';show('dashboard');await loadAll();render();}
 $('logout').onclick=async()=>{await db.auth.signOut();admin=null;$('signed').textContent='';show('login');};
 $('nav').onclick=e=>{const b=e.target.closest('button[data-tab]');if(!b)return;tab=b.dataset.tab;editing=null;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));render();};
-async function loadAll(){msg('globalMsg','Memuat data...');const [t,c,m,q]=await Promise.all([db.from('selection_tracks').select('*').order('name'),db.from('learning_categories').select('*').order('sort_order'),db.from('study_modules').select('*').order('sort_order'),db.from('questions').select('id,track_id,category_id,subcategory,question_type,prompt,options,explanation,difficulty,is_active,source_label,source_year').order('created_at',{ascending:false}).limit(100)]);for(const [r,n] of [[t,'jalur'],[c,'kategori'],[m,'materi'],[q,'soal']])if(r.error){msg('globalMsg','Gagal memuat '+n+': '+r.error.message,'bad');return;}tracks=t.data||[];categories=c.data||[];modules=m.data||[];questions=q.data||[];msg('globalMsg','Data berhasil dimuat.');}
+async function loadAll(){msg('globalMsg','Memuat data...');const [t,c,m,q]=await Promise.all([db.from('selection_tracks').select('*').eq('id','BINTARA').order('name'),db.from('learning_categories').select('*').order('sort_order'),db.from('study_modules').select('*').order('sort_order'),db.from('questions').select('id,track_id,category_id,subcategory,question_type,prompt,options,explanation,difficulty,is_active,source_label,source_year').order('created_at',{ascending:false}).limit(100)]);for(const [r,n] of [[t,'jalur'],[c,'kategori'],[m,'materi'],[q,'soal']])if(r.error){msg('globalMsg','Gagal memuat '+n+': '+r.error.message,'bad');return;}tracks=t.data||[];categories=c.data||[];modules=m.data||[];questions=q.data||[];msg('globalMsg','Data berhasil dimuat.');}
 function trackOptions(value=''){return '<option value="">Semua jalur / tidak ditentukan</option>'+tracks.map(t=>'<option value="'+esc(t.id)+'" '+(value===t.id?'selected':'')+'>'+esc(t.name)+'</option>').join('');}
 function categoryOptions(value=''){return '<option value="">Tanpa kategori</option>'+categories.map(c=>'<option value="'+esc(c.id)+'" '+(value===c.id?'selected':'')+'>'+esc(c.name)+'</option>').join('');}
 function render(){const p=$('page');if(tab==='tracks'){p.innerHTML='<div class="card"><h2>Jalur seleksi</h2><p class="muted">Empat jalur yang tersedia dalam database. ID jalur merupakan kode tetap sehingga dikelola secara terbatas.</p><div class="grid">'+tracks.map(t=>'<article class="tile"><h3>'+esc(t.name)+'</h3><p>'+esc(t.description||'Belum ada deskripsi')+'</p><span class="tag">'+(t.is_active?'Aktif':'Nonaktif')+'</span> <span class="tag">Norma '+esc(t.norm_year)+' · '+esc(t.norm_version)+'</span></article>').join('')+'</div></div>';return;}
