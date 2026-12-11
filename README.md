@@ -5,25 +5,35 @@ Platform persiapan seleksi Polri untuk jalur AKPOL, BINTARA, TAMTAMA, dan SIPSS.
 ## Halaman aplikasi
 - Halaman depan: `index.html`
 - Panel admin: `admin.html`
-- Ruang peserta: `peserta.html`
-- Simulasi peserta: `simulasi.html`
 - Pengelola simulasi admin: `admin-simulasi.html`
+- Ruang peserta: `peserta.html`
+- Pengerjaan simulasi: `simulasi.html`
 
 ## Teknologi
 - HTML, CSS, JavaScript
 - Supabase Auth dan PostgreSQL
 - Supabase Row Level Security (RLS)
 - Supabase JavaScript SDK v2
+- GitHub Actions dan GitHub Pages
 
 ## Konfigurasi
-Aplikasi sudah diarahkan ke proyek Supabase CASIS SMART menggunakan Project URL dan **publishable key**. Publishable key memang digunakan di browser; jangan pernah memasukkan `service_role` atau secret key ke file frontend.
+Frontend diarahkan ke proyek Supabase CASIS SMART menggunakan Project URL dan **publishable key**. Publishable key memang digunakan di browser. Jangan pernah memasukkan `service_role` atau secret key ke file frontend.
 
-## Pengembangan
-1. Tambahkan materi dan kategori melalui panel admin.
-2. Tambahkan dan uji bank soal.
-3. Bangun alur simulasi, penilaian sisi server, riwayat dan dashboard progres.
-4. Uji autentikasi, hak akses peserta/admin, dan RLS dengan akun terpisah.
-5. Publikasikan melalui GitHub Pages setelah deployment diaktifkan.
+## Publikasi web
+1. Buka Settings → Pages pada repository GitHub.
+2. Atur Build and deployment → Source menjadi **GitHub Actions**.
+3. Buka tab Actions dan jalankan workflow **Deploy CASIS SMART to GitHub Pages** jika belum berjalan otomatis.
+4. Tunggu workflow berstatus sukses; gunakan URL Pages yang ditampilkan GitHub.
 
-## Status
-Tahap MVP: landing page, autentikasi peserta/admin, pengelolaan kategori/materi/bank soal, pengelola simulasi, halaman pengerjaan simulasi, dan penilaian dasar sisi database telah dibuat. Konten soal/materi belum diisi. Deployment GitHub Pages dan pengujian langsung di browser masih perlu diverifikasi sebelum siap produksi.
+## Fitur MVP yang sudah dibuat
+- Landing page dengan pemisahan akses peserta dan admin.
+- Registrasi/login peserta dan login admin.
+- Pengelolaan kategori, materi, dan bank soal.
+- Pengelolaan simulasi dan tahap/daftar soal.
+- Halaman pengerjaan simulasi dengan timer.
+- Penilaian dasar di database dan penyimpanan hasil percobaan.
+- Pelacakan progres baca materi.
+- Kunci jawaban disimpan di schema privat dengan RLS admin-only; tidak disajikan melalui tabel soal publik.
+
+## Status dan batasan
+MVP frontend dan struktur backend telah dibuat, dan skrip JavaScript telah lolos pemeriksaan sintaks. Namun, belum ada materi, kategori, soal, atau simulasi yang diisi. Uji login, CRUD melalui browser, uji peserta vs admin, dan deployment Pages masih perlu dilakukan. Penilaian simulasi saat ini menggunakan pencocokan jawaban JSON secara tepat (exact match), belum mendukung skema bobot parsial atau norma resmi. Aplikasi belum siap produksi sebelum pengujian tersebut selesai.
