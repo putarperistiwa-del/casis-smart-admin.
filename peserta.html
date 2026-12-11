@@ -27,7 +27,7 @@ select{width:100%;background:#0d192d;color:white;border:1px solid var(--line);ma
 </style>
 </head>
 <body><main class="wrap">
-<header class="top"><div class="brand">CASIS <span>SMART</span></div><div class="actions"><a href="./simulasi.html" style="color:var(--gold);margin-right:12px">Simulasi tes</a><a href="./" style="color:var(--gold);margin-right:12px">Beranda</a></div><div id="userbar" class="hidden"><span id="userlabel" class="muted"></span> <button id="logout" class="secondary">Keluar</button></div></header>
+<header class="top"><div class="brand">BINTARA <span>SMART</span></div><div class="actions"><a href="./simulasi.html" style="color:var(--gold);margin-right:12px">Simulasi tes</a><a href="./" style="color:var(--gold);margin-right:12px">Beranda</a></div><div id="userbar" class="hidden"><span id="userlabel" class="muted"></span> <button id="logout" class="secondary">Keluar</button></div></header>
 <section id="config" class="card auth hidden"><h2>Hubungkan BINTARA SMART</h2><p class="muted">Masukkan Project URL dan Publishable Key Supabase. Jangan gunakan Secret key atau service_role key.</p><label>Project URL<input id="projectUrl" class="field" placeholder="https://project-ref.supabase.co"></label><label>Publishable Key<input id="publishableKey" class="field" placeholder="sb_publishable_..."></label><button id="saveConfig" class="full">Simpan koneksi di perangkat ini</button><div id="configMsg" class="notice"></div></section>
 <section id="auth" class="card auth hidden"><div class="pill">PERSIAPAN SELEKSI POLRI</div><h1>Belajar lebih terarah. Berlatih lebih terukur.</h1><p class="muted">Masuk atau buat akun untuk mengakses materi dan latihan BINTARA SMART.</p>
 <div id="loginFields"><label>Email<input id="email" type="email" class="field" autocomplete="username"></label><label>Password<input id="password" type="password" class="field" autocomplete="current-password"></label><button id="loginBtn" class="full">Masuk</button><button id="resetBtn" class="link full">Lupa password?</button><button id="showSignup" class="link full">Belum punya akun? Daftar</button></div>
@@ -54,10 +54,10 @@ select{width:100%;background:#0d192d;color:white;border:1px solid var(--line);ma
 <script>
 const $=id=>document.getElementById(id);let db=null;let currentUser=null;let tracks=[];let activeModuleId=null;
 // Konfigurasi publik Supabase BINTARA SMART. Hanya publishable key; tidak ada service_role key.
-const CASIS_SUPABASE_URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
-const CASIS_SUPABASE_KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
-if(localStorage.getItem('bintara_url')!==CASIS_SUPABASE_URL)localStorage.setItem('bintara_url',CASIS_SUPABASE_URL);
-if(localStorage.getItem('bintara_key')!==CASIS_SUPABASE_KEY)localStorage.setItem('bintara_key',CASIS_SUPABASE_KEY);
+const BINTARA_SUPABASE_URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
+const BINTARA_SUPABASE_KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
+if(localStorage.getItem('bintara_url')!==BINTARA_SUPABASE_URL)localStorage.setItem('bintara_url',BINTARA_SUPABASE_URL);
+if(localStorage.getItem('bintara_key')!==BINTARA_SUPABASE_KEY)localStorage.setItem('bintara_key',BINTARA_SUPABASE_KEY);
 function show(id){['config','auth','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
 function connect(){const url=localStorage.getItem('bintara_url'),key=localStorage.getItem('bintara_key');if(!url||!key){show('config');return false;}db=window.supabase.createClient(url,key);return true;}
 function setMsg(id,msg,ok=false){$(id).textContent=msg;$(id).className=ok?'notice success':'notice';}
