@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1426"><title>CASIS SMART — Simulasi</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1426"><title>BINTARA SMART — Simulasi</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#0b1426;--panel:#14213a;--panel2:#101d33;--line:#263650;--gold:#d8b45a;--muted:#a9b4c7;--white:#f5f7fb;--green:#9de0b0;--red:#ff9b9b}
@@ -7,7 +7,7 @@
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand">CASIS <span>SMART</span> · Simulasi</div><div class="actions"><a href="./peserta.html" style="color:var(--gold)">Ruang peserta</a><a href="./" style="color:var(--gold)">Beranda</a></div></header>
 <section id="loading" class="card">Memeriksa sesi peserta...</section>
-<section id="login" class="card hidden"><h2>Masuk untuk simulasi</h2><p class="muted">Gunakan akun peserta CASIS SMART yang sudah terdaftar.</p><label>Email<input id="email" class="field" type="email" autocomplete="username"></label><label>Password<input id="password" class="field" type="password" autocomplete="current-password"></label><button id="loginBtn">Masuk</button><p id="loginMsg" class="notice"></p></section>
+<section id="login" class="card hidden"><h2>Masuk untuk simulasi</h2><p class="muted">Gunakan akun peserta BINTARA SMART yang sudah terdaftar.</p><label>Email<input id="email" class="field" type="email" autocomplete="username"></label><label>Password<input id="password" class="field" type="password" autocomplete="current-password"></label><button id="loginBtn">Masuk</button><p id="loginMsg" class="notice"></p></section>
 <section id="home" class="hidden"><div class="card"><div class="row"><div><h2>Daftar simulasi</h2><p id="welcome" class="muted"></p></div><button class="secondary" id="logout">Keluar</button></div><label>Jalur seleksi<select id="track" class="field"></select></label><p id="homeMsg" class="notice"></p></div><div id="simList" class="grid"></div></section>
 <section id="test" class="hidden"><div class="card"><div class="row"><div><h2 id="testTitle"></h2><p id="testDesc" class="muted"></p></div><div class="timer" id="timer">--:--</div></div><p class="muted">Pilih satu jawaban untuk setiap soal. Jawaban dinilai setelah tombol kirim ditekan.</p><div id="questions"></div><div class="actions"><button id="submitBtn">Kirim jawaban dan lihat nilai</button><button class="secondary" id="cancelBtn">Batalkan tampilan</button></div><p id="testMsg" class="notice"></p></div></section>
 <section id="result" class="hidden"><div class="card"><h2>Hasil simulasi</h2><div id="resultBody"></div><button id="backBtn">Kembali ke daftar simulasi</button></div></section>
@@ -25,7 +25,7 @@ async function boot(){const {data:{session}}=await db.auth.getSession();if(!sess
 async function loadHome(){
  const {data:p,error}=await db.from('users').select('full_name,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single();
  if(error||!p||p.role!=='peserta'||!p.is_active){show('login');msg('loginMsg','Akun ini tidak memiliki akses peserta aktif.','bad');return;}
- profile=p;const [t,s]=await Promise.all([db.from('selection_tracks').select('id,name').eq('is_active',true).order('name'),db.from('chained_simulations').select('id,track_id,title,description,simulation_type,access_tier,duration_seconds,norm_year,norm_version').eq('is_published',true).order('created_at',{ascending:false})]);
+ profile=p;const [t,s]=await Promise.all([db.from('selection_tracks').select('id,name').eq('id','BINTARA').eq('is_active',true).order('name'),db.from('chained_simulations').select('id,track_id,title,description,simulation_type,access_tier,duration_seconds,norm_year,norm_version').eq('is_published',true).order('created_at',{ascending:false})]);
  if(t.error||s.error){show('home');msg('homeMsg','Gagal memuat data: '+(t.error||s.error).message);return;}
  tracks=t.data||[];simulations=s.data||[];$('track').innerHTML=tracks.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
  if(p.selected_track_id&&tracks.some(x=>x.id===p.selected_track_id))$('track').value=p.selected_track_id;
@@ -33,7 +33,7 @@ async function loadHome(){
  $('track').onchange=async()=>{await db.from('users').update({selected_track_id:$('track').value}).eq('id',user.id);renderSimulations();};
  renderSimulations();show('home');
 }
-function renderSimulations(){const track=$('track').value;const list=simulations.filter(s=>s.track_id===track);$('simList').innerHTML=list.length?list.map(s=>'<article class="tile"><span class="pill">'+esc(s.simulation_type)+' · '+esc(s.access_tier)+'</span><h3>'+esc(s.title)+'</h3><p class="muted">'+esc(s.description||'Simulasi latihan CASIS SMART')+'</p><small>'+esc(s.duration_seconds?Math.ceil(s.duration_seconds/60)+' menit':'Tanpa batas waktu')+' · Norma '+esc(s.norm_year)+' / '+esc(s.norm_version)+'</small><p><button data-start="'+s.id+'">Mulai simulasi</button></p></article>').join(''):'<div class="card">Belum ada simulasi yang diterbitkan untuk jalur ini. Admin perlu membuat simulasi dan menambahkan soal terlebih dahulu.</div>';}
+function renderSimulations(){const track=$('track').value;const list=simulations.filter(s=>s.track_id===track);$('simList').innerHTML=list.length?list.map(s=>'<article class="tile"><span class="pill">'+esc(s.simulation_type)+' · '+esc(s.access_tier)+'</span><h3>'+esc(s.title)+'</h3><p class="muted">'+esc(s.description||'Simulasi latihan BINTARA SMART')+'</p><small>'+esc(s.duration_seconds?Math.ceil(s.duration_seconds/60)+' menit':'Tanpa batas waktu')+' · Norma '+esc(s.norm_year)+' / '+esc(s.norm_version)+'</small><p><button data-start="'+s.id+'">Mulai simulasi</button></p></article>').join(''):'<div class="card">Belum ada simulasi yang diterbitkan untuk jalur ini. Admin perlu membuat simulasi dan menambahkan soal terlebih dahulu.</div>';}
 $('simList').onclick=async e=>{const b=e.target.closest('[data-start]');if(!b)return;await startSimulation(b.dataset.start);};
 async function startSimulation(id){
  msg('homeMsg','Menyiapkan simulasi...');
@@ -69,7 +69,7 @@ async function submitAttempt(auto=false){
  for(const q of activeQuestions){if(!(q.id in answers))continue;const elapsed=Math.max(0,Date.now()-(questionStarted[q.id]||Date.now()));const {error}=await db.from('simulation_answers').insert({attempt_id:activeAttempt,question_id:q.id,answer_payload:answers[q.id],response_time_ms:elapsed});if(error){msg('testMsg','Gagal menyimpan jawaban: '+error.message,'bad');$('submitBtn').disabled=false;return;}}
  const {data,error}=await db.rpc('submit_simulation_attempt',{p_attempt_id:activeAttempt});
  if(error){msg('testMsg','Gagal menilai simulasi: '+error.message,'bad');$('submitBtn').disabled=false;return;}
- $('resultBody').innerHTML='<p class="timer">Nilai: '+esc(data.score)+'</p><div class="grid"><div class="tile"><b>'+esc(data.correct)+'</b><p class="muted">Benar</p></div><div class="tile"><b>'+esc(data.incorrect)+'</b><p class="muted">Salah</p></div><div class="tile"><b>'+esc(data.unanswered)+'</b><p class="muted">Tidak dijawab</p></div><div class="tile"><b>'+esc(data.total_questions)+'</b><p class="muted">Total soal</p></div></div><p class="muted">Nilai dihitung dari jumlah jawaban benar dibandingkan jumlah soal. Ini merupakan penilaian latihan CASIS SMART, bukan nilai resmi seleksi Polri.</p>';
+ $('resultBody').innerHTML='<p class="timer">Nilai: '+esc(data.score)+'</p><div class="grid"><div class="tile"><b>'+esc(data.correct)+'</b><p class="muted">Benar</p></div><div class="tile"><b>'+esc(data.incorrect)+'</b><p class="muted">Salah</p></div><div class="tile"><b>'+esc(data.unanswered)+'</b><p class="muted">Tidak dijawab</p></div><div class="tile"><b>'+esc(data.total_questions)+'</b><p class="muted">Total soal</p></div></div><p class="muted">Nilai dihitung dari jumlah jawaban benar dibandingkan jumlah soal. Ini merupakan penilaian latihan BINTARA SMART, bukan nilai resmi seleksi Polri.</p>';
  $('submitBtn').disabled=false;activeAttempt=null;show('result');
 }
 $('submitBtn').onclick=()=>submitAttempt(false);
