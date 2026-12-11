@@ -58,10 +58,42 @@ async function startSimulation(id){
  if(seconds)timerHandle=setInterval(()=>{const left=Math.ceil((deadline-Date.now())/1000);$('timer').textContent=fmt(left);if(left<=0){clearInterval(timerHandle);submitAttempt(true);}},500);
 }
 function renderQuestion(q,i){
- let opts=Array.isArray(q.options)?q.options:[];
- return '<div class="question"><h3>'+(i+1)+'. '+esc(q.prompt)+'</h3>'+opts.map((o,j)=>{const val=o&&typeof o==='object'?(o.value??o.id??j):o;const label=o&&typeof o==='object'?(o.label??o.text??o.value??'Pilihan '+(j+1)):o;return '<label class="option"><input type="radio" name="q_'+q.id+'" value="'+esc(JSON.stringify(val))+'"><span>'+esc(String(label))+'</span></label>';}).join('')+'</div>';
+ const opts=Array.isArray(q.options)?q.options:[];
+ const type=q.question_type||'multiple_choice';
+ const choices=opts.map((o,j)=>{
+  const val=o&&typeof o==='object'?(o.value??o.id??j):o;
+  const label=o&&typeof o==='object'?(o.label??o.text??o.value??'Pilihan '+(j+1)):o;
+  const encoded=esc(JSON.stringify(val));
+  if(type==='multi_select')return '<label class="option"><input type="checkbox" data-multi-question="'+q.id+'" value="'+encoded+'"><span>'+esc(String(label))+'</span></label>';
+  return '<label class="option"><input type="radio" name="q_'+q.id+'" value="'+encoded+'"><span>'+esc(String(label))+'</span></label>';
+ }).join('');
+ let control=choices;
+ if(type==='numeric'||type==='text'){
+  const inputType=type==='numeric'?'number':'text';
+  control='<label class="answer-field"><span>'+(type==='numeric'?'Masukkan angka':'Masukkan jawaban')+'</span><input class="field" type="'+inputType+'" '+(type==='numeric'?'step="any"':'maxlength="500"')+' data-scalar-question="'+q.id+'" autocomplete="off"></label>';
+ }
+ return '<div class="question" data-question="'+q.id+'"><h3>'+(i+1)+'. '+esc(q.prompt)+'</h3>'+control+'</div>';
 }
-$('questions').onchange=e=>{const input=e.target;if(input.type!=='radio')return;const id=input.name.slice(2);try{answers[id]=JSON.parse(input.value);}catch{answers[id]=input.value;}};
+$('questions').onchange=e=>{
+ const input=e.target;
+ if(input.type==='radio'&&input.name.startsWith('q_')){
+  const id=input.name.slice(2);
+  try{answers[id]=JSON.parse(input.value);}catch{answers[id]=input.value;}
+  return;
+ }
+ if(input.dataset.multiQuestion){
+  const id=input.dataset.multiQuestion;
+  const selected=[...input.closest('.question').querySelectorAll('input[data-multi-question]:checked')];
+  answers[id]=selected.map(x=>{try{return JSON.parse(x.value);}catch{return x.value;}});
+  if(!answers[id].length)delete answers[id];
+  return;
+ }
+ if(input.dataset.scalarQuestion){
+  const id=input.dataset.scalarQuestion;
+  if(input.value.trim()===''){delete answers[id];return;}
+  answers[id]=input.type==='number'?Number(input.value):input.value.trim();
+ }
+};
 async function submitAttempt(auto=false){
  if(!activeAttempt)return;
  $('submitBtn').disabled=true;msg('testMsg',auto?'Waktu habis. Mengirim jawaban...':'Mengirim jawaban...');
