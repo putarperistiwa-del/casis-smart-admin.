@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b31">
+<title>CASIS SMART — Ruang Belajar</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0b1426;--panel:#14213a;--panel2:#101d33;--gold:#d8b45a;--muted:#a9b4c7;--line:#263650;--white:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:20px}.brand{font-weight:850;font-size:22px;letter-spacing:.4px}.brand span{color:var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+.auth{max-width:460px;margin:8vh auto}.muted,small{color:var(--muted)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(25px,5vw,38px);line-height:1.12}h2{font-size:21px}
+.field{display:block;width:100%;padding:13px;margin:7px 0 14px;border:1px solid var(--line);border-radius:10px;background:#0d192d;color:white;font-size:16px}
+button,select{border:0;border-radius:10px;padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer}
+button{background:var(--gold);color:#171717}button.secondary{background:#263650;color:white}button:disabled{opacity:.55;cursor:wait}
+.full{width:100%}.link{background:transparent;color:var(--gold);padding:12px 0}.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{background:var(--panel2);border:1px solid var(--line);padding:17px;border-radius:13px}
+.tile h3{margin:0 0 8px;font-size:17px}.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:5px 10px;color:var(--gold);font-size:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notice{color:#ffd27a;white-space:pre-wrap;margin-top:12px}.success{color:#9de0b0}
+select{width:100%;background:#0d192d;color:white;border:1px solid var(--line);margin:8px 0 14px}
+.module{margin-top:10px}.module p{color:var(--muted);margin:7px 0}.empty{color:var(--muted);padding:20px;text-align:center}
+@media(max-width:560px){.wrap{padding:14px}.card{padding:16px}.top button{width:100%}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">CASIS <span>SMART</span></div><div id="userbar" class="hidden"><span id="userlabel" class="muted"></span> <button id="logout" class="secondary">Keluar</button></div></header>
+<section id="config" class="card auth hidden"><h2>Hubungkan CASIS SMART</h2><p class="muted">Masukkan Project URL dan Publishable Key Supabase. Jangan gunakan Secret key atau service_role key.</p><label>Project URL<input id="projectUrl" class="field" placeholder="https://project-ref.supabase.co"></label><label>Publishable Key<input id="publishableKey" class="field" placeholder="sb_publishable_..."></label><button id="saveConfig" class="full">Simpan koneksi di perangkat ini</button><div id="configMsg" class="notice"></div></section>
+<section id="auth" class="card auth hidden"><div class="pill">PERSIAPAN SELEKSI POLRI</div><h1>Belajar lebih terarah. Berlatih lebih terukur.</h1><p class="muted">Masuk atau buat akun untuk mengakses materi dan latihan CASIS SMART.</p>
+<div id="loginFields"><label>Email<input id="email" type="email" class="field" autocomplete="username"></label><label>Password<input id="password" type="password" class="field" autocomplete="current-password"></label><button id="loginBtn" class="full">Masuk</button><button id="showSignup" class="link full">Belum punya akun? Daftar</button></div>
+<div id="signupFields" class="hidden"><label>Nama lengkap<input id="fullName" class="field" autocomplete="name"></label><label>Email<input id="newEmail" type="email" class="field" autocomplete="email"></label><label>Password<input id="newPassword" type="password" class="field" minlength="8" autocomplete="new-password"></label><button id="signupBtn" class="full">Buat akun peserta</button><button id="showLogin" class="link full">Sudah punya akun? Masuk</button></div><div id="authMsg" class="notice"></div></section>
+<section id="app" class="hidden">
+<div class="card"><div class="pill">DASHBOARD PESERTA</div><h1 id="greeting">Selamat datang</h1><p class="muted">Pilih jalur seleksi untuk menampilkan materi persiapan yang sesuai.</p><label for="trackSelect">Jalur seleksi</label><select id="trackSelect"><option value="">Memuat jalur seleksi...</option></select><div id="trackMsg" class="notice"></div></div>
+<div class="row"><h2>Materi belajar</h2><span id="moduleCount" class="muted"></span></div><div id="modules" class="grid"><div class="empty">Pilih jalur seleksi untuk melihat materi.</div></div>
+<div class="card"><h2>Latihan dan simulasi</h2><p class="muted">Bank soal, CAT, psikotes, dan kecermatan akan diaktifkan setelah materi dan aturan penilaian diverifikasi.</p><div class="grid"><div class="tile"><h3>Bank Soal</h3><small>Latihan per kategori dan pembahasan</small></div><div class="tile"><h3>Simulasi CAT</h3><small>Ujian dengan batas waktu</small></div><div class="tile"><h3>Psikotes & Kecermatan</h3><small>Latihan kemampuan dan ketelitian</small></div></div></div>
+</section><footer class="muted" style="font-size:12px;padding:20px 0">CASIS SMART · Platform persiapan seleksi · Informasi materi mengikuti ketentuan resmi yang berlaku.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let db=null;let currentUser=null;let tracks=[];
+function show(id){['config','auth','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+function connect(){const url=localStorage.getItem('casis_url'),key=localStorage.getItem('casis_key');if(!url||!key){show('config');return false;}db=window.supabase.createClient(url,key);return true;}
+function setMsg(id,msg,ok=false){$(id).textContent=msg;$(id).className=ok?'notice success':'notice';}
+$('saveConfig').onclick=()=>{const u=$('projectUrl').value.trim().replace(/\/$/,''),k=$('publishableKey').value.trim();if(!u.startsWith('https://')||!k.startsWith('sb_publishable_')){setMsg('configMsg','Project URL atau Publishable Key tidak valid.');return;}localStorage.setItem('casis_url',u);localStorage.setItem('casis_key',k);boot();};
+$('showSignup').onclick=()=>{$('loginFields').classList.add('hidden');$('signupFields').classList.remove('hidden');setMsg('authMsg','');};
+$('showLogin').onclick=()=>{$('signupFields').classList.add('hidden');$('loginFields').classList.remove('hidden');setMsg('authMsg','');};
+$('signupBtn').onclick=async()=>{const name=$('fullName').value.trim(),email=$('newEmail').value.trim(),password=$('newPassword').value;if(!name||!email||password.length<8){setMsg('authMsg','Isi nama, email, dan password minimal 8 karakter.');return;} $('signupBtn').disabled=true;setMsg('authMsg','Membuat akun...');const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});$('signupBtn').disabled=false;if(error){setMsg('authMsg',error.message);return;}if(data.session){const {error:pe}=await db.from('users').upsert({id:data.user.id,full_name:name,role:'peserta'},{onConflict:'id'});if(pe){setMsg('authMsg','Akun dibuat, tetapi profil peserta belum tersimpan: '+pe.message);return;}await enter(data.user);}else{setMsg('authMsg','Pendaftaran diterima. Periksa email untuk konfirmasi, lalu masuk. Jika konfirmasi email dinonaktifkan, silakan masuk sekarang.',true);$('showLogin').click();}};
+$('loginBtn').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||!password){setMsg('authMsg','Masukkan email dan password.');return;}$('loginBtn').disabled=true;setMsg('authMsg','Memeriksa akun...');const {data,error}=await db.auth.signInWithPassword({email,password});$('loginBtn').disabled=false;if(error){setMsg('authMsg',error.message);return;}await enter(data.user);};
+async function enter(user){currentUser=user;const {data:profile,error}=await db.from('users').select('full_name,selected_track_id,is_active,role').eq('id',user.id).maybeSingle();if(error){setMsg('authMsg','Login berhasil, tetapi profil belum dapat dibaca: '+error.message);return;}if(!profile){setMsg('authMsg','Akun berhasil masuk tetapi profil peserta belum tersedia. Hubungi admin.');return;}if(profile.is_active===false){await db.auth.signOut();setMsg('authMsg','Akun dinonaktifkan. Hubungi admin.');return;}if(profile.role!=='peserta'){setMsg('authMsg','Akun ini bukan akun peserta. Gunakan halaman admin.');await db.auth.signOut();return;}$('userlabel').textContent=profile.full_name||user.email;$('greeting').textContent='Halo, '+(profile.full_name||'Peserta');$('userbar').classList.remove('hidden');show('app');await loadTracks(profile.selected_track_id);}
+async function loadTracks(selected){const {data,error}=await db.from('selection_tracks').select('id,name,description,is_active').eq('is_active',true).order('name');if(error){setMsg('trackMsg','Tidak dapat memuat jalur seleksi: '+error.message);return;}tracks=data||[];$('trackSelect').innerHTML='<option value="">Pilih jalur seleksi</option>'+tracks.map(t=>'<option value="'+t.id+'">'+t.name+'</option>').join('');if(selected&&tracks.some(t=>t.id===selected))$('trackSelect').value=selected;if($('trackSelect').value)await loadModules($('trackSelect').value);}
+$('trackSelect').onchange=async()=>{const id=$('trackSelect').value;if(!id)return;const {error}=await db.from('users').update({selected_track_id:id}).eq('id',currentUser.id);if(error){setMsg('trackMsg','Jalur belum tersimpan: '+error.message);return;}setMsg('trackMsg','Jalur seleksi tersimpan.',true);await loadModules(id);};
+async function loadModules(track){$('modules').innerHTML='<div class="empty">Memuat materi...</div>';const {data,error}=await db.from('study_modules').select('id,title,summary,estimated_minutes,access_tier,slug').eq('track_id',track).eq('is_published',true).order('sort_order');if(error){$('modules').innerHTML='<div class="empty">Materi belum dapat dimuat: '+error.message+'</div>';$('moduleCount').textContent='';return;}const list=data||[];$('moduleCount').textContent=list.length+' modul';if(!list.length){$('modules').innerHTML='<div class="empty">Belum ada materi yang dipublikasikan untuk jalur ini. Admin dapat menambahkannya melalui panel admin.</div>';return;}$('modules').innerHTML=list.map(m=>'<article class="tile module"><span class="pill">'+(m.access_tier||'GRATIS')+'</span><h3>'+escapeHtml(m.title)+'</h3><p>'+escapeHtml(m.summary||'Materi persiapan seleksi Polri.')+'</p><small>Estimasi '+m.estimated_minutes+' menit</small></article>').join('');}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('logout').onclick=async()=>{await db.auth.signOut();currentUser=null;$('userbar').classList.add('hidden');show('auth');};
+async function boot(){if(!connect())return;const {data:{session}}=await db.auth.getSession();if(session){await enter(session.user);}else{show('auth');}}
+boot();
+</script></body></html>
