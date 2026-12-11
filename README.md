@@ -1,6 +1,6 @@
-# CASIS SMART
+# BINTARA SMART
 
-Platform persiapan seleksi Polri untuk jalur AKPOL, BINTARA, TAMTAMA, dan SIPSS.
+Platform persiapan seleksi Bintara Polri PTU berkemampuan SPKT.
 
 ## Halaman aplikasi
 - Halaman depan: `index.html`
@@ -17,14 +17,14 @@ Platform persiapan seleksi Polri untuk jalur AKPOL, BINTARA, TAMTAMA, dan SIPSS.
 - GitHub Actions dan GitHub Pages
 
 ## Konfigurasi
-Frontend diarahkan ke proyek Supabase CASIS SMART menggunakan Project URL dan **publishable key**. Publishable key memang digunakan di browser. Jangan pernah memasukkan `service_role` atau secret key ke file frontend.
+Frontend diarahkan ke proyek Supabase BINTARA SMART menggunakan Project URL dan **publishable key**. Publishable key memang digunakan di browser. Jangan pernah memasukkan `service_role` atau secret key ke file frontend.
 
 ## Publikasi web
 Website aktif: https://putarperistiwa-del.github.io/casis-smart-admin./
 
 1. Buka Settings → Pages pada repository GitHub.
 2. Atur Build and deployment → Source menjadi **GitHub Actions**.
-3. Buka tab Actions dan jalankan workflow **Deploy CASIS SMART to GitHub Pages** jika belum berjalan otomatis.
+3. Buka tab Actions dan jalankan workflow **Deploy BINTARA SMART to GitHub Pages** jika belum berjalan otomatis.
 4. Tunggu workflow berstatus sukses; gunakan URL Pages yang ditampilkan GitHub.
 
 ## Fitur MVP yang sudah dibuat
