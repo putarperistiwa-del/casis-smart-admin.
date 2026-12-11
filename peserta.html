@@ -40,6 +40,11 @@ select{width:100%;background:#0d192d;color:white;border:1px solid var(--line);ma
 </main>
 <script>
 const $=id=>document.getElementById(id);let db=null;let currentUser=null;let tracks=[];
+// Konfigurasi publik Supabase CASIS SMART. Hanya publishable key; tidak ada service_role key.
+const CASIS_SUPABASE_URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
+const CASIS_SUPABASE_KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
+if(!localStorage.getItem('casis_url'))localStorage.setItem('casis_url',CASIS_SUPABASE_URL);
+if(!localStorage.getItem('casis_key'))localStorage.setItem('casis_key',CASIS_SUPABASE_KEY);
 function show(id){['config','auth','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
 function connect(){const url=localStorage.getItem('casis_url'),key=localStorage.getItem('casis_key');if(!url||!key){show('config');return false;}db=window.supabase.createClient(url,key);return true;}
 function setMsg(id,msg,ok=false){$(id).textContent=msg;$(id).className=ok?'notice success':'notice';}
