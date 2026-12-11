@@ -25,7 +25,7 @@ async function boot(){const {data:{session}}=await db.auth.getSession();if(!sess
 async function loadHome(){
  const {data:p,error}=await db.from('users').select('full_name,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single();
  if(error||!p||p.role!=='peserta'||!p.is_active){show('login');msg('loginMsg','Akun ini tidak memiliki akses peserta aktif.','bad');return;}
- profile=p;const [t,s]=await Promise.all([db.from('selection_tracks').select('id,name').eq('id','BINTARA').eq('is_active',true).order('name'),db.from('chained_simulations').select('id,track_id,title,description,simulation_type,access_tier,duration_seconds,norm_year,norm_version').eq('is_published',true).order('created_at',{ascending:false})]);
+ profile=p;const [t,s]=await Promise.all([db.from('selection_tracks').select('id,name').eq('id','BINTARA').eq('is_active',true).order('name'),db.from('chained_simulations').select('id,track_id,title,description,simulation_type,access_tier,duration_seconds,norm_year,norm_version').eq('track_id','BINTARA').eq('is_published',true).order('created_at',{ascending:false})]);
  if(t.error||s.error){show('home');msg('homeMsg','Gagal memuat data: '+(t.error||s.error).message);return;}
  tracks=t.data||[];simulations=s.data||[];$('track').innerHTML=tracks.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
  if(p.selected_track_id&&tracks.some(x=>x.id===p.selected_track_id))$('track').value=p.selected_track_id;
