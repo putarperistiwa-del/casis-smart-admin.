@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -22,6 +22,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Validate inline JavaScript
+        run: node .github/scripts/check-inline-js.mjs
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
