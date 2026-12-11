@@ -40,4 +40,13 @@ Website aktif: https://putarperistiwa-del.github.io/casis-smart-admin./
 - Kunci jawaban disimpan di schema privat; akses RPC dibatasi ke admin aktif dan akses tabel langsung dicabut dari peserta. Jawaban peserta tidak dapat mengirim kolom nilai benar/poin.
 
 ## Status dan batasan
-MVP frontend dan struktur backend telah dibuat, dan skrip JavaScript telah lolos pemeriksaan sintaks. Namun, belum ada materi, kategori, soal, atau simulasi yang diisi. Uji login, CRUD melalui browser, uji peserta vs admin, dan deployment Pages masih perlu dilakukan. Pemeriksaan Supabase menemukan satu peringatan: leaked-password protection tidak aktif; fitur ini menurut dokumentasi Supabase hanya tersedia pada paket Pro ke atas. Penilaian simulasi saat ini menggunakan pencocokan jawaban JSON secara tepat (exact match), belum mendukung skema bobot parsial atau norma resmi. Aplikasi belum siap produksi sebelum pengujian tersebut selesai.
+- 10 kategori Bintara aktif dan 17 item checklist aktif.
+- 10 modul pengantar sudah dibuat sebagai draft; belum ada modul yang dipublikasikan.
+- Bank soal aktif dan simulasi terbit masih kosong. Konten perlu disusun, diverifikasi, dan diuji sebelum dipublikasikan.
+- Pemeriksaan sintaks JavaScript inline dijalankan otomatis pada workflow sebelum deploy.
+- Alur reset password telah diperbaiki pada sisi aplikasi, tetapi URL redirect tetap harus diizinkan di Supabase Auth → URL Configuration.
+- RLS aktif pada seluruh 15 tabel publik. Kunci jawaban disimpan pada schema privat; RPC kunci jawaban dibatasi untuk admin. Peserta tidak dapat mengirim nilai benar atau poin pada jawaban simulasi.
+- Satu peringatan keamanan masih ada: leaked-password protection nonaktif. Fitur ini tidak tersedia pada paket Supabase Free menurut dokumentasi Supabase.
+- Penilaian simulasi saat ini menggunakan pencocokan jawaban JSON secara tepat (exact match), belum mendukung bobot parsial atau norma resmi.
+
+Aplikasi belum siap produksi sampai alur login/reset, hak akses peserta/admin, pembuatan dan penilaian simulasi, serta pengalaman pengguna diuji langsung pada browser dan perangkat Android.
