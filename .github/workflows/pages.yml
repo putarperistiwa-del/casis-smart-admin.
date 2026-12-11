@@ -1,4 +1,4 @@
-name: Deploy CASIS SMART to GitHub Pages
+name: Deploy BINTARA SMART to GitHub Pages
 
 on:
   push:
