@@ -15,7 +15,7 @@
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding:55px 0 45px;gap:30px}.features{grid-template-columns:1fr 1fr}.stages{grid-template-columns:1fr 1fr}.navlinks a:not(.login){display:none}.cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.shell{width:min(100% - 28px,1140px)}.features,.stages{grid-template-columns:1fr}.hero{padding-top:43px}h1{font-size:43px}.lead{font-size:15px}.preview{padding:17px}.footer{flex-direction:column}}
 </style>
-</head>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head>
 <body>
 <header class="shell nav"><a class="logo" href="./">BINTARA <span>SMART</span></a><nav class="navlinks" aria-label="Navigasi utama"><a href="#fitur">Fitur</a><a href="#tahapan">Tahapan seleksi</a><a class="login" href="./peserta.html">Masuk peserta</a></nav></header>
 <main>
@@ -31,4 +31,4 @@
 <section class="shell cta"><div><h2>Mulai persiapan Anda</h2><p>Buat akun atau masuk untuk mengakses ruang belajar BINTARA SMART.</p></div><a class="btn primary" href="./peserta.html">Buka ruang peserta →</a></section>
 </main>
 <footer class="shell footer"><span>© BINTARA SMART · Platform pembelajaran independen</span><span>Bukan aplikasi resmi Polri dan tidak menjamin kelulusan. Ikuti ketentuan resmi penerimaan Polri.</span></footer>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
