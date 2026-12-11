@@ -6,6 +6,8 @@ Platform persiapan seleksi Polri untuk jalur AKPOL, BINTARA, TAMTAMA, dan SIPSS.
 - Halaman depan: `index.html`
 - Panel admin: `admin.html`
 - Ruang peserta: `peserta.html`
+- Simulasi peserta: `simulasi.html`
+- Pengelola simulasi admin: `admin-simulasi.html`
 
 ## Teknologi
 - HTML, CSS, JavaScript
@@ -24,4 +26,4 @@ Aplikasi sudah diarahkan ke proyek Supabase CASIS SMART menggunakan Project URL 
 5. Publikasikan melalui GitHub Pages setelah deployment diaktifkan.
 
 ## Status
-Tahap awal: skema database dan dua halaman frontend tersedia. Aplikasi belum dinyatakan siap produksi sampai pengujian browser, alur simulasi, dan deployment selesai.
+Tahap MVP: landing page, autentikasi peserta/admin, pengelolaan kategori/materi/bank soal, pengelola simulasi, halaman pengerjaan simulasi, dan penilaian dasar sisi database telah dibuat. Konten soal/materi belum diisi. Deployment GitHub Pages dan pengujian langsung di browser masih perlu diverifikasi sebelum siap produksi.
