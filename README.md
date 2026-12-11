@@ -15,6 +15,7 @@ Platform persiapan seleksi Bintara Polri PTU berkemampuan SPKT.
 - Supabase Row Level Security (RLS)
 - Supabase JavaScript SDK v2
 - GitHub Actions dan GitHub Pages
+- Pemeriksaan sintaks JavaScript otomatis sebelum deploy
 - PWA manifest, ikon, dan service worker untuk pemasangan berbasis browser Android
 
 ## Konfigurasi
