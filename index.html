@@ -21,6 +21,11 @@
 </main>
 <script>
 const $=id=>document.getElementById(id);let db=null,admin=null,tab='tracks',tracks=[],categories=[],modules=[],questions=[],editing=null;
+// Konfigurasi publik Supabase CASIS SMART. Hanya publishable key; tidak ada service_role key.
+const CASIS_SUPABASE_URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
+const CASIS_SUPABASE_KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
+if(!localStorage.getItem('casis_url'))localStorage.setItem('casis_url',CASIS_SUPABASE_URL);
+if(!localStorage.getItem('casis_key'))localStorage.setItem('casis_key',CASIS_SUPABASE_KEY);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function msg(id,text,kind=''){const e=$(id);e.textContent=text;e.className='msg '+kind;}
 function show(id){['setup','login','dashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
