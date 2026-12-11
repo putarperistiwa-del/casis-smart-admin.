@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1426"><title>CASIS SMART — Simulasi</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0b1426;--panel:#14213a;--panel2:#101d33;--line:#263650;--gold:#d8b45a;--muted:#a9b4c7;--white:#f5f7fb;--green:#9de0b0;--red:#ff9b9b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,sans-serif}.wrap{max-width:980px;margin:auto;padding:18px}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:22px;font-weight:900}.brand span{color:var(--gold)}.muted,small{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px}.field,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#0d192d;color:white;margin:7px 0 12px;font:inherit}button{border:0;border-radius:9px;padding:11px 15px;background:var(--gold);color:#171717;font-weight:800;cursor:pointer}button.secondary{background:#263650;color:white}button:disabled{opacity:.5;cursor:wait}.hidden{display:none!important}.notice{white-space:pre-wrap;color:#ffd27a;margin:10px 0}.ok{color:var(--green)}.bad{color:var(--red)}.pill{border:1px solid var(--line);border-radius:20px;padding:4px 9px;color:var(--gold);font-size:12px}.question{padding:16px 0;border-bottom:1px solid var(--line)}.option{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);padding:11px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer}.option input{margin-top:4px}.timer{font-size:22px;font-weight:850;color:var(--gold);font-variant-numeric:tabular-nums}.actions{display:flex;gap:9px;flex-wrap:wrap}
+</style></head><body><main class="wrap">
+<header class="top"><div class="brand">CASIS <span>SMART</span> · Simulasi</div><div class="actions"><a href="./peserta.html" style="color:var(--gold)">Ruang peserta</a><a href="./" style="color:var(--gold)">Beranda</a></div></header>
+<section id="loading" class="card">Memeriksa sesi peserta...</section>
+<section id="login" class="card hidden"><h2>Masuk untuk simulasi</h2><p class="muted">Gunakan akun peserta CASIS SMART yang sudah terdaftar.</p><label>Email<input id="email" class="field" type="email" autocomplete="username"></label><label>Password<input id="password" class="field" type="password" autocomplete="current-password"></label><button id="loginBtn">Masuk</button><p id="loginMsg" class="notice"></p></section>
+<section id="home" class="hidden"><div class="card"><div class="row"><div><h2>Daftar simulasi</h2><p id="welcome" class="muted"></p></div><button class="secondary" id="logout">Keluar</button></div><label>Jalur seleksi<select id="track" class="field"></select></label><p id="homeMsg" class="notice"></p></div><div id="simList" class="grid"></div></section>
+<section id="test" class="hidden"><div class="card"><div class="row"><div><h2 id="testTitle"></h2><p id="testDesc" class="muted"></p></div><div class="timer" id="timer">--:--</div></div><p class="muted">Pilih satu jawaban untuk setiap soal. Jawaban dinilai setelah tombol kirim ditekan.</p><div id="questions"></div><div class="actions"><button id="submitBtn">Kirim jawaban dan lihat nilai</button><button class="secondary" id="cancelBtn">Batalkan tampilan</button></div><p id="testMsg" class="notice"></p></div></section>
+<section id="result" class="hidden"><div class="card"><h2>Hasil simulasi</h2><div id="resultBody"></div><button id="backBtn">Kembali ke daftar simulasi</button></div></section>
+</main><script>
+const URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
+const KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
+const db=window.supabase.createClient(URL,KEY);
+const $=id=>document.getElementById(id);
+let user=null,profile=null,tracks=[],simulations=[],activeAttempt=null,activeQuestions=[],answers={},questionStarted={},timerHandle=null,deadline=null;
+function show(id){['loading','login','home','test','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+function msg(id,text,cls='notice'){$(id).textContent=text;$(id).className=cls;}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmt(sec){sec=Math.max(0,sec|0);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+async function boot(){const {data:{session}}=await db.auth.getSession();if(!session){show('login');return;}user=session.user;await loadHome();}
+async function loadHome(){
+ const {data:p,error}=await db.from('users').select('full_name,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single();
+ if(error||!p||p.role!=='peserta'||!p.is_active){show('login');msg('loginMsg','Akun ini tidak memiliki akses peserta aktif.','bad');return;}
+ profile=p;const [t,s]=await Promise.all([db.from('selection_tracks').select('id,name').eq('is_active',true).order('name'),db.from('chained_simulations').select('id,track_id,title,description,simulation_type,access_tier,duration_seconds,norm_year,norm_version').eq('is_published',true).order('created_at',{ascending:false})]);
+ if(t.error||s.error){show('home');msg('homeMsg','Gagal memuat data: '+(t.error||s.error).message);return;}
+ tracks=t.data||[];simulations=s.data||[];$('track').innerHTML=tracks.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
+ if(p.selected_track_id&&tracks.some(x=>x.id===p.selected_track_id))$('track').value=p.selected_track_id;
+ $('welcome').textContent=(p.full_name||user.email)+' · Paket '+p.subscription_tier;
+ $('track').onchange=async()=>{await db.from('users').update({selected_track_id:$('track').value}).eq('id',user.id);renderSimulations();};
+ renderSimulations();show('home');
+}
+function renderSimulations(){const track=$('track').value;const list=simulations.filter(s=>s.track_id===track);$('simList').innerHTML=list.length?list.map(s=>'<article class="tile"><span class="pill">'+esc(s.simulation_type)+' · '+esc(s.access_tier)+'</span><h3>'+esc(s.title)+'</h3><p class="muted">'+esc(s.description||'Simulasi latihan CASIS SMART')+'</p><small>'+esc(s.duration_seconds?Math.ceil(s.duration_seconds/60)+' menit':'Tanpa batas waktu')+' · Norma '+esc(s.norm_year)+' / '+esc(s.norm_version)+'</small><p><button data-start="'+s.id+'">Mulai simulasi</button></p></article>').join(''):'<div class="card">Belum ada simulasi yang diterbitkan untuk jalur ini. Admin perlu membuat simulasi dan menambahkan soal terlebih dahulu.</div>';}
+$('simList').onclick=async e=>{const b=e.target.closest('[data-start]');if(!b)return;await startSimulation(b.dataset.start);};
+async function startSimulation(id){
+ msg('homeMsg','Menyiapkan simulasi...');
+ const sim=simulations.find(x=>x.id===id);if(!sim)return;
+ const {data:steps,error:se}=await db.from('chained_simulation_steps').select('id,step_order,title,question_ids,duration_seconds').eq('simulation_id',id).order('step_order');
+ if(se){msg('homeMsg','Gagal memuat tahapan: '+se.message);return;}
+ const ids=[...new Set((steps||[]).flatMap(s=>s.question_ids||[]))];
+ if(!ids.length){msg('homeMsg','Simulasi belum memiliki soal.');return;}
+ const {data:qs,error:qe}=await db.from('questions').select('id,prompt,options,question_type,explanation').in('id',ids).eq('is_active',true);
+ if(qe){msg('homeMsg','Gagal memuat soal: '+qe.message);return;}
+ const byId=new Map((qs||[]).map(q=>[q.id,q]));
+ activeQuestions=ids.map(id=>byId.get(id)).filter(Boolean);
+ if(!activeQuestions.length){msg('homeMsg','Tidak ada soal aktif pada simulasi ini.');return;}
+ const {data:attempt,error:ae}=await db.from('simulation_attempts').insert({simulation_id:id,track_id:sim.track_id}).select('id').single();
+ if(ae){msg('homeMsg','Tidak dapat memulai: '+ae.message);return;}
+ activeAttempt=attempt.id;answers={};questionStarted={};activeQuestions.forEach(q=>questionStarted[q.id]=Date.now());
+ $('testTitle').textContent=sim.title;$('testDesc').textContent=sim.description||'Kerjakan seluruh soal sebelum waktu habis.';
+ $('questions').innerHTML=activeQuestions.map((q,i)=>renderQuestion(q,i)).join('');
+ $('testMsg').textContent='';show('test');
+ const seconds=sim.duration_seconds||0;deadline=seconds?Date.now()+seconds*1000:null;
+ clearInterval(timerHandle);$('timer').textContent=seconds?fmt(seconds):'∞';
+ if(seconds)timerHandle=setInterval(()=>{const left=Math.ceil((deadline-Date.now())/1000);$('timer').textContent=fmt(left);if(left<=0){clearInterval(timerHandle);submitAttempt(true);}},500);
+}
+function renderQuestion(q,i){
+ let opts=Array.isArray(q.options)?q.options:[];
+ return '<div class="question"><h3>'+(i+1)+'. '+esc(q.prompt)+'</h3>'+opts.map((o,j)=>{const val=o&&typeof o==='object'?(o.value??o.id??j):o;const label=o&&typeof o==='object'?(o.label??o.text??o.value??'Pilihan '+(j+1)):o;return '<label class="option"><input type="radio" name="q_'+q.id+'" value="'+esc(JSON.stringify(val))+'"><span>'+esc(String(label))+'</span></label>';}).join('')+'</div>';
+}
+$('questions').onchange=e=>{const input=e.target;if(input.type!=='radio')return;const id=input.name.slice(2);try{answers[id]=JSON.parse(input.value);}catch{answers[id]=input.value;}};
+async function submitAttempt(auto=false){
+ if(!activeAttempt)return;
+ $('submitBtn').disabled=true;msg('testMsg',auto?'Waktu habis. Mengirim jawaban...':'Mengirim jawaban...');
+ clearInterval(timerHandle);
+ for(const q of activeQuestions){if(!(q.id in answers))continue;const elapsed=Math.max(0,Date.now()-(questionStarted[q.id]||Date.now()));const {error}=await db.from('simulation_answers').insert({attempt_id:activeAttempt,question_id:q.id,answer_payload:answers[q.id],response_time_ms:elapsed});if(error){msg('testMsg','Gagal menyimpan jawaban: '+error.message,'bad');$('submitBtn').disabled=false;return;}}
+ const {data,error}=await db.rpc('submit_simulation_attempt',{p_attempt_id:activeAttempt});
+ if(error){msg('testMsg','Gagal menilai simulasi: '+error.message,'bad');$('submitBtn').disabled=false;return;}
+ $('resultBody').innerHTML='<p class="timer">Nilai: '+esc(data.score)+'</p><div class="grid"><div class="tile"><b>'+esc(data.correct)+'</b><p class="muted">Benar</p></div><div class="tile"><b>'+esc(data.incorrect)+'</b><p class="muted">Salah</p></div><div class="tile"><b>'+esc(data.unanswered)+'</b><p class="muted">Tidak dijawab</p></div><div class="tile"><b>'+esc(data.total_questions)+'</b><p class="muted">Total soal</p></div></div><p class="muted">Nilai dihitung dari jumlah jawaban benar dibandingkan jumlah soal. Ini merupakan penilaian latihan CASIS SMART, bukan nilai resmi seleksi Polri.</p>';
+ $('submitBtn').disabled=false;activeAttempt=null;show('result');
+}
+$('submitBtn').onclick=()=>submitAttempt(false);
+$('cancelBtn').onclick=()=>{if(confirm('Keluar dari tampilan tes? Percobaan ini tidak dinilai dan tetap tercatat sebagai belum selesai.')){clearInterval(timerHandle);activeAttempt=null;show('home');}};
+$('backBtn').onclick=()=>{show('home');};
+$('loginBtn').onclick=async()=>{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg('loginMsg',error.message,'bad');return;}user=data.user;await loadHome();};
+$('logout').onclick=async()=>{await db.auth.signOut();user=null;show('login');};
+boot();
+</script></body></html>
