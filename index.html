@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASIS SMART — Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#0b1426;--panel:#14213a;--gold:#d8b45a;--muted:#a9b4c7;--line:#263650}*{box-sizing:border-box}body{margin:0;background:var(--navy);color:#f5f7fb;font:15px system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1000px;margin:auto;padding:22px}.brand{font-size:22px;font-weight:800;letter-spacing:.5px}.brand span{color:var(--gold)}.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px}.login{max-width:430px;margin:10vh auto}.field{display:block;width:100%;padding:13px;margin:8px 0 14px;border:1px solid var(--line);border-radius:9px;background:#0d192d;color:white;font-size:16px}button{background:var(--gold);color:#171717;border:0;border-radius:9px;padding:13px 18px;font-weight:750;font-size:15px;width:100%;cursor:pointer}button.secondary{background:#263650;color:#fff;margin-top:10px}.hidden{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tile{background:#101d33;border:1px solid var(--line);padding:17px;border-radius:12px}.tile b{display:block;margin-bottom:7px}.tile small{color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.status{color:#9de0b0;font-size:13px}#msg{white-space:pre-wrap;color:#ffd27a;margin-top:12px}.foot{font-size:12px;color:var(--muted);margin-top:22px}
+</style></head>
+<body><main class="wrap">
+<div class="top"><div class="brand">CASIS <span>SMART</span> <small class="muted">/ ADMIN</small></div><div id="signed" class="status"></div></div>
+<section id="setup" class="card login"><h2>Konfigurasi koneksi</h2><p class="muted">Masukkan Project URL dan Publishable key Supabase. Kunci publishable aman digunakan di browser jika RLS dan policy sudah aktif.</p><label>Project URL<input id="url" class="field" placeholder="https://project-id.supabase.co"></label><label>Publishable key<input id="key" class="field" placeholder="sb_publishable_..."></label><button id="save">Simpan konfigurasi di perangkat ini</button><p class="foot">Jangan masukkan Secret key atau service_role key.</p></section>
+<section id="login" class="card login hidden"><h2>Login Admin</h2><p class="muted">Masuk menggunakan akun CASIS SMART yang sudah terdaftar.</p><label>Email<input id="email" class="field" type="email" autocomplete="username"></label><label>Password<input id="password" class="field" type="password" autocomplete="current-password"></label><button id="signin">Masuk</button><div id="loginmsg"></div></section>
+<section id="dashboard" class="hidden"><div class="card"><div class="top"><div><h2>Dashboard Admin</h2><div class="muted" id="who"></div></div><button class="secondary" style="width:auto" id="logout">Keluar</button></div><p class="status">Akses terverifikasi melalui profil Supabase.</p></div><div class="grid">
+<div class="tile"><b>Jalur Seleksi</b><small>AKPOL · BINTARA · TAMTAMA · SIPSS</small></div><div class="tile"><b>Materi Belajar</b><small>Pengelolaan modul dan kategori</small></div><div class="tile"><b>Bank Soal</b><small>Soal, pilihan jawaban, pembahasan</small></div><div class="tile"><b>Simulasi CAT</b><small>Pengaturan paket dan durasi</small></div><div class="tile"><b>Psikotes</b><small>Materi dan latihan psikologi</small></div><div class="tile"><b>Kecermatan</b><small>Latihan dan pengaturan tes</small></div><div class="tile"><b>Pengguna</b><small>Data akun dan status akses</small></div><div class="tile"><b>Evaluasi</b><small>Ringkasan hasil latihan peserta</small></div>
+</div><div class="card"><b>Catatan pengembangan</b><p class="muted">Ini adalah fondasi login dan tampilan awal. Menu pengelolaan data belum diaktifkan; akan dibangun bertahap setelah koneksi dan hak akses berhasil diuji.</p></div></section>
+<div id="msg"></div><p class="foot">CASIS SMART · Admin Web · Jangan bagikan password atau kunci rahasia.</p>
+</main>
+<script>
+let client=null;
+const $=id=>document.getElementById(id);
+function show(id){['setup','login','dashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+function init(){const u=localStorage.getItem('casis_url'),k=localStorage.getItem('casis_key');if(!u||!k){show('setup');return;}client=window.supabase.createClient(u,k);show('login');}
+$('save').onclick=()=>{const u=$('url').value.trim().replace(/\/$/,''),k=$('key').value.trim();if(!u.startsWith('https://')||!k.startsWith('sb_publishable_')){$('msg').textContent='Periksa Project URL dan Publishable key.';return;}localStorage.setItem('casis_url',u);localStorage.setItem('casis_key',k);$('msg').textContent='Konfigurasi tersimpan di perangkat ini.';init();};
+$('signin').onclick=async()=>{ $('loginmsg').textContent='Memeriksa akun...';const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginmsg').textContent=error.message;return;}const {data:p,error:e}=await client.from('users').select('role,is_active,full_name').eq('id',data.user.id).single();if(e||!p||!p.is_active||!['super_admin','admin_materi'].includes(p.role)){await client.auth.signOut();$('loginmsg').textContent='Akun tidak memiliki hak akses admin aktif. Hubungi Super Admin.';return;} $('who').textContent=(p.full_name||data.user.email)+' · '+p.role;$('signed').textContent='Akun admin aktif';show('dashboard');};
+$('logout').onclick=async()=>{await client.auth.signOut();$('signed').textContent='';show('login');};
+init();
+</script></body></html>
