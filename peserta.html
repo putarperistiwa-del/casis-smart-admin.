@@ -25,7 +25,7 @@ select{width:100%;background:#0d192d;color:white;border:1px solid var(--line);ma
 .module{margin-top:10px}.module p{color:var(--muted);margin:7px 0}.empty{color:var(--muted);padding:20px;text-align:center}
 @media(max-width:560px){.wrap{padding:14px}.card{padding:16px}.top button{width:100%}}
 </style>
-</head>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head>
 <body><main class="wrap">
 <header class="top"><div class="brand">BINTARA <span>SMART</span></div><div class="actions"><a href="./simulasi.html" style="color:var(--gold);margin-right:12px">Simulasi tes</a><a href="./" style="color:var(--gold);margin-right:12px">Beranda</a></div><div id="userbar" class="hidden"><span id="userlabel" class="muted"></span> <button id="logout" class="secondary">Keluar</button></div></header>
 <section id="config" class="card auth hidden"><h2>Hubungkan BINTARA SMART</h2><p class="muted">Masukkan Project URL dan Publishable Key Supabase. Jangan gunakan Secret key atau service_role key.</p><label>Project URL<input id="projectUrl" class="field" placeholder="https://project-ref.supabase.co"></label><label>Publishable Key<input id="publishableKey" class="field" placeholder="sb_publishable_..."></label><button id="saveConfig" class="full">Simpan koneksi di perangkat ini</button><div id="configMsg" class="notice"></div></section>
@@ -84,4 +84,4 @@ $('markModuleComplete').onclick=async()=>{if(!activeModuleId)return;const now=ne
 $('logout').onclick=async()=>{await db.auth.signOut();currentUser=null;$('userbar').classList.add('hidden');show('auth');};
 async function boot(){if(!connect())return;const {data:{session},error}=await db.auth.getSession();if(error){show('auth');setMsg('authMsg','Sesi tidak dapat diperiksa: '+error.message);return;}if(session){await enter(session.user);}else{show('auth');}}
 boot();
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
