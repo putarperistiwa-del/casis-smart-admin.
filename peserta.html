@@ -59,7 +59,7 @@ const BINTARA_SUPABASE_URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
 const BINTARA_SUPABASE_KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
 if(localStorage.getItem('bintara_url')!==BINTARA_SUPABASE_URL)localStorage.setItem('bintara_url',BINTARA_SUPABASE_URL);
 if(localStorage.getItem('bintara_key')!==BINTARA_SUPABASE_KEY)localStorage.setItem('bintara_key',BINTARA_SUPABASE_KEY);
-function show(id){['config','auth','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+function show(id){['config','auth','app','recovery'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
 function connect(){const url=localStorage.getItem('bintara_url'),key=localStorage.getItem('bintara_key');if(!url||!key){show('config');return false;}db=window.supabase.createClient(url,key);db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY')show('recovery');});return true;}
 function setMsg(id,msg,ok=false){$(id).textContent=msg;$(id).className=ok?'notice success':'notice';}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
