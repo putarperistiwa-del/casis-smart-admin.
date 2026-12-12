@@ -396,3 +396,13 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Ringkasan bersifat opsional. Jika ringkasan tidak tersedia, jangan mengarang isi; tata letak harus tetap rapi tanpa ruang kosong yang tidak perlu.
 - Prioritaskan keterbacaan dan kepadatan yang seimbang pada ponsel. Batasi ringkasan menjadi satu atau dua baris dengan pemotongan teks yang wajar; judul dan tindakan utama tidak boleh terpotong.
 - Gunakan palet navy–gold, tipografi Poppins, kontras memadai, serta jarak dan area sentuh yang konsisten.
+
+## Standar empty state Materi Favorit
+- Pilihan: **C — Ilustrasi bookmark dan petunjuk langkah**.
+- Jika peserta belum menyimpan halaman apa pun, tampilkan empty state khusus yang berfokus pada fungsi bookmark, bukan pesan kesalahan.
+- Gunakan ilustrasi sederhana ikon bookmark-plus dengan gaya visual dan palet navy–gold BINTARA SMART. Tidak perlu menggunakan karakter pemandu pada keadaan kosong ini.
+- Tampilkan judul yang mengarahkan tindakan, misalnya **Simpan Materi Pentingmu**.
+- Sertakan petunjuk singkat: **Tekan ikon bookmark pada halaman materi untuk menyimpannya di sini.**
+- Sediakan tindakan **Mulai Belajar** atau **Jelajahi Materi** yang mengarahkan peserta ke daftar Materi Belajar.
+- Bedakan keadaan belum memiliki favorit dari keadaan gagal memuat data. Jika permintaan backend gagal, tampilkan pesan kegagalan dan tindakan coba lagi, bukan empty state.
+- Empty state harus responsif, ringkas, mudah dipahami, dan dapat diakses melalui pembaca layar.
