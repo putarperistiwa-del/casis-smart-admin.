@@ -257,3 +257,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Modul yang belum diterbitkan atau tidak tersedia untuk jalur peserta tidak ditampilkan sebagai konten aktif.
 - Pertahankan hierarki visual judul, deskripsi, dan status; gunakan warna navy–gold, tipografi Poppins, jarak konsisten, dan area sentuh yang memadai.
 - Jika suatu kategori belum memiliki modul aktif, tampilkan keadaan kosong yang informatif dan jangan membuat kartu modul fiktif.
+
+
+## Standar pencarian dan filter daftar Materi Belajar
+- Pilihan: **C — Pencarian dan filter gabungan**.
+- Sediakan kolom pencarian yang mencocokkan judul modul dan kata kunci yang relevan. Pencarian harus mengabaikan perbedaan kapitalisasi.
+- Sediakan filter kategori: Tes Akademik, Tes Psikologi, Tes Jasmani, dan Tes Kesehatan.
+- Sediakan filter status progres: Belum dimulai, Sedang dipelajari, dan Selesai. Status harus dihitung dari catatan progres peserta yang tersimpan, bukan dari perkiraan tampilan.
+- Pencarian teks dan filter kategori/status harus dapat diterapkan bersamaan; hasil yang ditampilkan memenuhi seluruh kriteria aktif.
+- Sediakan tindakan untuk menghapus filter/kata pencarian agar peserta dapat kembali melihat seluruh modul yang tersedia.
+- Tampilkan keadaan hasil kosong yang jelas ketika tidak ada modul yang cocok, tanpa menyamarkannya sebagai kesalahan sistem.
+- Filter hanya berlaku pada modul yang telah diterbitkan dan tersedia untuk jalur peserta. Jangan membocorkan modul draf atau konten yang tidak diizinkan.
+- Pada layar ponsel, kontrol pencarian dan filter harus ringkas, mudah dijangkau, dan tidak menghabiskan ruang lebih besar daripada daftar modul.
