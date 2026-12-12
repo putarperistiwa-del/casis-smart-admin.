@@ -27,7 +27,7 @@ Identitas ini adalah merek produk pendidikan independen. BINTARA SMART bukan apl
 
 ## Tipografi
 - Utama: Poppins.
-- Fallback: Inter, system-ui, Arial, sans-serif.
+- Fallback teknis: system-ui, Arial, sans-serif; bukan keluarga font desain kedua.
 - Heading: Poppins Bold / 700–800.
 - Subheading: Poppins SemiBold / 600.
 - Isi: Poppins Regular / 400.
@@ -56,6 +56,14 @@ Gunakan gaya **Flat Modern** dengan palet navy (#0D2B52), navy sekunder (#14406B
 - Sediakan tindakan ganti foto dan hapus foto. Saat mengganti/menghapus, bersihkan objek lama setelah perubahan profil berhasil.
 - Jangan meminta atau mengunggah foto KTP, kartu keluarga, atau dokumen kesehatan sebagai foto profil.
 - Kebijakan retensi, persetujuan, dan penghapusan data harus dijelaskan dalam kebijakan privasi aplikasi.
+
+## Karakter pemandu
+- Karakter utama: satu instruktur pria dewasa muda bergaya ilustrasi **Flat Modern**.
+- Fungsi: pemandu navigasi belajar, petunjuk penggunaan, pengantar latihan, dan pendamping pesan informatif.
+- Penampilan: polo navy (#0D2B52), aksen emas (#D4AF37), detail putih; ramah dan profesional, tidak menyerupai personel atau atribut resmi Polri.
+- Master aset: `assets/brand/guide-mascot.svg`. Pertahankan wajah, pakaian, proporsi, dan palet pada semua variasi.
+- Prioritaskan onboarding, tips, empty states, dan bantuan kontekstual; hindari penggunaan berlebihan.
+- Karakter bukan instruktur resmi Polri, tidak menjamin kelulusan, dan tidak memberikan keputusan medis/psikologis.
 
 ## Aset sumber
 - `icon.svg`: simbol perisai B + buku terbuka; ikon situs dan aplikasi.
