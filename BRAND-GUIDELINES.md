@@ -374,3 +374,13 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Penghapusan favorit hanya menghapus relasi favorit milik peserta. Jangan menghapus materi, halaman, progres belajar, hasil kuis, atau data peserta lainnya.
 - Ikon harus memiliki label aksesibel yang berubah sesuai status, misalnya **Hapus dari Favorit** dan **Simpan ke Favorit**.
 
+
+## Standar notifikasi saat menyimpan Materi Favorit
+- Pilihan: **C — Snackbar dan perubahan ikon bookmark**.
+- Setelah peserta meminta menyimpan halaman ke Materi Favorit, sistem mengirim perubahan ke backend terlebih dahulu.
+- Hanya setelah backend mengonfirmasi penyimpanan berhasil, ubah ikon bookmark ke keadaan aktif/tersimpan dan tampilkan snackbar singkat, misalnya **Disimpan ke Materi Favorit**.
+- Perubahan ikon memberikan indikator status yang tetap terlihat setelah snackbar menghilang; snackbar memberikan konfirmasi langsung atas tindakan peserta.
+- Snackbar tidak boleh muncul sebagai konfirmasi berhasil sebelum penyimpanan backend dikonfirmasi.
+- Jika penyimpanan gagal, jangan mengaktifkan ikon sebagai status tersimpan; tampilkan pesan kegagalan dan sediakan tindakan mencoba kembali.
+- Notifikasi harus singkat, tidak menutupi kontrol penting, tidak menghalangi interaksi, dan dapat diakses pembaca layar melalui pengumuman status yang sesuai.
+- Saat peserta menghapus favorit, ikuti standar penghapusan Materi Favorit yang telah ditetapkan, termasuk notifikasi singkat dan tindakan **Urungkan** setelah penghapusan berhasil.
