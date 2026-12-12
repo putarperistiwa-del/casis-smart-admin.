@@ -236,3 +236,13 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Catat percobaan dan hasil kuis secara terpisah dari status **Tandai Selesai** pada materi. Jangan mengubah status penyelesaian materi hanya berdasarkan nilai kuis.
 - Pengulangan kuis, batas percobaan, dan pengacakan soal/pilihan harus dapat diatur per kuis. Riwayat percobaan harus tetap konsisten dan tidak boleh ditimpa secara tidak sengaja.
 - Jangan menyebut hasil kuis sebagai nilai resmi seleksi atau prediksi kelulusan.
+
+## Standar umpan balik kuis modul
+- Pilihan: **C — Mode umpan balik dapat dikonfigurasi admin**.
+- Admin dapat memilih mode umpan balik per kuis: (1) langsung setelah setiap jawaban, atau (2) setelah seluruh kuis dikirim.
+- Mode umpan balik harus dijelaskan sebelum peserta memulai kuis; peserta tidak boleh dikejutkan oleh aturan yang mengubah pengalaman pengerjaan.
+- Pada mode langsung, tampilkan status benar/salah dan pembahasan setelah jawaban dikunci. Jika peserta boleh mengubah jawaban, aturan penguncian harus dijelaskan dan konsisten.
+- Pada mode setelah selesai, jangan tampilkan kunci atau pembahasan selama pengerjaan. Tampilkan hasil dan pembahasan setelah jawaban dikirim dan dinilai.
+- Admin dapat mengatur ketersediaan pembahasan. Jika pembahasan tidak tersedia atau belum disetujui, jangan membuat penjelasan otomatis yang tidak tervalidasi.
+- Mode umpan balik tidak boleh mengubah jawaban peserta, skor, atau riwayat percobaan secara diam-diam.
+- Untuk kuis yang dimaksudkan sebagai evaluasi tanpa bantuan, gunakan umpan balik setelah selesai. Mode langsung lebih sesuai untuk latihan formatif.
