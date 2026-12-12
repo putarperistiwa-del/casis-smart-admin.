@@ -34,12 +34,12 @@ Platform persiapan seleksi Bintara Polri PTU berkemampuan SPKT. Produk ini merup
 
 ## Status konten database Bintara
 - 10 kategori inti Bintara aktif.
-- 11 modul pembelajaran Bintara dipublikasikan, mencakup administrasi, wawasan kebangsaan/pengetahuan umum, verbal-numerik-penalaran, Bahasa Inggris, pengenalan psikologi, kecermatan, kesamaptaan, komputer, mental ideologi, kesehatan, dan PMK.
-- 15 soal latihan orisinal aktif.
-- 4 simulasi CAT terbit: tes pengenalan 3 soal, akademik 6 soal, komputer 3 soal, dan mental ideologi 3 soal.
+- 11 modul pembelajaran Bintara dipublikasikan, mencakup administrasi, wawasan kebangsaan/pengetahuan umum, verbal-numerik-penalaran, Bahasa Inggris, pengenalan psikologi, kecermatan, kesamaptaan, komputer, mental ideologi, kesehatan, dan PMK. Modul psikologi dan kesamaptaan memuat catatan norma TA2026 yang secara eksplisit tercantum di pengumuman resmi.
+- 55 soal latihan orisinal aktif, masing-masing memiliki kunci privat dan pembahasan.
+- 8 simulasi terbit: tes awal 3 soal, akademik 6 dan 16 soal, kognitif 10 soal, komputer 3 dan 13 soal, serta mental ideologi 3 dan 13 soal.
 - 17 checklist persiapan aktif.
 - Panel admin dapat mengelola kategori, materi, bank soal, kunci jawaban, dan simulasi.
-- Konten soal diberi label latihan orisinal. Tidak ada klaim sebagai soal resmi atau bocoran.
+- Konten soal diberi label latihan orisinal. Tidak ada klaim sebagai soal resmi atau bocoran. Soal psikologi kognitif dipisahkan dari asesmen kepribadian; aplikasi tidak memberi skor MS/TMS psikologi resmi.
 
 ## Dasar regulasi dan keterkinian
 - Acuan resmi Bintara PTU/SPKT yang diverifikasi: Pengumuman Kapolri Peng/7/III/DIK.2.1./2026 tanggal 6 Maret 2026 dan perubahan Peng/13/III/DIK.2.1./2026 tanggal 12 Maret 2026.
