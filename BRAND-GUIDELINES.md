@@ -46,6 +46,17 @@ Gunakan gaya **Flat Modern** dengan palet navy (#0D2B52), navy sekunder (#14406B
 - `assets/illustrations/physical.svg` — figur berlari dan stopwatch.
 - `assets/illustrations/health.svg` — perisai medis dan daftar pemeriksaan.
 
+## Standar avatar dan foto profil
+- Avatar bawaan: ilustrasi vektor netral pada `assets/brand/avatar-default.svg`, gaya Flat Modern, palet navy–gold, tanpa atribut atau lambang resmi.
+- Peserta dapat mengunggah foto profil sendiri dan menggantinya kapan saja.
+- Jika belum ada foto, tampilkan avatar bawaan; jangan gunakan foto contoh seolah-olah merupakan identitas pengguna.
+- Foto profil adalah data pribadi: simpan pada bucket Supabase **private**, bukan bucket publik. Gunakan kebijakan Storage yang membatasi baca/tulis ke pemilik berkas yang terautentikasi.
+- Validasi MIME type gambar yang diizinkan (JPEG, PNG, WebP), batas ukuran unggahan yang ditetapkan aplikasi, nama objek acak, serta dimensi gambar. Jangan mempercayai ekstensi nama file saja.
+- Tampilkan foto melalui signed URL berumur pendek atau mekanisme akses privat; jangan menyimpan URL publik.
+- Sediakan tindakan ganti foto dan hapus foto. Saat mengganti/menghapus, bersihkan objek lama setelah perubahan profil berhasil.
+- Jangan meminta atau mengunggah foto KTP, kartu keluarga, atau dokumen kesehatan sebagai foto profil.
+- Kebijakan retensi, persetujuan, dan penghapusan data harus dijelaskan dalam kebijakan privasi aplikasi.
+
 ## Aset sumber
 - `icon.svg`: simbol perisai B + buku terbuka; ikon situs dan aplikasi.
 - `assets/brand/logo-mark.svg`: simbol tanpa wordmark.
