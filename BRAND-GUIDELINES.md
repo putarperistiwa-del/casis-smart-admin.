@@ -330,3 +330,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pastikan kontras, hierarki heading, jarak antarbagian, dan lebar teks nyaman dibaca di ponsel serta mendukung pembaca layar.
 - Materi faktual tentang seleksi harus menyertakan sumber dan tanggal pembaruan yang dapat ditelusuri. Jangan menampilkan contoh atau ilustrasi sebagai ketentuan resmi.
 - Admin harus dapat menyusun konten melalui blok/elemen yang didukung sistem; jangan mengizinkan HTML atau skrip arbitrer yang dapat menimbulkan risiko keamanan.
+
+## Standar penyimpanan materi favorit
+- Pilihan: **A — Simpan seluruh halaman sebagai favorit**.
+- Peserta dapat menandai satu halaman materi sebagai favorit melalui tindakan yang jelas, misalnya ikon bookmark dengan label aksesibel **Simpan ke Favorit**.
+- Status favorit harus terlihat konsisten (tersimpan/belum tersimpan) dan dapat dibatalkan kapan saja melalui tindakan **Hapus dari Favorit**.
+- Sediakan daftar **Materi Favorit** yang menampilkan halaman tersimpan beserta judul modul, judul halaman, dan kategori agar peserta dapat menemukannya kembali.
+- Favorit adalah penanda pribadi untuk akses cepat; tidak mengubah progres belajar, status selesai, nilai kuis, XP, atau statistik kemampuan.
+- Simpan favorit per akun peserta di backend dengan pembatasan akses sehingga hanya pemiliknya yang dapat melihat, menambah, atau menghapus favorit.
+- Jika penyimpanan gagal, jangan menampilkan status favorit berhasil; beri pesan yang jelas dan sediakan kesempatan mencoba kembali.
+- Hindari menyimpan salinan isi materi ke data favorit. Simpan referensi/ID halaman agar perubahan konten tetap mengikuti sumber materi yang diterbitkan.
+- Jika halaman diarsipkan atau dihapus oleh admin, tangani referensi favorit secara aman dan tampilkan status konten tidak tersedia bila diperlukan; jangan mengarahkan peserta ke konten draf.
+
