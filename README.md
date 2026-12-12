@@ -6,6 +6,7 @@ Platform persiapan seleksi Bintara Polri PTU berkemampuan SPKT. Produk ini merup
 - Landing page publik: `index.html`
 - Dashboard peserta baru: `dashboard.html`
 - Profil dan pengaturan akun: `settings.html`
+- Statistik progres peserta: `statistik.html`
 - Materi belajar interaktif: `belajar.html`
 - Acuan ketentuan seleksi: `aturan-seleksi.html`
 - Ruang peserta, autentikasi, profil, catatan fisik dan checklist: `peserta.html`
@@ -13,6 +14,10 @@ Platform persiapan seleksi Bintara Polri PTU berkemampuan SPKT. Produk ini merup
 - Panel admin materi dan bank soal: `admin.html`
 - Pengelola simulasi admin: `admin-simulasi.html`
 - Panduan penggunaan admin: `panduan-admin.html`
+
+## Desain aplikasi
+- Dashboard mobile-first mengikuti referensi navy/biru tua dan emas: kartu profil, empat menu tes, target harian, dan navigasi bawah.
+- Nama, avatar (jika tersedia), progres materi, jumlah soal, dan aktivitas harian diambil dari data akun Supabase; tidak menggunakan skor atau hitung mundur rekaan.
 
 ## Teknologi
 - HTML, CSS, JavaScript
