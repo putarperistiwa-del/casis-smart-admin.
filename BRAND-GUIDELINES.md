@@ -65,6 +65,16 @@ Gunakan gaya **Flat Modern** dengan palet navy (#0D2B52), navy sekunder (#14406B
 - Prioritaskan onboarding, tips, empty states, dan bantuan kontekstual; hindari penggunaan berlebihan.
 - Karakter bukan instruktur resmi Polri, tidak menjamin kelulusan, dan tidak memberikan keputusan medis/psikologis.
 
+## Sistem penghargaan belajar
+- Model penghargaan: gabungan **XP, level, dan lencana**.
+- XP diberikan hanya untuk aktivitas belajar yang tercatat dan tervalidasi, seperti menyelesaikan sesi latihan, menuntaskan materi, dan menjaga konsistensi belajar.
+- Jawaban benar dapat memengaruhi skor latihan; XP tidak boleh menjadi pengganti nilai kemampuan atau prediksi kelulusan.
+- Level ditentukan oleh total XP kumulatif. Ambang XP tiap level harus dapat dikonfigurasi dan diumumkan secara transparan.
+- Lencana contoh: Pemula, Disiplin, Akademik, dan Konsisten. Setiap lencana harus memiliki syarat pencapaian yang jelas, dapat diperiksa, dan tidak mudah dieksploitasi.
+- Hindari XP berulang dari membuka halaman, refresh, atau mengulang aktivitas yang sama tanpa batas. Terapkan idempotensi transaksi dan batas pemberian XP di sisi server.
+- Master aset: `assets/rewards/badge-pemula.svg`, `badge-disiplin.svg`, `badge-akademik.svg`, `badge-konsisten.svg`, dan `xp-star.svg`.
+- Tampilkan progres dan alasan penghargaan kepada peserta. Jangan menjanjikan kelulusan seleksi berdasarkan level atau lencana.
+
 ## Aset sumber
 - `icon.svg`: simbol perisai B + buku terbuka; ikon situs dan aplikasi.
 - `assets/brand/logo-mark.svg`: simbol tanpa wordmark.
