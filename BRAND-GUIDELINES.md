@@ -1,0 +1,45 @@
+# BINTARA SMART — Brand Guidelines v1.0
+
+## Keputusan identitas
+- Konsep: A — Shield Modern.
+- Palet: Navy–Gold.
+- Nama produk: BINTARA SMART.
+- Deskripsi: Bimbingan Belajar Seleksi Bintara Polri PTU/SPKT.
+- Tagline kerja: **Belajar • Berlatih • Siap Seleksi**.
+
+## Prinsip penggunaan
+Identitas ini adalah merek produk pendidikan independen. BINTARA SMART bukan aplikasi resmi Polri dan tidak boleh menggunakan atau meniru lambang, logo, atribut, atau identitas resmi Polri. Hindari klaim afiliasi, dukungan, atau jaminan kelulusan.
+
+## Palet warna
+| Token | HEX | Penggunaan |
+|---|---|---|
+| Navy utama | #0D2B52 | Header, latar utama, ikon aplikasi |
+| Navy sekunder | #14406B | Kartu, panel, variasi latar |
+| Emas utama | #D4AF37 | Aksen, tombol utama, garis pemisah |
+| Emas muda | #F6D37A | Highlight dan teks aksen di latar gelap |
+| Abu terang | #F3F6FA | Latar konten |
+| Putih | #FFFFFF | Kartu dan teks kontras |
+
+## Tipografi
+- Utama: Poppins.
+- Fallback: Inter, system-ui, Arial, sans-serif.
+- Heading: Poppins Bold / 700–800.
+- Subheading: Poppins SemiBold / 600.
+- Isi: Poppins Regular / 400.
+
+## Aset sumber
+- `icon.svg`: simbol perisai B + buku terbuka; ikon situs dan aplikasi.
+- `assets/brand/logo-mark.svg`: simbol tanpa wordmark.
+- `assets/brand/logo-horizontal.svg`: logo horizontal untuk header dan dokumen.
+- `assets/brand/splash-screen.svg`: rancangan splash screen.
+- `assets/brand/favicon.svg`: favicon vektor.
+- `assets/brand/app-icon-192.svg` dan `app-icon-512.svg`: sumber ikon PWA vektor.
+
+## Ruang aman dan ukuran
+- Ruang aman minimum di sekeliling simbol: setara 12% lebar simbol.
+- Jangan meregangkan, memutar, mengubah proporsi, atau mengganti warna logo.
+- Hindari menaruh logo emas di atas latar yang ramai atau kontras rendah.
+- Versi PNG 192/512 px, ikon Android adaptive foreground/background, dan aset Play Store perlu diekspor dari sumber vektor saat tahap packaging Android.
+
+## Catatan rilis
+SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspor dan uji PNG launcher icon, adaptive icon, feature graphic, dan screenshot sesuai spesifikasi Play Console terkini.
