@@ -281,3 +281,16 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Perubahan jumlah/struktur halaman oleh admin harus ditangani secara konsisten agar persentase tidak menyesatkan; progres historis tidak boleh dihapus atau ditandai selesai secara otomatis tanpa aturan migrasi yang jelas.
 - Gunakan bar yang mudah terlihat, label angka yang terbaca, dan teks status; jangan mengandalkan warna saja untuk menyampaikan progres.
 - Tata letak harus ringkas dan responsif agar indikator tidak mengalahkan judul serta deskripsi modul.
+
+
+## Standar label status pada kartu modul
+- Pilihan: **C — Label status disertai ikon dan persentase progres**.
+- Tampilkan status dalam bentuk teks dan ikon yang konsisten: **Belum dimulai**, **Sedang dipelajari**, atau **Selesai**.
+- Sertakan persentase progres yang dihitung dari halaman selesai yang berhasil tersimpan dibandingkan total halaman modul. Contoh: 0%, 60%, dan 100%.
+- Status **Belum dimulai** hanya digunakan jika belum ada halaman modul yang tercatat selesai atau aktivitas belajar yang memenuhi definisi mulai belajar. Definisi aktivitas mulai belajar harus konsisten di seluruh aplikasi.
+- Status **Sedang dipelajari** digunakan ketika modul sudah dimulai tetapi belum seluruh halamannya selesai.
+- Status **Selesai** hanya digunakan ketika seluruh halaman aktif modul telah ditandai selesai dan penyimpanannya berhasil.
+- Jangan menetapkan status selesai hanya berdasarkan nilai kuis atau halaman yang dibuka. Kuis dan penyelesaian materi tetap dicatat terpisah.
+- Jangan mengandalkan warna saja: label teks dan ikon harus tetap menyampaikan status dengan jelas, termasuk bagi pengguna dengan gangguan persepsi warna.
+- Jika data progres tidak tersedia atau gagal dimuat, tampilkan keadaan belum diketahui/gagal memuat; jangan mengasumsikan 0% atau 100%.
+- Jaga komponen status ringkas dan konsisten dengan bar progres serta angka halaman pada kartu modul.
