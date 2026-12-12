@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-<path d="M32 5 52 12v17c0 14-8 23-20 30C20 52 12 43 12 29V12z" fill="#1d4b76" stroke="#d8ae55" stroke-width="3.5"/>
-<path d="M27 17h10v10h10v10H37v10H27V37H17V27h10z" fill="#e2bd50"/>
-<path d="M43 40h12v17H33V45" stroke="#f4e6b4" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M38 47h4m-4 4h4m4-4h3m-3 4h3" stroke="#f4e6b4" stroke-width="1.8" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img"><rect x="3" y="3" width="122" height="122" rx="24" fill="#0D2B52"/><rect x="4" y="4" width="120" height="120" rx="23" stroke="#315477" stroke-width="2"/><path d="M64 17 94 28v24c0 21-12 35-30 46-18-11-30-25-30-46V28z" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linejoin="round"/><path d="M57 34h14v14h14v14H71v14H57V62H43V48h14z" fill="#FFFFFF"/><path d="M91 79 108 85v13c0 11-7 18-17 24-10-6-17-13-17-24V85z" fill="#0D2B52" stroke="#D4AF37" stroke-width="3"/><path d="m91 86 2.5 5.5 6 .7-4.4 4.1 1.2 5.9-5.3-2.9-5.3 2.9 1.2-5.9-4.4-4.1 6-.7z" fill="#F6D37A"/></svg>
