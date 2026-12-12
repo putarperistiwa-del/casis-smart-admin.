@@ -269,3 +269,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Tampilkan keadaan hasil kosong yang jelas ketika tidak ada modul yang cocok, tanpa menyamarkannya sebagai kesalahan sistem.
 - Filter hanya berlaku pada modul yang telah diterbitkan dan tersedia untuk jalur peserta. Jangan membocorkan modul draf atau konten yang tidak diizinkan.
 - Pada layar ponsel, kontrol pencarian dan filter harus ringkas, mudah dijangkau, dan tidak menghabiskan ruang lebih besar daripada daftar modul.
+
+
+## Standar indikator progres pada kartu modul
+- Pilihan: **C — Bar progres disertai angka halaman**.
+- Setiap kartu modul menampilkan bar progres visual dan hitungan halaman selesai dibandingkan total halaman, misalnya **3/5 halaman**.
+- Persentase progres dihitung dari jumlah halaman yang status selesainya telah berhasil tersimpan dibagi jumlah seluruh halaman aktif dalam modul.
+- Hanya halaman yang secara eksplisit ditandai selesai dan berhasil dicatat oleh sistem yang dihitung. Halaman yang sekadar dibuka, digulir, atau pernah dikunjungi tidak menambah progres.
+- Jika total halaman belum tersedia atau progres belum dapat dihitung, jangan menampilkan persentase atau angka perkiraan; tampilkan status yang sesuai seperti **Belum dimulai**.
+- Untuk modul yang seluruh halamannya selesai, tampilkan status **Selesai** secara jelas. Peserta tetap dapat membuka kembali modul tanpa menghapus riwayat penyelesaian.
+- Perubahan jumlah/struktur halaman oleh admin harus ditangani secara konsisten agar persentase tidak menyesatkan; progres historis tidak boleh dihapus atau ditandai selesai secara otomatis tanpa aturan migrasi yang jelas.
+- Gunakan bar yang mudah terlihat, label angka yang terbaca, dan teks status; jangan mengandalkan warna saja untuk menyampaikan progres.
+- Tata letak harus ringkas dan responsif agar indikator tidak mengalahkan judul serta deskripsi modul.
