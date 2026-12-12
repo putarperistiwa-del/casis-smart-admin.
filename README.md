@@ -5,6 +5,7 @@ Platform persiapan seleksi Bintara Polri PTU berkemampuan SPKT. Produk ini merup
 ## Halaman aplikasi
 - Landing page publik: `index.html`
 - Dashboard peserta baru: `dashboard.html`
+- Profil dan pengaturan akun: `settings.html`
 - Materi belajar interaktif: `belajar.html`
 - Acuan ketentuan seleksi: `aturan-seleksi.html`
 - Ruang peserta, autentikasi, profil, catatan fisik dan checklist: `peserta.html`
