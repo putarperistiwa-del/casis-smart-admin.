@@ -1,73 +1,258 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1426">
-<meta name="description" content="Dashboard peserta BINTARA SMART. Belajar, latihan, simulasi, dan pantau progres persiapan.">
-<title>BINTARA SMART — Dashboard Peserta</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d4e"><meta name="description" content="Dashboard BINTARA SMART untuk persiapan seleksi Bintara Polri PTU/SPKT.">
+<title>BINTARA SMART — Beranda</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <style>
-:root{--navy:#0b1426;--navy2:#14213a;--line:#e8ebf0;--gold:#d8ae55;--text:#17243b;--muted:#6d7788;--surface:#fff;--soft:#f5f7fa}
-*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.top{background:linear-gradient(120deg,#09152b,#162d4c);color:#fff;padding:22px max(20px,calc((100% - 1100px)/2)) 32px;border-radius:0 0 26px 26px}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:950;letter-spacing:.05em}.brand span{color:var(--gold)}.nav a{color:#f3e4bd;text-decoration:none;font-size:13px;margin-left:14px}.welcome{display:flex;align-items:center;gap:15px;margin:28px 0 18px}.avatar{width:68px;height:68px;border-radius:50%;background:#fff;color:#152744;display:grid;place-items:center;font-size:23px;font-weight:900;border:3px solid #e8d7ab}.welcome h1{font-size:24px;margin:0}.welcome p{margin:3px 0 0;color:#c8d3e3}.level{max-width:570px;border:1px solid #ffffff30;background:#ffffff0b;border-radius:14px;padding:13px 15px}.leveltop{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#d6deea}.bar{height:8px;background:#ffffff25;border-radius:10px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:10px}.wrap{width:min(1100px,calc(100% - 32px));margin:25px auto 96px}.banner{background:linear-gradient(105deg,#14294a,#0e1b31);color:#fff;border-radius:17px;padding:23px;margin-bottom:24px;position:relative;overflow:hidden}.banner:after{content:"";position:absolute;right:-55px;bottom:-85px;width:220px;height:220px;border:20px solid #d8ae5533;border-radius:50%}.banner small{color:#e9cf93;font-weight:800;letter-spacing:.12em}.banner h2{font-size:22px;margin:6px 0}.banner p{margin:0;color:#cbd5e3;max-width:590px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:22px 0 12px}.sectionhead h2{font-size:20px;margin:0}.sectionhead small{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:24px;display:block;margin-top:3px}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px;min-height:168px;box-shadow:0 5px 18px #182c4810;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}.tile:hover{transform:translateY(-2px);border-color:#d9b55e}.tile .symbol{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#eaf1ff;color:#1765bd;font-size:25px;margin-bottom:13px}.tile .symbol img{display:block}.tile:nth-child(2) .symbol{background:#e6f5ec;color:#288552}.tile:nth-child(3) .symbol{background:#f0eaff;color:#7750b2}.tile:nth-child(4) .symbol{background:#fff0df;color:#cf791d}.tile h3{font-size:17px;margin:0 0 5px}.tile p{font-size:13px;color:var(--muted);margin:0;max-width:360px}.arrow{position:absolute;right:17px;bottom:18px;font-size:23px;color:#7b8799}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}.quick a{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;text-decoration:none;color:var(--text);font-weight:750}.quick small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.settings{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.settings a,.settings button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 17px;text-align:left;background:#fff;color:var(--text);text-decoration:none;border:0;border-bottom:1px solid var(--line);font:inherit;cursor:pointer}.settings a:last-child{border-bottom:0}.settings small{display:block;color:var(--muted);font-size:12px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#0b1426;color:#fff;display:flex;justify-content:center;gap:0;padding:9px max(10px,calc((100% - 850px)/2)) calc(9px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #07112224}.bottom a{flex:1;text-align:center;text-decoration:none;color:#c3ccda;font-size:11px;padding:3px}.bottom a.active{color:var(--gold)}.bottom b{display:block;font-size:20px;line-height:1.4}.muted{color:var(--muted)}.notice{padding:12px;border-radius:11px;background:#fff7e7;color:#76551b;font-size:13px;margin:14px 0}.error{background:#fff0f0;color:#922}.footer{text-align:center;color:var(--muted);font-size:11px;margin:24px auto;max-width:760px}
-@media(min-width:740px){.tiles{grid-template-columns:repeat(2,1fr)}.tile{min-height:175px}.wrap{margin-top:30px}.top{padding-bottom:36px}}@media(max-width:580px){.top{padding:17px 16px 25px}.nav a{margin-left:8px;font-size:12px}.welcome h1{font-size:21px}.banner h2{font-size:19px}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:20px}.tiles{gap:10px}.tile{padding:14px;min-height:190px}.tile h3{font-size:15px}.tile p{font-size:12px}.quick{grid-template-columns:1fr}.wrap{margin-top:17px}.sectionhead h2{font-size:18px}}
+:root{--navy:#0d2948;--navy2:#15395f;--navy3:#1d4c78;--gold:#d5ae45;--gold2:#e8c75c;--ink:#182a40;--muted:#64748b;--line:#dfe5ec;--paper:#f4f6f9;--white:#fff;--shadow:0 5px 16px rgba(19,42,68,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(93px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.app-header{background:linear-gradient(115deg,#0d2948,#1c4168);color:#fff;border-bottom:5px solid var(--gold);padding:calc(15px + env(safe-area-inset-top)) 0 20px}
+.header-inner{width:min(940px,calc(100% - 30px));margin:auto}
+.brand-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:950;letter-spacing:.02em;color:var(--gold2)}
+.brand img{width:47px;height:47px;object-fit:contain;filter:drop-shadow(0 2px 4px #07182a)}
+.brand span{color:#fff}
+.icon-btn{width:43px;height:43px;display:grid;place-items:center;border:1px solid #ffffff32;border-radius:13px;background:#ffffff0c;color:white;cursor:pointer;position:relative}
+.icon-btn svg{width:23px;height:23px}
+.notice-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#e44848;top:8px;right:8px;border:1px solid var(--navy)}
+.notification{display:none;background:#fff;color:var(--ink);padding:12px 14px;border-radius:12px;margin-top:12px;box-shadow:var(--shadow);font-size:13px}
+.notification.show{display:block}
+.page{width:min(940px,calc(100% - 30px));margin:22px auto 25px}
+.profile-card{background:#fff;border:1px solid #dfe3e8;border-radius:19px;box-shadow:var(--shadow);padding:17px;display:grid;grid-template-columns:125px 1fr;gap:17px;align-items:center}
+.avatar-shell{width:118px;height:118px;margin:auto;border-radius:50%;border:5px solid var(--gold);padding:5px;position:relative;background:#fff;box-shadow:inset 0 0 0 1px #e8edf2}
+.avatar{width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#dce5ee,#f5f7fa);display:grid;place-items:center;color:var(--navy);font-size:33px;font-weight:900;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar-status{position:absolute;width:19px;height:19px;right:-1px;bottom:9px;border:3px solid #fff;border-radius:50%;background:#1c527e}
+.profile-name-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.profile-name{font-size:clamp(20px,3.5vw,27px);line-height:1.2;font-weight:900;color:#142a45;margin:0}
+.verified{width:22px;height:22px;display:grid;place-items:center;color:white;background:#1c426a;border-radius:50%;font-size:13px;font-weight:900}
+.profile-subtitle{color:#41516a;font-size:15px;margin:5px 0 9px}
+.track-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:30px;background:linear-gradient(90deg,#d7b34a,#e5c65e);color:#25344a;font-size:12px;font-weight:800}
+.profile-progress{height:10px;background:#e1e5eb;border-radius:99px;margin:12px 0 6px;overflow:hidden}
+.profile-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#254b70,#d6b23e);border-radius:99px;transition:width .35s}
+.profile-meta{color:#425067;font-size:12px;margin:0}
+.daily-banner{margin:21px 0 24px;background:linear-gradient(105deg,#102d4e,#1d4974);color:white;border:2px solid var(--gold);border-radius:14px;min-height:53px;display:flex;justify-content:center;align-items:center;text-align:center;padding:12px 15px;font-size:14px;font-weight:650;letter-spacing:.01em;box-shadow:0 3px 9px #102d4e1c}
+.daily-banner .clock{font-size:18px;margin-right:9px}
+.section-title{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;color:#172c48;margin:0 0 14px;letter-spacing:.01em}
+.section-title:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold);flex:none}
+.training-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.training-card{min-height:205px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;background:linear-gradient(145deg,#1d4a75,#0e2948);border:1px solid #5b81a4;border-radius:18px;color:white;padding:15px 13px 12px;box-shadow:0 4px 9px #0c27451c,inset 0 0 0 1px #ffffff0c;position:relative;overflow:hidden;transition:transform .15s,border-color .15s}
+.training-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,#ffffff12,transparent 55%);pointer-events:none}
+.training-card:hover,.training-card:focus-visible{transform:translateY(-2px);border-color:var(--gold2);outline:none}
+.training-card img{width:76px;height:76px;object-fit:contain;margin:1px auto 6px;filter:drop-shadow(0 3px 4px #07182a55);position:relative}
+.training-card h3{font-size:18px;line-height:1.15;margin:0 0 5px;color:#fff;font-weight:850;position:relative}
+.training-card p{font-size:12px;line-height:1.35;color:#e2eaf3;margin:0;min-height:33px;position:relative}
+.card-action{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;background:#ffffff1a;border:1px solid #ffffff40;border-radius:30px;padding:6px 10px;color:#f5f8fc;font-size:11px;text-align:left;position:relative}
+.card-action b{font-size:18px;line-height:12px;font-weight:500}
+.daily-card{margin-top:20px;background:#fff;border:1px solid #dfe3e8;border-radius:18px;padding:17px 16px 15px;box-shadow:var(--shadow)}
+.daily-heading{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:900;margin:0 0 12px;color:#172d49}
+.daily-heading svg{width:25px;height:25px;color:var(--gold)}
+.daily-progress-row{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:12px}
+.progress-ring{width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--gold) 0deg,#dfe5ec 0deg);display:grid;place-items:center;position:relative}
+.progress-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+.progress-ring span{position:relative;font-size:11px;font-weight:900;color:#32445e}
+.daily-percent{font-size:22px;font-weight:900;color:#1a2e48}
+.daily-count{font-size:11px;color:#4b586a;text-align:right}
+.daily-bar{height:10px;background:#e0e4ea;border-radius:99px;overflow:hidden;margin:10px 0 12px}
+.daily-bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d8b444,#cda53b);transition:width .3s}
+.mission-list{display:flex;flex-wrap:wrap;gap:7px}
+.mission{border:1px solid #d9dfe7;background:#f2f4f7;color:#344156;border-radius:30px;padding:5px 9px;font-size:11px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mission.done{background:#edf5ed;border-color:#cbdcc9;color:#2b6639}
+.mission-mark{font-size:12px;font-weight:900}
+.daily-foot{font-size:12px;color:#8a6828;margin-top:12px;display:flex;align-items:center;gap:7px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
+.quick-link{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:12px;font-weight:800;color:#193555;box-shadow:0 2px 8px #152c450a}
+.quick-link small{display:block;font-weight:400;color:var(--muted);margin-top:3px}
+.disclaimer{font-size:10px;line-height:1.45;text-align:center;color:#738096;margin:16px 8px 10px}
+.bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;background:linear-gradient(105deg,#0d2948,#153758);border-top:4px solid var(--gold);padding:8px max(9px,calc((100% - 800px)/2)) calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 -5px 15px #0c29451d}
+.nav-item{color:#aebed0;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:3px 1px;position:relative}
+.nav-item svg{width:24px;height:24px;fill:currentColor;stroke:currentColor;stroke-width:1.4}
+.nav-item.active{color:var(--gold2)}
+.nav-item.active:after{content:"";width:7px;height:7px;background:var(--gold2);border-radius:50%;position:absolute;bottom:-7px}
+.loading{color:#68778b;font-size:13px;text-align:center;padding:18px}
+.error-note{background:#fff0f0;color:#992f2f;border:1px solid #f0d3d3;padding:11px 12px;border-radius:11px;font-size:12px;margin:12px 0}
+@media(min-width:700px){.page{margin-top:28px}.training-grid{gap:16px}.training-card{min-height:225px;padding:19px}.training-card img{width:84px;height:84px}.training-card h3{font-size:20px}.training-card p{font-size:13px}.card-action{font-size:12px}.profile-card{padding:21px 24px}.daily-card{padding:20px 22px}}
+@media(max-width:430px){.brand{font-size:20px}.brand img{width:43px;height:43px}.page{width:calc(100% - 24px);margin-top:16px}.profile-card{grid-template-columns:96px 1fr;gap:12px;padding:13px}.avatar-shell{width:92px;height:92px;border-width:4px}.avatar{font-size:27px}.profile-name{font-size:19px}.profile-subtitle{font-size:13px;margin:4px 0 7px}.track-pill{font-size:10px;padding:4px 9px}.profile-meta{font-size:10px}.profile-progress{height:8px;margin-top:9px}.daily-banner{font-size:12px;margin:16px 0 20px}.section-title{font-size:16px}.training-grid{gap:10px}.training-card{min-height:188px;padding:12px 9px 10px;border-radius:15px}.training-card img{width:65px;height:65px;margin-bottom:5px}.training-card h3{font-size:15px}.training-card p{font-size:10px;min-height:30px}.card-action{font-size:10px;padding:5px 8px}.daily-card{padding:14px 12px}.daily-heading{font-size:17px}.daily-progress-row{grid-template-columns:49px 1fr auto;gap:8px}.progress-ring{width:48px;height:48px}.progress-ring:before{inset:6px}.daily-percent{font-size:19px}.daily-count{font-size:10px}.mission{font-size:10px;padding:4px 7px}.quick-grid{gap:8px}.quick-link{font-size:11px;padding:10px}}
+@media(max-width:345px){.profile-card{grid-template-columns:78px 1fr;padding:10px;gap:9px}.avatar-shell{width:76px;height:76px}.profile-name{font-size:17px}.training-card{min-height:180px}.training-card img{width:58px;height:58px}}
 </style></head>
 <body>
-<header class="top"><div class="nav"><div class="brand">BINTARA <span>SMART</span></div><div><a href="./aturan-seleksi.html">Aturan seleksi</a><a href="./peserta.html">Ruang belajar</a></div></div>
-<div class="welcome"><div class="avatar" id="avatar">BS</div><div><h1 id="greeting">Memuat profil...</h1><p>Calon Bintara Polri PTU / SPKT</p></div></div>
-<div class="level"><div class="leveltop"><span>Progres belajar</span><strong id="progressLabel">0%</strong></div><div class="bar"><i id="progressBar"></i></div></div></header>
-<main class="wrap">
-<div class="banner"><small>RUANG PERSIAPAN BINTARA PTU / SPKT</small><h2>Persiapkan dirimu. Belajar lebih terarah.</h2><p>Latihan materi, ukur perkembangan, dan evaluasi persiapanmu secara bertahap.</p></div>
-<div class="stats"><div class="stat"><small>Materi selesai</small><strong id="completedCount">0</strong><small id="moduleCount">dari 0 modul</small></div><div class="stat"><small>Simulasi dikerjakan</small><strong id="attemptCount">0</strong><small>percobaan tercatat</small></div><div class="stat"><small>Simulasi tersedia</small><strong id="simulationCount">0</strong><small>latihan CAT</small></div></div>
-<div class="sectionhead"><h2>Menu latihan</h2><small>4 bidang persiapan</small></div>
-<div class="tiles">
-<a class="tile" href="./belajar.html?area=akademik"><div class="symbol"><img src="./assets/icon-academic.svg" alt="" width="31" height="31"></div><h3>Latihan Akademik</h3><p>Pengetahuan umum, wawasan kebangsaan, numerik, bahasa Inggris, dan komputer.</p><span class="arrow">›</span></a>
-<a class="tile" href="./belajar.html?area=fisik"><div class="symbol"><img src="./assets/icon-physical.svg" alt="" width="31" height="31"></div><h3>Latihan Fisik</h3><p>Persiapan kesamaptaan A, B, renang, antropometri, dan catatan latihan.</p><span class="arrow">›</span></a>
-<a class="tile" href="./belajar.html?area=psikologi"><div class="symbol"><img src="./assets/icon-psychology.svg" alt="" width="31" height="31"></div><h3>Latihan Psikologi</h3><p>Pengenalan latihan kognitif, kepribadian, kecermatan, dan konsentrasi.</p><span class="arrow">›</span></a>
-<a class="tile" href="./belajar.html?area=wawancara"><div class="symbol"><img src="./assets/icon-interview.svg" alt="" width="31" height="31"></div><h3>Wawancara &amp; PMK</h3><p>Persiapan komunikasi, integritas, pemahaman tugas, dan pendalaman PMK.</p><span class="arrow">›</span></a>
-</div>
-<div class="sectionhead"><h2>Akses cepat</h2></div>
-<div class="quick"><a href="./simulasi.html">Mulai simulasi CAT<small>Latihan dengan timer dan nilai otomatis</small></a><a href="./peserta.html">Riwayat &amp; catatan fisik<small>Ruang belajar peserta dan catatan latihan</small></a><a href="./aturan-seleksi.html">Tahapan seleksi<small>Acuan resmi yang telah diverifikasi</small></a></div>
-<div class="sectionhead"><h2>Pengaturan &amp; bantuan</h2></div>
-<div class="settings"><a href="./settings.html">Profil dan akun <span>›</span></a><a href="./aturan-seleksi.html">Informasi aturan seleksi <span>›</span></a><a href="https://penerimaan.polri.go.id/" target="_blank" rel="noopener">Situs resmi Penerimaan Polri <span>↗</span></a><button id="logout">Keluar dari akun <span>↗</span></button></div>
-<div class="notice">BINTARA SMART adalah platform belajar independen, bukan aplikasi resmi Polri. Materi dan simulasi merupakan latihan orisinal, bukan soal resmi atau bocoran. Ketentuan tahun penerimaan yang diikuti tetap menjadi acuan.</div>
-<div id="pageMsg" class="footer">Memuat data akun...</div>
+<header class="app-header">
+ <div class="header-inner">
+  <div class="brand-row">
+   <a class="brand" href="./dashboard.html"><img src="./icon.svg" alt=""><span>BINTARA <span>SMART</span></span></a>
+   <button class="icon-btn" id="notificationBtn" aria-label="Notifikasi" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="notice-dot" aria-hidden="true"></span>
+   </button>
+  </div>
+  <div class="notification" id="notificationPanel" role="status">Periksa selalu pengumuman resmi penerimaan Polri. Acuan materi yang tersedia saat ini merujuk TA2026; ketentuan TA2027 harus menunggu pengumuman resmi.</div>
+ </div>
+</header>
+<main class="page">
+ <section class="profile-card" aria-label="Profil peserta">
+  <div class="avatar-shell"><div class="avatar" id="avatar">BS</div><span class="avatar-status"></span></div>
+  <div>
+   <div class="profile-name-row"><h1 class="profile-name" id="profileName">Memuat profil...</h1><span class="verified" title="Profil aktif">✓</span></div>
+   <p class="profile-subtitle">Persiapan Seleksi Polri</p>
+   <span class="track-pill" id="trackPill">Calon Bintara · PTU/SPKT</span>
+   <div class="profile-progress"><span id="profileProgress"></span></div>
+   <p class="profile-meta" id="profileMeta">Memuat progres belajar...</p>
+  </div>
+ </section>
+
+ <div class="daily-banner"><span class="clock">◷</span> LATIHAN HARIAN · BINTARA PTU / SPKT · BELAJAR TERARAH</div>
+
+ <h2 class="section-title">MENU LATIHAN UTAMA</h2>
+ <section class="training-grid" aria-label="Menu latihan utama">
+  <a class="training-card" href="./simulasi.html?area=akademik">
+   <img src="./assets/icon-academic.svg" alt="">
+   <h3>Tes Akademik</h3><p>Wawasan Kebangsaan, PU, Numerik, Bahasa Inggris, Komputer</p>
+   <span class="card-action"><span id="academicMeta">Memuat soal...</span><b>→</b></span>
+  </a>
+  <a class="training-card" href="./simulasi.html?area=psikologi">
+   <img src="./assets/icon-psychology.svg" alt="">
+   <h3>Tes Psikologi</h3><p>Penalaran Kognitif, Kecermatan, Pengenalan Psikologi</p>
+   <span class="card-action"><span id="psychMeta">Memuat latihan...</span><b>→</b></span>
+  </a>
+  <a class="training-card" href="./peserta.html#fitnessDate">
+   <img src="./assets/icon-physical.svg" alt="">
+   <h3>Tes Jasmani</h3><p>Kesamaptaan A &amp; B, lari, kekuatan, kelincahan</p>
+   <span class="card-action"><span id="physicalMeta">Memuat panduan...</span><b>→</b></span>
+  </a>
+  <a class="training-card" href="./belajar.html?area=kesehatan">
+   <img src="./assets/icon-health.svg" alt="">
+   <h3>Tes Kesehatan</h3><p>Rikkes I &amp; II, edukasi pemeriksaan, checklist</p>
+   <span class="card-action"><span id="healthMeta">Memuat checklist...</span><b>→</b></span>
+  </a>
+ </section>
+
+ <section class="daily-card" aria-label="Target harian">
+  <h2 class="daily-heading">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/><path d="m12 12 7-7M16 5h3v3"/></svg>
+   TARGET HARIAN
+  </h2>
+  <div class="daily-progress-row">
+   <div class="progress-ring" id="dailyRing"><span id="dailyRingText">0/4</span></div>
+   <div><div class="daily-percent" id="dailyPercent">0% Selesai</div><div class="profile-meta">Target berdasarkan aktivitas yang tersimpan hari ini</div></div>
+   <div class="daily-count" id="dailyCount">0 dari 4 misi</div>
+  </div>
+  <div class="daily-bar"><span id="dailyBar"></span></div>
+  <div class="mission-list" id="missionList">
+   <span class="mission">○ Latihan CAT</span><span class="mission">○ Review Materi</span><span class="mission">○ Catat Fisik</span><span class="mission">○ Checklist</span>
+  </div>
+  <div class="daily-foot"><span>◆</span> Konsistensi belajar · Progres diperbarui dari aktivitas akun</div>
+ </section>
+
+ <div class="quick-grid">
+  <a class="quick-link" href="./belajar.html?area=akademik">Materi pembelajaran<small>Buka 11 modul persiapan</small></a>
+  <a class="quick-link" href="./aturan-seleksi.html">Aturan seleksi<small>Lihat acuan resmi yang diverifikasi</small></a>
+ </div>
+ <div id="pageMsg" class="disclaimer">BINTARA SMART adalah platform persiapan independen, bukan aplikasi resmi Polri. Soal latihan merupakan konten orisinal.</div>
 </main>
-<nav class="bottom"><a class="active" href="./dashboard.html"><b>⌂</b>Beranda</a><a href="./belajar.html?area=akademik"><b>▤</b>Belajar</a><a href="./simulasi.html"><b>◷</b>Simulasi</a><a href="./peserta.html"><b>▣</b>Progres</a><a href="./settings.html"><b>●</b>Profil</a></nav>
+<nav class="bottom-nav" aria-label="Navigasi utama">
+ <a class="nav-item active" href="./dashboard.html" aria-current="page">
+  <svg viewBox="0 0 24 24"><path d="M3 10.6 12 3l9 7.6v10.1a.8.8 0 0 1-.8.8h-5.6v-6.2H9.4v6.2H3.8a.8.8 0 0 1-.8-.8z"/></svg><span>Beranda</span>
+ </a>
+ <a class="nav-item" href="./simulasi.html">
+  <svg viewBox="0 0 24 24"><path d="M8 3h8v2h3a1 1 0 0 1 1 1v15H4V6a1 1 0 0 1 1-1h3zm2 0v3h4V3zm-3 8h2l2 2 4-4 2 2-6 6-4-4z"/></svg><span>Tryout</span>
+ </a>
+ <a class="nav-item" href="./statistik.html">
+  <svg viewBox="0 0 24 24"><path d="M4 19h3V10H4zm6 0h4V5h-4zm7 0h3V2h-3z"/></svg><span>Statistik</span>
+ </a>
+ <a class="nav-item" href="./settings.html">
+  <svg viewBox="0 0 24 24"><path d="m19.4 13 .1-2 2-1.5-2-3.4-2.4.7-1.6-.9L15 3h-4l-.5 2.9-1.6.9-2.4-.7-2 3.4 2 1.5.1 2-2 1.5 2 3.4 2.4-.7 1.6.9L11 21h4l.5-2.9 1.6-.9 2.4.7 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7"/></svg><span>Pengaturan</span>
+ </a>
+</nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
 const KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
 const db=window.supabase.createClient(URL,KEY);
 const el=id=>document.getElementById(id);
-function showMessage(t,isError){el('pageMsg').textContent=t;el('pageMsg').className='footer'+(isError?' error':'');}
-function initials(s){return String(s||'BS').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'BS';}
+function initials(s){return String(s||'BS').trim().split(/\\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'BS';}
+function localDay(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+function safeImage(url){return typeof url==='string'&&/^https:\\/\\//i.test(url);}
+function showError(message){el('pageMsg').textContent=message;el('pageMsg').className='error-note';}
+function categoryMatch(name,pattern){return pattern.test(String(name||''));}
+function updateMissionProgress(tasks){
+ const done=tasks.filter(x=>x.done).length,percent=Math.round(done/tasks.length*100);
+ el('dailyPercent').textContent=percent+'% Selesai';
+ el('dailyCount').textContent=done+' dari '+tasks.length+' Misi Hari Ini';
+ el('dailyRingText').textContent=done+'/'+tasks.length;
+ el('dailyRing').style.background='conic-gradient(var(--gold) '+(percent*3.6)+'deg,#dfe5ec 0deg)';
+ el('dailyBar').style.width=percent+'%';
+ el('missionList').innerHTML=tasks.map(t=>'<a class="mission '+(t.done?'done':'')+'" href="'+t.href+'"><span class="mission-mark">'+(t.done?'✓':'○')+'</span>'+t.label+'</a>').join('');
+}
 async function boot(){
- const {data:{session},error}=await db.auth.getSession();
- if(error){showMessage('Sesi tidak dapat diperiksa: '+error.message,true);return;}
+ const {data:{session},error:sessionError}=await db.auth.getSession();
+ if(sessionError){showError('Sesi tidak dapat diperiksa: '+sessionError.message);return;}
  if(!session){location.replace('./peserta.html?next=dashboard.html');return;}
  const user=session.user;
- const {data:p,error:pe}=await db.from('users').select('id,full_name,role,is_active,subscription_tier').eq('id',user.id).single();
- if(pe||!p||!p.is_active||p.role!=='peserta'){showMessage('Akun peserta tidak aktif atau profil belum tersedia. Silakan masuk kembali atau hubungi admin.',true);return;}
- el('greeting').textContent='Halo, '+(p.full_name||'Calon Abdi');
- el('avatar').textContent=initials(p.full_name||user.email);
- const [mods,progress,attempts,sims]=await Promise.all([
-  db.from('study_modules').select('id',{count:'exact',head:true}).eq('track_id','BINTARA').eq('is_published',true),
-  db.from('user_module_progress').select('module_id,status,progress_percent').eq('user_id',user.id),
-  db.from('simulation_attempts').select('id,status,total_score').eq('user_id',user.id),
-  db.from('chained_simulations').select('id',{count:'exact',head:true}).eq('track_id','BINTARA').eq('is_published',true)
+ const [profileResult,categoriesResult,modulesResult,questionsResult,checklistResult,progressResult,attemptsResult,fitnessResult,checkProgressResult]=await Promise.all([
+  db.from('users').select('id,full_name,avatar_url,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single(),
+  db.from('learning_categories').select('id,name,sort_order').eq('track_id','BINTARA').eq('is_active',true),
+  db.from('study_modules').select('id,category_id,title').eq('track_id','BINTARA').eq('is_published',true),
+  db.from('questions').select('id,category_id').eq('track_id','BINTARA').eq('is_active',true),
+  db.from('admin_checklist_items').select('id,category').eq('track_id','BINTARA').eq('is_active',true),
+  db.from('user_module_progress').select('module_id,status,completed_at').eq('user_id',user.id),
+  db.from('simulation_attempts').select('id,status,total_score,submitted_at,created_at').eq('user_id',user.id).eq('track_id','BINTARA').order('created_at',{ascending:false}).limit(100),
+  db.from('physical_fitness_logs').select('test_date').eq('user_id',user.id).eq('track_id','BINTARA').order('test_date',{ascending:false}).limit(30),
+  db.from('user_checklist_progress').select('checklist_item_id,status,completed_at').eq('user_id',user.id).limit(150)
  ]);
- if(mods.error||progress.error||attempts.error||sims.error){showMessage('Sebagian statistik belum dapat dimuat. Silakan muat ulang halaman.',true);return;}
- const total=mods.count||0;
- const completed=(progress.data||[]).filter(x=>x.status==='completed').length;
- const pct=total?Math.round(completed/total*100):0;
- el('completedCount').textContent=completed;
- el('moduleCount').textContent='dari '+total+' modul';
- el('attemptCount').textContent=(attempts.data||[]).length;
- el('simulationCount').textContent=sims.count||0;
- el('progressLabel').textContent=pct+'%';
- el('progressBar').style.width=pct+'%';
- showMessage('Akun aktif: '+user.email+' · Paket '+p.subscription_tier+'.',false);
+ const errors=[profileResult,categoriesResult,modulesResult,questionsResult,checklistResult,progressResult,attemptsResult,fitnessResult,checkProgressResult].filter(x=>x.error);
+ if(errors.length){showError('Sebagian data dashboard belum dapat dimuat: '+errors[0].error.message);return;}
+ const p=profileResult.data;
+ if(!p||!p.is_active||p.role!=='peserta'){showError('Akun peserta tidak aktif atau profil tidak tersedia.');return;}
+
+ const categories=categoriesResult.data||[],modules=modulesResult.data||[],questions=questionsResult.data||[];
+ const checklist=checklistResult.data||[],progress=progressResult.data||[],attempts=attemptsResult.data||[];
+ const fitness=fitnessResult.data||[],checkProgress=checkProgressResult.data||[];
+ const catName=id=>(categories.find(c=>c.id===id)?.name||'');
+ const activeModules=new Set(modules.map(m=>m.id));
+ const completedModules=progress.filter(x=>x.status==='completed'&&activeModules.has(x.module_id)).length;
+ const completion=Math.round(completedModules/(modules.length||1)*100);
+ const avgScores=attempts.filter(x=>x.total_score!==null&&x.total_score!==undefined&&x.status==='graded').map(x=>Number(x.total_score)).filter(Number.isFinite);
+ const average=avgScores.length?(avgScores.reduce((a,b)=>a+b,0)/avgScores.length).toFixed(1):null;
+ const name=p.full_name||user.email?.split('@')[0]||'Peserta';
+ el('profileName').textContent=name;
+ el('avatar').textContent=initials(name);
+ if(safeImage(p.avatar_url)){el('avatar').innerHTML='<img src="'+p.avatar_url.replace(/"/g,'&quot;')+'" alt="Foto profil">';}
+ el('trackPill').textContent='Calon Bintara · PTU/SPKT';
+ el('profileProgress').style.width=completion+'%';
+ el('profileMeta').textContent=average?'Rata-rata skor simulasi: '+average+' · '+completedModules+' dari '+modules.length+' materi selesai':completedModules+' dari '+modules.length+' materi selesai · Belum ada skor simulasi';
+
+ const academicCats=categories.filter(c=>categoryMatch(c.name,/wawasan|pengetahuan umum|verbal|numerik|komputer/i)).map(c=>c.id);
+ const psychCats=categories.filter(c=>categoryMatch(c.name,/psikologi|kecermatan/i)).map(c=>c.id);
+ const physicalCats=categories.filter(c=>categoryMatch(c.name,/kesamaptaan|jasmani/i)).map(c=>c.id);
+ const healthCats=categories.filter(c=>categoryMatch(c.name,/kesehatan/i)).map(c=>c.id);
+ const academicQuestions=questions.filter(q=>academicCats.includes(q.category_id)).length;
+ const academicModules=modules.filter(m=>academicCats.includes(m.category_id)).length;
+ const psychQuestions=questions.filter(q=>psychCats.includes(q.category_id)).length;
+ const psychModules=modules.filter(m=>psychCats.includes(m.category_id)).length;
+ const physicalModules=modules.filter(m=>physicalCats.includes(m.category_id)).length;
+ const healthModules=modules.filter(m=>healthCats.includes(m.category_id)).length;
+ const healthChecklist=checklist.filter(x=>/kesehatan/i.test(x.category||'')).length;
+ el('academicMeta').textContent=academicQuestions+' Soal · '+academicModules+' Materi';
+ el('psychMeta').textContent=psychQuestions+' Soal Kognitif · '+psychModules+' Materi';
+ el('physicalMeta').textContent=physicalModules+' Panduan · Catatan latihan';
+ el('healthMeta').textContent=healthModules+' Materi · '+healthChecklist+' Checklist';
+
+ const today=localDay();
+ const missions=[
+  {label:'Latihan CAT',done:attempts.some(x=>x.submitted_at&&x.submitted_at.slice(0,10)===today),href:'./simulasi.html'},
+  {label:'Review Materi',done:progress.some(x=>x.status==='completed'&&x.completed_at&&x.completed_at.slice(0,10)===today),href:'./belajar.html'},
+  {label:'Catat Fisik',done:fitness.some(x=>x.test_date===today),href:'./peserta.html#fitnessDate'},
+  {label:'Checklist Rikkes',done:checkProgress.some(x=>x.status==='selesai'&&x.completed_at&&x.completed_at.slice(0,10)===today),href:'./belajar.html?area=kesehatan'}
+ ];
+ updateMissionProgress(missions);
+ el('pageMsg').textContent='Akun aktif · Paket '+(p.subscription_tier||'GRATIS')+' · Aktivitas tersimpan ke akun.';
 }
-el('logout').addEventListener('click',async()=>{await db.auth.signOut();location.href='./peserta.html';});
+el('notificationBtn').addEventListener('click',()=>{const panel=el('notificationPanel');const open=panel.classList.toggle('show');el('notificationBtn').setAttribute('aria-expanded',String(open));});
 boot();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script></body></html>
