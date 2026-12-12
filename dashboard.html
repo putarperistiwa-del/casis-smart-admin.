@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1426">
+<meta name="description" content="Dashboard peserta BINTARA SMART. Belajar, latihan, simulasi, dan pantau progres persiapan.">
+<title>BINTARA SMART — Dashboard Peserta</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#0b1426;--navy2:#14213a;--line:#e8ebf0;--gold:#d8ae55;--text:#17243b;--muted:#6d7788;--surface:#fff;--soft:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.top{background:linear-gradient(120deg,#09152b,#162d4c);color:#fff;padding:22px max(20px,calc((100% - 1100px)/2)) 32px;border-radius:0 0 26px 26px}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:950;letter-spacing:.05em}.brand span{color:var(--gold)}.nav a{color:#f3e4bd;text-decoration:none;font-size:13px;margin-left:14px}.welcome{display:flex;align-items:center;gap:15px;margin:28px 0 18px}.avatar{width:68px;height:68px;border-radius:50%;background:#fff;color:#152744;display:grid;place-items:center;font-size:23px;font-weight:900;border:3px solid #e8d7ab}.welcome h1{font-size:24px;margin:0}.welcome p{margin:3px 0 0;color:#c8d3e3}.level{max-width:570px;border:1px solid #ffffff30;background:#ffffff0b;border-radius:14px;padding:13px 15px}.leveltop{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#d6deea}.bar{height:8px;background:#ffffff25;border-radius:10px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:10px}.wrap{width:min(1100px,calc(100% - 32px));margin:25px auto 96px}.banner{background:linear-gradient(105deg,#14294a,#0e1b31);color:#fff;border-radius:17px;padding:23px;margin-bottom:24px;position:relative;overflow:hidden}.banner:after{content:"";position:absolute;right:-55px;bottom:-85px;width:220px;height:220px;border:20px solid #d8ae5533;border-radius:50%}.banner small{color:#e9cf93;font-weight:800;letter-spacing:.12em}.banner h2{font-size:22px;margin:6px 0}.banner p{margin:0;color:#cbd5e3;max-width:590px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:22px 0 12px}.sectionhead h2{font-size:20px;margin:0}.sectionhead small{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:24px;display:block;margin-top:3px}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px;min-height:168px;box-shadow:0 5px 18px #182c4810;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}.tile:hover{transform:translateY(-2px);border-color:#d9b55e}.tile .symbol{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#eaf1ff;color:#1765bd;font-size:25px;margin-bottom:13px}.tile:nth-child(2) .symbol{background:#e6f5ec;color:#288552}.tile:nth-child(3) .symbol{background:#f0eaff;color:#7750b2}.tile:nth-child(4) .symbol{background:#fff0df;color:#cf791d}.tile h3{font-size:17px;margin:0 0 5px}.tile p{font-size:13px;color:var(--muted);margin:0;max-width:360px}.arrow{position:absolute;right:17px;bottom:18px;font-size:23px;color:#7b8799}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}.quick a{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;text-decoration:none;color:var(--text);font-weight:750}.quick small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.settings{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.settings a,.settings button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 17px;text-align:left;background:#fff;color:var(--text);text-decoration:none;border:0;border-bottom:1px solid var(--line);font:inherit;cursor:pointer}.settings a:last-child{border-bottom:0}.settings small{display:block;color:var(--muted);font-size:12px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#0b1426;color:#fff;display:flex;justify-content:center;gap:0;padding:9px max(10px,calc((100% - 850px)/2)) calc(9px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #07112224}.bottom a{flex:1;text-align:center;text-decoration:none;color:#c3ccda;font-size:11px;padding:3px}.bottom a.active{color:var(--gold)}.bottom b{display:block;font-size:20px;line-height:1.4}.muted{color:var(--muted)}.notice{padding:12px;border-radius:11px;background:#fff7e7;color:#76551b;font-size:13px;margin:14px 0}.error{background:#fff0f0;color:#922}.footer{text-align:center;color:var(--muted);font-size:11px;margin:24px auto;max-width:760px}
+@media(min-width:740px){.tiles{grid-template-columns:repeat(2,1fr)}.tile{min-height:175px}.wrap{margin-top:30px}.top{padding-bottom:36px}}@media(max-width:580px){.top{padding:17px 16px 25px}.nav a{margin-left:8px;font-size:12px}.welcome h1{font-size:21px}.banner h2{font-size:19px}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:20px}.tiles{gap:10px}.tile{padding:14px;min-height:190px}.tile h3{font-size:15px}.tile p{font-size:12px}.quick{grid-template-columns:1fr}.wrap{margin-top:17px}.sectionhead h2{font-size:18px}}
+</style></head>
+<body>
+<header class="top"><div class="nav"><div class="brand">BINTARA <span>SMART</span></div><div><a href="./aturan-seleksi.html">Aturan seleksi</a><a href="./peserta.html">Ruang belajar</a></div></div>
+<div class="welcome"><div class="avatar" id="avatar">BS</div><div><h1 id="greeting">Memuat profil...</h1><p>Calon Bintara Polri PTU / SPKT</p></div></div>
+<div class="level"><div class="leveltop"><span>Progres belajar</span><strong id="progressLabel">0%</strong></div><div class="bar"><i id="progressBar"></i></div></div></header>
+<main class="wrap">
+<div class="banner"><small>RUANG PERSIAPAN BINTARA PTU / SPKT</small><h2>Persiapkan dirimu. Belajar lebih terarah.</h2><p>Latihan materi, ukur perkembangan, dan evaluasi persiapanmu secara bertahap.</p></div>
+<div class="stats"><div class="stat"><small>Materi selesai</small><strong id="completedCount">0</strong><small id="moduleCount">dari 0 modul</small></div><div class="stat"><small>Simulasi dikerjakan</small><strong id="attemptCount">0</strong><small>percobaan tercatat</small></div><div class="stat"><small>Simulasi tersedia</small><strong id="simulationCount">0</strong><small>latihan CAT</small></div></div>
+<div class="sectionhead"><h2>Menu latihan</h2><small>4 bidang persiapan</small></div>
+<div class="tiles">
+<a class="tile" href="./belajar.html?area=akademik"><div class="symbol">▤</div><h3>Latihan Akademik</h3><p>Pengetahuan umum, wawasan kebangsaan, numerik, bahasa Inggris, dan komputer.</p><span class="arrow">›</span></a>
+<a class="tile" href="./belajar.html?area=fisik"><div class="symbol">↗</div><h3>Latihan Fisik</h3><p>Persiapan kesamaptaan A, B, renang, antropometri, dan catatan latihan.</p><span class="arrow">›</span></a>
+<a class="tile" href="./belajar.html?area=psikologi"><div class="symbol">◉</div><h3>Latihan Psikologi</h3><p>Pengenalan latihan kognitif, kepribadian, kecermatan, dan konsentrasi.</p><span class="arrow">›</span></a>
+<a class="tile" href="./belajar.html?area=wawancara"><div class="symbol">☷</div><h3>Wawancara &amp; PMK</h3><p>Persiapan komunikasi, integritas, pemahaman tugas, dan pendalaman PMK.</p><span class="arrow">›</span></a>
+</div>
+<div class="sectionhead"><h2>Akses cepat</h2></div>
+<div class="quick"><a href="./simulasi.html">Mulai simulasi CAT<small>Latihan dengan timer dan nilai otomatis</small></a><a href="./peserta.html">Riwayat &amp; catatan fisik<small>Ruang belajar peserta dan catatan latihan</small></a><a href="./aturan-seleksi.html">Tahapan seleksi<small>Acuan resmi yang telah diverifikasi</small></a></div>
+<div class="sectionhead"><h2>Pengaturan &amp; bantuan</h2></div>
+<div class="settings"><a href="./peserta.html">Profil dan akun <span>›</span></a><a href="./aturan-seleksi.html">Informasi aturan seleksi <span>›</span></a><a href="https://penerimaan.polri.go.id/" target="_blank" rel="noopener">Situs resmi Penerimaan Polri <span>↗</span></a><button id="logout">Keluar dari akun <span>↗</span></button></div>
+<div class="notice">BINTARA SMART adalah platform belajar independen, bukan aplikasi resmi Polri. Materi dan simulasi merupakan latihan orisinal, bukan soal resmi atau bocoran. Ketentuan tahun penerimaan yang diikuti tetap menjadi acuan.</div>
+<div id="pageMsg" class="footer">Memuat data akun...</div>
+</main>
+<nav class="bottom"><a class="active" href="./dashboard.html"><b>⌂</b>Beranda</a><a href="./belajar.html?area=akademik"><b>▤</b>Belajar</a><a href="./simulasi.html"><b>◷</b>Simulasi</a><a href="./peserta.html"><b>▣</b>Progres</a><a href="./aturan-seleksi.html"><b>ⓘ</b>Info</a></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
+const KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
+const db=window.supabase.createClient(URL,KEY);
+const el=id=>document.getElementById(id);
+function showMessage(t,isError){el('pageMsg').textContent=t;el('pageMsg').className='footer'+(isError?' error':'');}
+function initials(s){return String(s||'BS').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'BS';}
+async function boot(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error){showMessage('Sesi tidak dapat diperiksa: '+error.message,true);return;}
+ if(!session){location.replace('./peserta.html?next=dashboard.html');return;}
+ const user=session.user;
+ const {data:p,error:pe}=await db.from('users').select('id,full_name,role,is_active,subscription_tier').eq('id',user.id).single();
+ if(pe||!p||!p.is_active||p.role!=='peserta'){showMessage('Akun peserta tidak aktif atau profil belum tersedia. Silakan masuk kembali atau hubungi admin.',true);return;}
+ el('greeting').textContent='Halo, '+(p.full_name||'Calon Abdi');
+ el('avatar').textContent=initials(p.full_name||user.email);
+ const [mods,progress,attempts,sims]=await Promise.all([
+  db.from('study_modules').select('id',{count:'exact',head:true}).eq('track_id','BINTARA').eq('is_published',true),
+  db.from('user_module_progress').select('module_id,status,progress_percent').eq('user_id',user.id),
+  db.from('simulation_attempts').select('id,status,total_score').eq('user_id',user.id),
+  db.from('chained_simulations').select('id',{count:'exact',head:true}).eq('track_id','BINTARA').eq('is_published',true)
+ ]);
+ if(mods.error||progress.error||attempts.error||sims.error){showMessage('Sebagian statistik belum dapat dimuat. Silakan muat ulang halaman.',true);return;}
+ const total=mods.count||0;
+ const completed=(progress.data||[]).filter(x=>x.status==='completed').length;
+ const pct=total?Math.round(completed/total*100):0;
+ el('completedCount').textContent=completed;
+ el('moduleCount').textContent='dari '+total+' modul';
+ el('attemptCount').textContent=(attempts.data||[]).length;
+ el('simulationCount').textContent=sims.count||0;
+ el('progressLabel').textContent=pct+'%';
+ el('progressBar').style.width=pct+'%';
+ showMessage('Akun aktif: '+user.email+' · Paket '+p.subscription_tier+'.',false);
+}
+el('logout').addEventListener('click',async()=>{await db.auth.signOut();location.href='./peserta.html';});
+boot();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
