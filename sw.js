@@ -1,4 +1,4 @@
-const CACHE_NAME = "bintara-smart-shell-v11";
+const CACHE_NAME = "bintara-smart-shell-v12";
 const CACHE_PREFIX = "bintara-smart-";
 const SHELL = [
   "./",
@@ -25,6 +25,10 @@ const SHELL = [
   "./assets/icon-psychology.svg",
   "./assets/icon-physical.svg",
   "./assets/icon-health.svg",
+  "./assets/illustrations/academic.svg",
+  "./assets/illustrations/psychology.svg",
+  "./assets/illustrations/physical.svg",
+  "./assets/illustrations/health.svg",
   "./assets/icon-academic.svg",
   "./assets/icon-physical.svg",
   "./assets/icon-psychology.svg",
