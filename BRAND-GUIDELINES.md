@@ -5,7 +5,12 @@
 - Palet: Navy–Gold.
 - Nama produk: BINTARA SMART.
 - Deskripsi: Bimbingan Belajar Seleksi Bintara Polri PTU/SPKT.
-- Tagline kerja: **Belajar • Berlatih • Siap Seleksi**.
+- Tagline resmi: **Belajar • Berlatih • Siap Seleksi**.
+
+## Tagline resmi
+**Belajar • Berlatih • Siap Seleksi**
+
+Gunakan tagline dengan pemisah titik tengah (•), kapitalisasi seperti di atas, dan tanpa tanda baca penutup. Tagline digunakan pada splash screen, materi pengenalan, dan materi promosi. Jangan menambahkan klaim kelulusan atau afiliasi resmi.
 
 ## Prinsip penggunaan
 Identitas ini adalah merek produk pendidikan independen. BINTARA SMART bukan aplikasi resmi Polri dan tidak boleh menggunakan atau meniru lambang, logo, atribut, atau identitas resmi Polri. Hindari klaim afiliasi, dukungan, atau jaminan kelulusan.
