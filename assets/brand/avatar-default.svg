@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title id="title">Avatar default BINTARA SMART</title>
+<desc id="desc">Ilustrasi vektor netral seorang peserta belajar, dengan warna navy, emas, dan putih.</desc>
+<defs><clipPath id="clip"><circle cx="128" cy="128" r="120"/></clipPath></defs>
+<circle cx="128" cy="128" r="124" fill="#0D2B52" stroke="#D4AF37" stroke-width="8"/>
+<g clip-path="url(#clip)">
+<circle cx="128" cy="95" r="49" fill="#F0C7A4"/>
+<path d="M77 91c-3-44 19-67 53-67 37 0 56 27 51 69-12-7-22-19-26-32-19 17-45 25-78 25z" fill="#18283A"/>
+<path d="M91 136c11 11 23 16 37 16s26-5 37-16l14 21 35 21v78H42v-78l35-21z" fill="#FFFFFF"/>
+<path d="M84 151 128 183l44-32 18 27-27 78H93l-27-78z" fill="#14406B"/>
+<path d="M128 183v73" stroke="#D4AF37" stroke-width="5"/>
+<path d="m128 196 8 13-8 13-8-13z" fill="#D4AF37"/>
+<path d="M91 105c7 5 14 5 21 0m32 0c7 5 14 5 21 0" fill="none" stroke="#704B3C" stroke-width="4" stroke-linecap="round"/>
+<path d="M112 127c10 8 22 8 32 0" fill="none" stroke="#A85E56" stroke-width="4" stroke-linecap="round"/>
+</g></svg>
