@@ -190,3 +190,17 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jika suatu kategori belum memiliki paket aktif, tampilkan keadaan kosong yang informatif tanpa membuat paket fiktif.
 - Tata letak harus responsif dan mudah digunakan di ponsel, konsisten dengan navigasi bawah peserta dan identitas visual navy–gold.
 
+## Standar halaman Materi Belajar
+- Pilihan: **A — Materi berbentuk modul**.
+- Susun materi secara hierarkis berdasarkan kategori tes, bab, dan subbab/modul. Struktur kategori mengikuti ruang lingkup BINTARA SMART: Tes Akademik, Tes Psikologi, Tes Jasmani, dan Tes Kesehatan.
+- Setiap modul sekurang-kurangnya memiliki judul, ringkasan/tujuan pembelajaran, isi materi, dan status publikasi. Tambahkan estimasi durasi atau prasyarat hanya jika datanya ditetapkan.
+- Materi disajikan berurutan agar peserta dapat belajar bertahap, tetapi navigasi antar-modul tetap jelas. Peserta dapat membuka kembali modul yang telah dipelajari.
+- Catat progres penyelesaian per peserta dan per modul. Status progres harus berasal dari aktivitas yang benar-benar tercatat; jangan menandai modul selesai hanya karena halaman dibuka.
+- Sediakan tindakan **Lanjutkan belajar** yang mengarahkan peserta ke modul terakhir yang relevan, jika riwayat belajar tersedia.
+- Latihan atau tryout terkait dapat ditautkan dari modul, tetapi hasil latihan tetap dicatat terpisah dari status penyelesaian materi dan XP.
+- Admin yang berwenang dapat membuat, mengubah, mengurutkan, menerbitkan, mengarsipkan, dan menonaktifkan modul. Perubahan konten harus memiliki validasi dan tidak boleh menghapus riwayat progres peserta secara tidak sengaja.
+- Materi yang belum diterbitkan atau tidak tersedia untuk jalur peserta tidak boleh tampil sebagai materi aktif. Tampilkan keadaan kosong yang informatif bila suatu kategori belum memiliki modul.
+- Konten harus memiliki sumber dan tanggal pembaruan bila memuat informasi faktual tentang tahapan atau aturan seleksi. Bedakan materi persiapan umum dari ketentuan resmi yang telah diverifikasi.
+- Struktur modul dapat dikembangkan dengan ilustrasi, gambar, atau video sebagai media pendukung; media bukan syarat agar modul dapat diterbitkan.
+- Halaman harus responsif, mudah dibaca di ponsel, konsisten dengan palet navy–gold dan tipografi Poppins, serta tidak menggunakan lambang atau identitas resmi Polri.
+- BINTARA SMART adalah platform persiapan independen. Materi tidak boleh menjanjikan kelulusan atau menyatakan bahwa konten merupakan materi resmi Polri tanpa bukti dan izin yang sah.
