@@ -348,4 +348,11 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pada detail halaman materi, gunakan ikon bookmark untuk tindakan simpan/hapus halaman aktif. Status tersimpan harus dibedakan secara visual dan melalui label/status aksesibel.
 - Daftar Materi Favorit harus dapat kembali ke halaman materi yang dirujuk dan tetap mengikuti hak akses serta status publikasi konten.
 - Jangan menambahkan item Favorit ke navigasi bawah utama peserta; aksesnya tetap berada dalam konteks Materi Belajar.
+## Standar urutan daftar Materi Favorit
+- Pilihan: **A — Favorit terbaru disimpan di paling atas**.
+- Urutkan halaman favorit berdasarkan waktu penyimpanan terbaru ke terlama (descending).
+- Tampilkan informasi waktu/tanggal disimpan secara ringkas bila tersedia, menggunakan zona waktu lokal pengguna secara konsisten.
+- Urutan diperbarui setelah peserta berhasil menyimpan favorit baru; penghapusan favorit menghilangkan item dari daftar setelah perubahan berhasil disimpan.
+- Jangan mengubah urutan berdasarkan aktivitas membuka halaman; urutan merepresentasikan waktu favorit ditambahkan, bukan terakhir dikunjungi.
+- Jika waktu penyimpanan tidak tersedia atau gagal dimuat, jangan mengarang tanggal; tetap tampilkan item dengan penanda waktu yang tidak tersedia.
 
