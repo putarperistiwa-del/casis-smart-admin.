@@ -341,4 +341,11 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jika penyimpanan gagal, jangan menampilkan status favorit berhasil; beri pesan yang jelas dan sediakan kesempatan mencoba kembali.
 - Hindari menyimpan salinan isi materi ke data favorit. Simpan referensi/ID halaman agar perubahan konten tetap mengikuti sumber materi yang diterbitkan.
 - Jika halaman diarsipkan atau dihapus oleh admin, tangani referensi favorit secara aman dan tampilkan status konten tidak tersedia bila diperlukan; jangan mengarahkan peserta ke konten draf.
+## Standar akses ke Materi Favorit
+- Pilihan: **A — Ikon bookmark pada halaman Materi Belajar**.
+- Tempatkan ikon bookmark pada area header halaman Materi Belajar, mudah ditemukan tetapi tidak mengalahkan judul halaman atau kontrol pencarian/filter.
+- Ikon membuka halaman/daftar **Materi Favorit**; jangan gunakan ikon tanpa nama aksesibel. Berikan label teks atau tooltip **Materi Favorit** dan nama aksesibel yang setara untuk pembaca layar.
+- Pada detail halaman materi, gunakan ikon bookmark untuk tindakan simpan/hapus halaman aktif. Status tersimpan harus dibedakan secara visual dan melalui label/status aksesibel.
+- Daftar Materi Favorit harus dapat kembali ke halaman materi yang dirujuk dan tetap mengikuti hak akses serta status publikasi konten.
+- Jangan menambahkan item Favorit ke navigasi bawah utama peserta; aksesnya tetap berada dalam konteks Materi Belajar.
 
