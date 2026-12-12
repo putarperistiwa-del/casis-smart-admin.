@@ -32,6 +32,13 @@ Identitas ini adalah merek produk pendidikan independen. BINTARA SMART bukan apl
 - Subheading: Poppins SemiBold / 600.
 - Isi: Poppins Regular / 400.
 
+## Ikon menu latihan
+Empat ikon kategori memakai gaya **Flat Modern** pada latar navy (#0D2B52), dengan garis utama emas (#D4AF37) dan detail putih (#FFFFFF). Set ikon dibuat konsisten dalam kanvas 128×128 dengan sudut membulat dan emblem bintang kecil sebagai penanda kategori produk.
+- `assets/icon-academic.svg` — buku terbuka: Tes Akademik.
+- `assets/icon-psychology.svg` — otak/jaringan berpikir: Tes Psikologi.
+- `assets/icon-physical.svg` — pelari: Tes Jasmani.
+- `assets/icon-health.svg` — perisai dan tanda medis: Tes Kesehatan.
+
 ## Aset sumber
 - `icon.svg`: simbol perisai B + buku terbuka; ikon situs dan aplikasi.
 - `assets/brand/logo-mark.svg`: simbol tanpa wordmark.
