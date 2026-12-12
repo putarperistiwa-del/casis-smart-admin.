@@ -307,3 +307,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Setelah panel diterapkan atau ditutup, ringkasan filter aktif harus tetap terlihat agar peserta memahami mengapa daftar modul terbatasi.
 - Pada ponsel, panel filter dapat berupa bottom sheet atau panel ringkas yang mudah ditutup, tidak menutupi navigasi penting, dan mendukung ukuran teks/area sentuh yang memadai.
 - Jangan menampilkan kontrol filter yang belum didukung sistem atau tidak memiliki data valid. Prioritaskan kesederhanaan dan hindari menambah filter hanya sebagai dekorasi.
+
+
+## Standar keadaan kosong hasil pencarian Materi Belajar
+- Pilihan: **C — Ilustrasi, pesan, dan tombol tindakan**.
+- Jika pencarian dan/atau filter tidak menghasilkan modul yang cocok, tampilkan empty state khusus hasil kosong; jangan menyamarkannya sebagai kegagalan jaringan atau kesalahan sistem.
+- Gunakan ilustrasi karakter pemandu BINTARA SMART dengan gaya Flat Modern dan palet navy–gold, konsisten dengan master karakter dan tidak menyerupai identitas resmi Polri.
+- Tampilkan judul **Materi tidak ditemukan** dan penjelasan singkat bahwa tidak ada modul yang sesuai dengan kata kunci atau filter saat ini.
+- Sediakan tombol utama **Reset Pencarian dan Filter**. Tombol ini menghapus kata kunci, seluruh filter kategori/status, dan chip filter aktif, lalu memuat kembali semua modul yang diterbitkan dan tersedia untuk jalur peserta.
+- Reset hanya mengubah kriteria tampilan; tidak boleh menghapus data progres peserta.
+- Jika memang belum ada modul yang diterbitkan, tampilkan empty state berbeda yang menjelaskan bahwa belum ada materi tersedia; jangan menyarankan reset pencarian sebagai solusi.
+- Pastikan empty state responsif, ringkas, dan tombol dapat diakses melalui sentuhan maupun teknologi bantu.
