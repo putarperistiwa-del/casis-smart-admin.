@@ -11,6 +11,7 @@ Platform persiapan seleksi Bintara Polri PTU berkemampuan SPKT. Produk ini merup
 - Simulasi peserta: `simulasi.html`
 - Panel admin materi dan bank soal: `admin.html`
 - Pengelola simulasi admin: `admin-simulasi.html`
+- Panduan penggunaan admin: `panduan-admin.html`
 
 ## Teknologi
 - HTML, CSS, JavaScript
