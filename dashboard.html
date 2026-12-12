@@ -221,7 +221,7 @@ async function boot(){
  const name=p.full_name||user.email?.split('@')[0]||'Peserta';
  el('profileName').textContent=name;
  el('avatar').textContent=initials(name);
- if(safeImage(p.avatar_url)){el('avatar').innerHTML='<img src="'+p.avatar_url.replace(/"/g,'&quot;')+'" alt="Foto profil">';}
+ if(safeImage(p.avatar_url)){const photo=document.createElement('img');photo.src=p.avatar_url;photo.alt='Foto profil';el('avatar').replaceChildren(photo);}
  el('trackPill').textContent='Calon Bintara · PTU/SPKT';
  el('profileProgress').style.width=completion+'%';
  el('profileMeta').textContent=average?'Rata-rata skor simulasi: '+average+' · '+completedModules+' dari '+modules.length+' materi selesai':completedModules+' dari '+modules.length+' materi selesai · Belum ada skor simulasi';
