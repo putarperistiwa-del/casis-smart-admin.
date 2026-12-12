@@ -156,3 +156,16 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Navigasi harus mudah dijangkau dengan ibu jari, memperhitungkan safe area perangkat, dan tidak menutupi konten halaman.
 - Materi belajar dan empat kategori tes tetap dapat diakses dari beranda; jangan menambah item navigasi bawah hanya untuk menduplikasi tautan tersebut.
 - Jangan memasukkan menu admin ke navigasi peserta. Akses admin harus mengikuti otorisasi peran di sisi server.
+
+## Standar halaman Statistik peserta
+- Pilihan: **A — Visual Dashboard**.
+- Halaman Statistik memprioritaskan ringkasan performa yang mudah dipahami: skor terbaru/terbaik atau rata-rata yang definisinya jelas, perkembangan skor dari waktu ke waktu, dan perbandingan performa antar kategori tes.
+- Gunakan grafik yang memiliki judul, label sumbu/periode, satuan skor, dan keterangan yang dapat dipahami; jangan menyajikan grafik dekoratif tanpa makna analitis.
+- Perbandingan kategori harus menggunakan skala dan metode skor yang konsisten. Jika paket tes memiliki jumlah soal, bobot, atau skala berbeda, tampilkan konteks tersebut dan jangan membandingkan skor mentah secara langsung.
+- Sertakan indikator kategori yang perlu ditingkatkan berdasarkan hasil latihan yang tersedia. Jelaskan dasar pengelompokan; jangan menyebutnya sebagai prediksi kelulusan.
+- Riwayat tryout ditampilkan sebagai bagian pendukung di bawah ringkasan visual, dengan tanggal, nama simulasi, skor, dan akses ke rincian hasil bila tersedia.
+- Tampilkan keadaan kosong yang informatif bila peserta belum memiliki hasil tryout; jangan membuat data contoh seolah-olah merupakan hasil peserta.
+- Statistik harus responsif, dapat dibaca pada ponsel, dan menggunakan palet navy–gold serta tipografi Poppins secara konsisten.
+- Bedakan data latihan, XP, level, dan lencana. XP bukan skor kemampuan dan bukan prediksi kelulusan.
+- Statistik hanya boleh menampilkan data milik peserta yang sedang masuk; pembatasan akses wajib ditegakkan melalui autentikasi dan kebijakan RLS di backend.
+
