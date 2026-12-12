@@ -120,3 +120,11 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Setiap kartu memuat ikon kategori, nama tes, deskripsi singkat, dan tautan/tindakan untuk membuka materi atau latihan terkait.
 - Keempat kartu harus terlihat sebagai satu kelompok utama tanpa perlu digeser secara horizontal.
 - Jaga tinggi kartu, jarak, ukuran ikon, dan area sentuh tetap konsisten. Pada layar sangat sempit, sesuaikan ukuran teks dan padding tanpa mengubah urutan kategori.
+
+## Standar tampilan profil di bagian atas beranda
+- Pilihan: **A — Profil ringkas**.
+- Tampilkan avatar/foto profil, nama peserta, dan jalur persiapan (Bintara PTU/SPKT) dalam satu kartu profil yang kompak.
+- Profil berfungsi sebagai identitas dan konteks akun, bukan sebagai area sambutan atau promosi yang mengambil ruang besar.
+- Jangan menampilkan sapaan panjang, statistik progres, XP, atau target harian di dalam kartu profil beranda.
+- Gunakan avatar bawaan bila peserta belum mengunggah foto. Nama dan jalur harus tetap terbaca pada layar ponsel kecil.
+- Pertahankan konsistensi dengan palet navy–gold dan tipografi Poppins.
