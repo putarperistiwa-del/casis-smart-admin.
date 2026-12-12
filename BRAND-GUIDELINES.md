@@ -39,6 +39,13 @@ Empat ikon kategori memakai gaya **Flat Modern** pada latar navy (#0D2B52), deng
 - `assets/icon-physical.svg` — pelari: Tes Jasmani.
 - `assets/icon-health.svg` — perisai dan tanda medis: Tes Kesehatan.
 
+## Standar ilustrasi pembelajaran
+Gunakan gaya **Flat Modern** dengan palet navy (#0D2B52), navy sekunder (#14406B), emas (#D4AF37), emas muda (#F6D37A), dan putih. Bentuk sederhana, bidang warna bersih, minim detail, tanpa foto realistis dan tanpa lambang resmi Polri. Ilustrasi kategori SVG 640×360:
+- `assets/illustrations/academic.svg` — buku dan catatan belajar.
+- `assets/illustrations/psychology.svg` — otak dan simbol berpikir.
+- `assets/illustrations/physical.svg` — figur berlari dan stopwatch.
+- `assets/illustrations/health.svg` — perisai medis dan daftar pemeriksaan.
+
 ## Aset sumber
 - `icon.svg`: simbol perisai B + buku terbuka; ikon situs dan aplikasi.
 - `assets/brand/logo-mark.svg`: simbol tanpa wordmark.
