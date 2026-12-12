@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b1424"/><path d="M256 70 390 120v118c0 94-56 159-134 204-78-45-134-110-134-204V120z" fill="#172b46" stroke="#e1bd70" stroke-width="18"/><path d="M180 180h105c48 0 72 24 72 60 0 25-13 43-35 52 29 8 46 29 46 59 0 43-31 69-82 69H180z" fill="#e1bd70"/><path d="M225 220v52h55c20 0 30-9 30-26s-10-26-30-26zm0 91v68h61c22 0 34-11 34-34s-12-34-34-34z" fill="#0b1424"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">BINTARA SMART — Simbol B</title><desc id="desc">Perisai modern berisi huruf B dan buku terbuka, dalam warna navy dan emas.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F6D37A"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
+<rect width="512" height="512" rx="104" fill="#0D2B52"/>
+<path d="M256 52 414 110v139c0 102-61 168-158 222C159 417 98 351 98 249V110z" fill="#14406B" stroke="url(#g)" stroke-width="18" stroke-linejoin="round"/>
+<path d="M183 151h119c57 0 88 28 88 74 0 30-16 53-43 64 35 11 55 36 55 72 0 52-38 83-99 83H183z" fill="url(#g)"/>
+<path d="M231 197v74h65c29 0 44-13 44-37s-15-37-44-37zm0 118v83h70c31 0 48-14 48-42s-17-41-48-41z" fill="#0D2B52"/>
+<path d="M151 393c39-21 73-20 105 5 32-25 66-26 105-5v43c-39-20-73-18-105 8-32-26-66-28-105-8z" fill="#fff" stroke="#D4AF37" stroke-width="9" stroke-linejoin="round"/>
+<path d="M256 399v44" stroke="#14406B" stroke-width="7"/>
+</svg>
