@@ -169,3 +169,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Bedakan data latihan, XP, level, dan lencana. XP bukan skor kemampuan dan bukan prediksi kelulusan.
 - Statistik hanya boleh menampilkan data milik peserta yang sedang masuk; pembatasan akses wajib ditegakkan melalui autentikasi dan kebijakan RLS di backend.
 
+## Standar halaman Hasil Tryout
+- Pilihan: **B — Pembahasan soal sebagai fokus utama**.
+- Setelah tryout selesai, halaman hasil memprioritaskan evaluasi per soal: nomor soal, jawaban peserta, kunci jawaban, status benar/salah/kosong, dan pembahasan yang relevan.
+- Skor keseluruhan dan ringkasan jumlah benar/salah/kosong tetap ditampilkan pada bagian atas sebagai konteks, tetapi tidak mendominasi halaman.
+- Pembahasan hanya ditampilkan sesuai konfigurasi paket dan izin konten. Jika kunci atau pembahasan belum tersedia/diizinkan, tampilkan status yang jelas dan jangan mengarang penjelasan.
+- Sediakan navigasi antarsoal dan filter sederhana (misalnya semua, benar, salah, kosong) bila jumlah soal cukup banyak; pertahankan posisi dan keterbacaan pada perangkat seluler.
+- Jawaban yang dipilih peserta harus dibedakan secara visual dari kunci jawaban. Jangan mengandalkan warna saja; sertakan label/status teks.
+- Tampilkan alasan jawaban benar secara ringkas, berbasis materi yang dapat diverifikasi, dan hindari pembahasan yang mengklaim sebagai ketentuan resmi tanpa sumber.
+- Berikan tindakan lanjutan yang jelas, seperti kembali ke daftar tryout atau mengulang latihan jika paket mengizinkan.
+- Jangan menyamakan hasil tryout dengan nilai resmi seleksi atau menyajikannya sebagai prediksi/jaminan kelulusan.
+
