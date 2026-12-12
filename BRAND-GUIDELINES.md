@@ -355,4 +355,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Urutan diperbarui setelah peserta berhasil menyimpan favorit baru; penghapusan favorit menghilangkan item dari daftar setelah perubahan berhasil disimpan.
 - Jangan mengubah urutan berdasarkan aktivitas membuka halaman; urutan merepresentasikan waktu favorit ditambahkan, bukan terakhir dikunjungi.
 - Jika waktu penyimpanan tidak tersedia atau gagal dimuat, jangan mengarang tanggal; tetap tampilkan item dengan penanda waktu yang tidak tersedia.
+## Standar pencarian dan filter Materi Favorit
+- Pilihan: **C — Pencarian teks dan filter kategori**.
+- Sediakan kolom pencarian untuk mencocokkan judul modul dan judul halaman favorit; pencarian mengabaikan perbedaan huruf besar/kecil.
+- Sediakan filter kategori: Semua, Tes Akademik, Tes Psikologi, Tes Jasmani, dan Tes Kesehatan.
+- Pencarian teks dan filter kategori harus dapat digunakan bersamaan; hasil wajib memenuhi kedua kriteria aktif.
+- Kategori **Semua** menjadi kondisi awal. Perubahan kata kunci atau kategori tidak boleh mengubah urutan favorit terbaru-ke-terlama.
+- Sediakan tindakan **Reset** untuk menghapus kata kunci dan mengembalikan kategori ke Semua.
+- Tampilkan keadaan kosong yang berbeda untuk (1) tidak ada favorit tersimpan dan (2) tidak ada hasil yang cocok dengan pencarian/filter. Pada kondisi kedua, tawarkan reset pencarian/filter.
+- Filter hanya berlaku pada favorit milik peserta yang sedang masuk. Jangan membocorkan judul atau konten favorit milik akun lain.
+- Pada ponsel, kolom pencarian dan filter harus ringkas, mudah disentuh, serta tidak mengambil ruang berlebihan dari daftar.
 
