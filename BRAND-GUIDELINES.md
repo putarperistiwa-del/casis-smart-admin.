@@ -204,3 +204,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Struktur modul dapat dikembangkan dengan ilustrasi, gambar, atau video sebagai media pendukung; media bukan syarat agar modul dapat diterbitkan.
 - Halaman harus responsif, mudah dibaca di ponsel, konsisten dengan palet navy–gold dan tipografi Poppins, serta tidak menggunakan lambang atau identitas resmi Polri.
 - BINTARA SMART adalah platform persiapan independen. Materi tidak boleh menjanjikan kelulusan atau menyatakan bahwa konten merupakan materi resmi Polri tanpa bukti dan izin yang sah.
+
+## Standar tampilan Detail Modul
+- Pilihan: **B — Materi dibagi per halaman**.
+- Setiap modul dibagi menjadi halaman-halaman pendek yang tersusun berurutan; satu halaman membahas satu subtopik atau satu gagasan utama.
+- Tampilkan judul modul, judul halaman/subtopik, dan indikator posisi/progres (misalnya halaman 2 dari 6) secara jelas.
+- Sediakan navigasi **Sebelumnya** dan **Berikutnya** yang konsisten serta mudah dijangkau pada layar ponsel. Navigasi tidak boleh menghapus progres yang telah tercatat.
+- Sediakan akses ke daftar isi/daftar halaman agar peserta dapat berpindah ke bagian yang sudah tersedia. Tandai halaman aktif dan status penyelesaian dengan label yang jelas.
+- Simpan posisi belajar terakhir per peserta dan per modul agar peserta dapat melanjutkan dari halaman terakhir yang dibuka.
+- Status halaman selesai harus mengikuti aturan penyelesaian yang ditetapkan aplikasi (misalnya tindakan tandai selesai atau penyelesaian aktivitas yang diwajibkan), bukan sekadar halaman pernah dimuat.
+- Gunakan tipografi yang nyaman dibaca, paragraf ringkas, subjudul, daftar, dan ilustrasi seperlunya. Hindari memecah satu gagasan secara tidak wajar hanya untuk menambah jumlah halaman.
+- Pada halaman terakhir modul, tampilkan rangkuman dan tautan latihan terkait bila tersedia. Jangan otomatis menyatakan peserta menguasai materi hanya karena seluruh halaman dibuka.
+- Halaman harus responsif, dapat digunakan dengan keyboard/pembaca layar, dan konsisten dengan identitas navy–gold serta tipografi Poppins.
