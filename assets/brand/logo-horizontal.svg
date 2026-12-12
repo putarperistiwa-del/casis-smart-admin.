@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title">
+<title id="title">BINTARA SMART — Logo Horizontal</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F6D37A"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
+<g transform="translate(15 0) scale(.58)"><path d="M256 52 414 110v139c0 102-61 168-158 222C159 417 98 351 98 249V110z" fill="#14406B" stroke="url(#g)" stroke-width="18"/><path d="M183 151h119c57 0 88 28 88 74 0 30-16 53-43 64 35 11 55 36 55 72 0 52-38 83-99 83H183z" fill="url(#g)"/><path d="M231 197v74h65c29 0 44-13 44-37s-15-37-44-37zm0 118v83h70c31 0 48-14 48-42s-17-41-48-41z" fill="#0D2B52"/><path d="M151 393c39-21 73-20 105 5 32-25 66-26 105-5v43c-39-20-73-18-105 8-32-26-66-28-105-8z" fill="#fff" stroke="#D4AF37" stroke-width="9"/><path d="M256 399v44" stroke="#14406B" stroke-width="7"/></g>
+<text x="370" y="143" font-family="Arial,Helvetica,sans-serif" font-size="91" font-weight="800" fill="#0D2B52">BINTARA</text><text x="370" y="237" font-family="Arial,Helvetica,sans-serif" font-size="91" font-weight="800" fill="#D4AF37">SMART</text>
+</svg>
