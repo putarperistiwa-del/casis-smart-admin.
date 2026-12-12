@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102d4e">
+<title>BINTARA SMART — Statistik</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#0d2948;--navy2:#19456e;--gold:#d5ae45;--ink:#182a40;--muted:#66758b;--line:#dfe5ec;--paper:#f4f6f9;--white:#fff;--shadow:0 5px 16px #132a4415}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.top{background:linear-gradient(115deg,#0d2948,#1b436a);color:white;border-bottom:4px solid var(--gold);padding:calc(18px + env(safe-area-inset-top)) max(16px,calc((100% - 850px)/2)) 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:.03em;color:#e8c75c;font-size:21px}.brand img{width:38px;height:38px}.top h1{font-size:24px;margin:16px 0 3px}.top p{color:#d1dbea;margin:0;font-size:13px}
+.wrap{width:min(850px,calc(100% - 28px));margin:19px auto 30px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.metric,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:var(--shadow)}
+.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:27px;color:#17395d;margin:4px 0}.metric span{font-size:11px;color:var(--muted)}
+.card{margin-top:14px}.heading{font-size:17px;margin:0 0 12px;font-weight:900;color:#183453}
+.progress-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin:9px 0 6px}.bar{height:9px;background:#e5e9ef;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1a4c77,#d5ae45);border-radius:20px}
+.empty{padding:17px;background:#f7f8fa;border:1px dashed #d1d9e3;border-radius:11px;color:var(--muted);font-size:13px}
+.list{display:grid;gap:8px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #edf0f4}.item:last-child{border-bottom:0}.item b{display:block;font-size:13px}.item small{color:var(--muted);font-size:11px}.score{color:#183d62;font-weight:900;white-space:nowrap}.tag{display:inline-flex;padding:4px 8px;background:#f6f0dd;border:1px solid #eadcb0;color:#765d22;border-radius:30px;font-size:10px}
+.toplinks{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toplinks a{background:#183b61;color:white;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:800}
+.note{text-align:center;color:var(--muted);font-size:10px;margin:20px 5px}
+.bottom{position:fixed;z-index:40;left:0;right:0;bottom:0;background:linear-gradient(105deg,#0d2948,#153758);border-top:4px solid var(--gold);padding:8px max(9px,calc((100% - 800px)/2)) calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 -5px 15px #0c29451d}
+.bottom a{color:#aebed0;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px}.bottom a.active{color:#e8c75c}.bottom svg{width:23px;height:23px;fill:currentColor}
+@media(min-width:650px){.metrics{grid-template-columns:repeat(4,1fr)}.metric{padding:18px}}
+</style></head><body>
+<header class="top"><div class="brand"><img src="./icon.svg" alt="">BINTARA SMART</div><h1>Statistik Persiapan</h1><p id="welcome">Memuat aktivitas peserta...</p></header>
+<main class="wrap">
+<section class="metrics">
+ <div class="metric"><small>Materi selesai</small><strong id="doneModules">—</strong><span id="totalModules">Dari modul terbit</span></div>
+ <div class="metric"><small>Simulasi dikerjakan</small><strong id="attemptCount">—</strong><span>Percobaan tersimpan</span></div>
+ <div class="metric"><small>Rata-rata skor</small><strong id="averageScore">—</strong><span>Hanya hasil yang sudah dinilai</span></div>
+ <div class="metric"><small>Catatan latihan fisik</small><strong id="fitnessCount">—</strong><span>Catatan tersimpan</span></div>
+</section>
+<section class="card"><h2 class="heading">Progres materi</h2><div class="progress-label"><span>Materi yang ditandai selesai</span><b id="progressText">0%</b></div><div class="bar"><span id="progressBar"></span></div><p id="progressNote" class="muted"></p></section>
+<section class="card"><h2 class="heading">Riwayat simulasi</h2><div class="list" id="attemptList"><div class="empty">Memuat riwayat...</div></div></section>
+<section class="card"><h2 class="heading">Catatan kesamaptaan terakhir</h2><div class="list" id="fitnessList"><div class="empty">Memuat catatan...</div></div></section>
+<div class="toplinks"><a href="./simulasi.html">Mulai tryout</a><a href="./belajar.html">Lanjutkan belajar</a><a href="./peserta.html">Ruang peserta</a></div>
+<p class="note">Statistik ini menghitung data yang tersimpan pada akun. Skor latihan bukan nilai resmi seleksi dan tidak memprediksi kelulusan.</p>
+</main>
+<nav class="bottom" aria-label="Navigasi utama">
+<a href="./dashboard.html"><svg viewBox="0 0 24 24"><path d="M3 10.6 12 3l9 7.6v10.1a.8.8 0 0 1-.8.8h-5.6v-6.2H9.4v6.2H3.8a.8.8 0 0 1-.8-.8z"/></svg>Beranda</a>
+<a href="./simulasi.html"><svg viewBox="0 0 24 24"><path d="M8 3h8v2h3a1 1 0 0 1 1 1v15H4V6a1 1 0 0 1 1-1h3zm2 0v3h4V3zm-3 8h2l2 2 4-4 2 2-6 6-4-4z"/></svg>Tryout</a>
+<a class="active" href="./statistik.html"><svg viewBox="0 0 24 24"><path d="M4 19h3V10H4zm6 0h4V5h-4zm7 0h3V2h-3z"/></svg>Statistik</a>
+<a href="./settings.html"><svg viewBox="0 0 24 24"><path d="m19.4 13 .1-2 2-1.5-2-3.4-2.4.7-1.6-.9L15 3h-4l-.5 2.9-1.6.9-2.4-.7-2 3.4 2 1.5.1 2-2 1.5 2 3.4 2.4-.7 1.6.9L11 21h4l.5-2.9 1.6-.9 2.4.7 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7"/></svg>Pengaturan</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=window.supabase.createClient('https://vcbhaxpbzhrqznqzwnsi.supabase.co','sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT');
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function localDate(value){const d=new Date(value);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+async function boot(){
+ const {data:{session},error:se}=await db.auth.getSession();if(se){$('welcome').textContent='Sesi tidak dapat diperiksa: '+se.message;return;}if(!session){location.replace('./peserta.html?next=statistik.html');return;}
+ const user=session.user;
+ const [profile,modules,progress,attempts,fitness]=await Promise.all([
+  db.from('users').select('full_name,role,is_active').eq('id',user.id).single(),
+  db.from('study_modules').select('id,title').eq('track_id','BINTARA').eq('is_published',true),
+  db.from('user_module_progress').select('module_id,status,completed_at').eq('user_id',user.id),
+  db.from('simulation_attempts').select('id,simulation_id,status,total_score,submitted_at,created_at').eq('user_id',user.id).eq('track_id','BINTARA').order('created_at',{ascending:false}).limit(30),
+  db.from('physical_fitness_logs').select('id,test_date,run_distance_m,pull_up_count,sit_up_count,push_up_count,shuttle_run_seconds').eq('user_id',user.id).eq('track_id','BINTARA').order('test_date',{ascending:false}).limit(20)
+ ]);
+ const error=[profile,modules,progress,attempts,fitness].find(x=>x.error);if(error){$('welcome').textContent='Data belum dapat dimuat: '+error.error.message;return;}
+ const p=profile.data;if(!p||p.role!=='peserta'||!p.is_active){$('welcome').textContent='Akun peserta tidak aktif.';return;}
+ $('welcome').textContent=(p.full_name||user.email)+' · Bintara PTU/SPKT';
+ const done=(progress.data||[]).filter(x=>x.status==='completed'&&(modules.data||[]).some(m=>m.id===x.module_id)).length;
+ const total=(modules.data||[]).length,pct=total?Math.round(done/total*100):0;
+ $('doneModules').textContent=done;$('totalModules').textContent='Dari '+total+' modul terbit';$('attemptCount').textContent=(attempts.data||[]).length;$('fitnessCount').textContent=(fitness.data||[]).length;
+ const scores=(attempts.data||[]).filter(x=>x.status==='graded'&&x.total_score!==null).map(x=>Number(x.total_score)).filter(Number.isFinite);
+ $('averageScore').textContent=scores.length?(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):'—';
+ $('progressText').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('progressNote').textContent=done+' dari '+total+' materi telah ditandai selesai.';
+ const simulationIds=[...new Set((attempts.data||[]).map(x=>x.simulation_id))];
+ const names={};
+ if(simulationIds.length){const {data,error}=await db.from('chained_simulations').select('id,title').in('id',simulationIds);if(!error)(data||[]).forEach(s=>names[s.id]=s.title);}
+ $('attemptList').innerHTML=(attempts.data||[]).length?(attempts.data||[]).map(a=>'<div class="item"><div><b>'+esc(names[a.simulation_id]||'Simulasi BINTARA SMART')+'</b><small>'+esc(a.submitted_at?new Date(a.submitted_at).toLocaleString('id-ID'):'Belum dikirim')+' · '+esc(a.status)+'</small></div><span class="score">'+(a.total_score===null?'—':Number(a.total_score).toFixed(1))+'</span></div>').join(''):'<div class="empty">Belum ada percobaan simulasi. Mulai dari menu Tryout.</div>';
+ $('fitnessList').innerHTML=(fitness.data||[]).length?(fitness.data||[]).map(x=>'<div class="item"><div><b>'+esc(x.test_date)+'</b><small>Lari '+esc(x.run_distance_m??'—')+' m · Pull-up '+esc(x.pull_up_count??'—')+' · Push-up '+esc(x.push_up_count??'—')+'</small></div><span class="tag">'+(x.shuttle_run_seconds===null?'Catatan fisik':esc(x.shuttle_run_seconds)+' dtk')+'</span></div>').join(''):'<div class="empty">Belum ada catatan latihan fisik.</div>';
+}
+boot();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
