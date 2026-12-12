@@ -1,4 +1,4 @@
-const CACHE_NAME = "bintara-smart-shell-v6";
+const CACHE_NAME = "bintara-smart-shell-v7";
 const CACHE_PREFIX = "bintara-smart-";
 const SHELL = [
   "./",
@@ -8,6 +8,7 @@ const SHELL = [
   "./aturan-seleksi.html",
   "./panduan-admin.html",
   "./settings.html",
+  "./statistik.html",
   "./peserta.html",
   "./simulasi.html",
   "./admin.html",
@@ -17,7 +18,8 @@ const SHELL = [
   "./assets/icon-academic.svg",
   "./assets/icon-physical.svg",
   "./assets/icon-psychology.svg",
-  "./assets/icon-interview.svg"
+  "./assets/icon-interview.svg",
+  "./assets/icon-health.svg"
 ];
 
 self.addEventListener("install", event => {
