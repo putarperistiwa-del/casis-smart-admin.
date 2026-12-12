@@ -294,3 +294,16 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jangan mengandalkan warna saja: label teks dan ikon harus tetap menyampaikan status dengan jelas, termasuk bagi pengguna dengan gangguan persepsi warna.
 - Jika data progres tidak tersedia atau gagal dimuat, tampilkan keadaan belum diketahui/gagal memuat; jangan mengasumsikan 0% atau 100%.
 - Jaga komponen status ringkas dan konsisten dengan bar progres serta angka halaman pada kartu modul.
+
+
+## Standar tata letak kontrol pencarian dan filter Materi Belajar
+- Pilihan: **C — Filter cepat dan panel filter lanjutan**.
+- Kolom pencarian judul/kata kunci ditempatkan di bagian atas daftar modul dan mudah ditemukan.
+- Tampilkan pilihan kategori utama sebagai kontrol filter cepat yang terlihat langsung, dengan pilihan **Semua**, Akademik, Psikologi, Jasmani, dan Kesehatan.
+- Tampilkan pilihan status utama sebagai filter cepat, sekurang-kurangnya **Semua**, **Belum dimulai**, **Sedang dipelajari**, dan **Selesai**. Gunakan istilah status yang sama dengan standar kartu modul.
+- Sediakan tombol **Filter lainnya** atau kontrol setara untuk membuka panel filter lanjutan. Panel dapat memuat kategori/status lengkap dan filter tambahan di masa mendatang jika memang didukung data, seperti tingkat kesulitan atau estimasi durasi.
+- Filter cepat dan filter dalam panel harus bekerja bersama dengan pencarian teks; hasil harus memenuhi seluruh kriteria yang sedang aktif.
+- Tampilkan filter yang aktif sebagai chip/label yang dapat dihapus satu per satu, serta tindakan **Reset filter** untuk menghapus seluruh filter dan kata pencarian.
+- Setelah panel diterapkan atau ditutup, ringkasan filter aktif harus tetap terlihat agar peserta memahami mengapa daftar modul terbatasi.
+- Pada ponsel, panel filter dapat berupa bottom sheet atau panel ringkas yang mudah ditutup, tidak menutupi navigasi penting, dan mendukung ukuran teks/area sentuh yang memadai.
+- Jangan menampilkan kontrol filter yang belum didukung sistem atau tidak memiliki data valid. Prioritaskan kesederhanaan dan hindari menambah filter hanya sebagai dekorasi.
