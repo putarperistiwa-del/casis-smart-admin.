@@ -138,3 +138,12 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Batasi panjang pesan agar tidak mendesak kartu kategori ke bawah. Pesan harus responsif, terbaca, dan tidak menghalangi navigasi.
 - Informasi terkait aturan seleksi harus mencantumkan sumber dan tanggal pembaruan; jangan menampilkan informasi yang belum diverifikasi sebagai ketentuan resmi.
 - Hindari klaim afiliasi resmi Polri, jaminan kelulusan, atau urgensi palsu.
+
+## Standar visual kartu kategori latihan
+- Pilihan: **A — Kartu navy dengan ilustrasi kategori**.
+- Pertahankan kartu berlatar navy dengan ilustrasi Flat Modern untuk empat kategori utama: Tes Akademik, Tes Psikologi, Tes Jasmani, dan Tes Kesehatan.
+- Gunakan ilustrasi kategori yang sudah ditetapkan; jangan mengganti dengan emoji atau ikon dari gaya visual yang berbeda.
+- Setiap kartu memuat nama kategori, deskripsi singkat, dan petunjuk tindakan yang jelas.
+- Pertahankan grid 2 × 2, ukuran kartu dan area sentuh yang konsisten, serta kontras teks yang memenuhi keterbacaan.
+- Aksen emas digunakan secukupnya untuk identitas dan penekanan, bukan sebagai latar dominan seluruh kartu.
+- Pada layar kecil, prioritaskan keterbacaan label dan deskripsi; hindari teks terlalu kecil atau terpotong.
