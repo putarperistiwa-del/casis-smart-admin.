@@ -318,3 +318,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Reset hanya mengubah kriteria tampilan; tidak boleh menghapus data progres peserta.
 - Jika memang belum ada modul yang diterbitkan, tampilkan empty state berbeda yang menjelaskan bahwa belum ada materi tersedia; jangan menyarankan reset pencarian sebagai solusi.
 - Pastikan empty state responsif, ringkas, dan tombol dapat diakses melalui sentuhan maupun teknologi bantu.
+
+
+## Standar format isi halaman Materi Belajar
+- Pilihan: **C — Kombinasi artikel dan elemen visual**.
+- Gunakan paragraf untuk menerangkan konsep dan konteks; gunakan subjudul untuk membagi topik menjadi bagian yang mudah dipindai.
+- Gunakan daftar bernomor/tidak bernomor untuk urutan, klasifikasi, atau poin-poin; gunakan tabel hanya bila membantu membandingkan informasi.
+- Gunakan kotak sorotan dengan gaya navy–gold untuk definisi, konsep inti, rumus, atau hal yang perlu diingat. Jangan memberi sorotan pada setiap paragraf.
+- Ilustrasi, diagram, dan contoh kasus dapat digunakan bila menambah pemahaman; setiap visual harus relevan dengan materi, memiliki keterangan bila diperlukan, dan tidak sekadar dekoratif.
+- Satu halaman membahas satu subtopik/gagasan utama sesuai standar Detail Modul. Hindari halaman terlalu padat, paragraf panjang tanpa jeda, dan ukuran huruf kecil.
+- Pastikan kontras, hierarki heading, jarak antarbagian, dan lebar teks nyaman dibaca di ponsel serta mendukung pembaca layar.
+- Materi faktual tentang seleksi harus menyertakan sumber dan tanggal pembaruan yang dapat ditelusuri. Jangan menampilkan contoh atau ilustrasi sebagai ketentuan resmi.
+- Admin harus dapat menyusun konten melalui blok/elemen yang didukung sistem; jangan mengizinkan HTML atau skrip arbitrer yang dapat menimbulkan risiko keamanan.
