@@ -174,9 +174,9 @@ const URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
 const KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
 const db=window.supabase.createClient(URL,KEY);
 const el=id=>document.getElementById(id);
-function initials(s){return String(s||'BS').trim().split(/\\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'BS';}
+function initials(s){return String(s||'BS').trim().split(' ').filter(Boolean).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'BS';}
 function localDay(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
-function safeImage(url){return typeof url==='string'&&/^https:\\/\\//i.test(url);}
+function safeImage(url){return typeof url==='string'&&url.startsWith('https://');}
 function showError(message){el('pageMsg').textContent=message;el('pageMsg').className='error-note';}
 function categoryMatch(name,pattern){return pattern.test(String(name||''));}
 function updateMissionProgress(tasks){
