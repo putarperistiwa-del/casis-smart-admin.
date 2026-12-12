@@ -147,3 +147,12 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pertahankan grid 2 × 2, ukuran kartu dan area sentuh yang konsisten, serta kontras teks yang memenuhi keterbacaan.
 - Aksen emas digunakan secukupnya untuk identitas dan penekanan, bukan sebagai latar dominan seluruh kartu.
 - Pada layar kecil, prioritaskan keterbacaan label dan deskripsi; hindari teks terlalu kecil atau terpotong.
+
+## Standar navigasi bawah peserta
+- Pilihan: **A — Empat menu tetap**.
+- Navigasi bawah peserta memuat empat item: **Beranda**, **Tryout**, **Statistik**, dan **Pengaturan**.
+- Urutan, label, dan ikon harus konsisten di seluruh halaman peserta.
+- Tampilkan status aktif dengan pembeda visual yang jelas; item lain tetap memiliki kontras memadai.
+- Navigasi harus mudah dijangkau dengan ibu jari, memperhitungkan safe area perangkat, dan tidak menutupi konten halaman.
+- Materi belajar dan empat kategori tes tetap dapat diakses dari beranda; jangan menambah item navigasi bawah hanya untuk menduplikasi tautan tersebut.
+- Jangan memasukkan menu admin ke navigasi peserta. Akses admin harus mengikuti otorisasi peran di sisi server.
