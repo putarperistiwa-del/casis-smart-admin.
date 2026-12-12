@@ -365,4 +365,12 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Tampilkan keadaan kosong yang berbeda untuk (1) tidak ada favorit tersimpan dan (2) tidak ada hasil yang cocok dengan pencarian/filter. Pada kondisi kedua, tawarkan reset pencarian/filter.
 - Filter hanya berlaku pada favorit milik peserta yang sedang masuk. Jangan membocorkan judul atau konten favorit milik akun lain.
 - Pada ponsel, kolom pencarian dan filter harus ringkas, mudah disentuh, serta tidak mengambil ruang berlebihan dari daftar.
+## Standar penghapusan halaman dari Materi Favorit
+- Pilihan: **A — Ikon bookmark untuk menghapus langsung**.
+- Pada setiap item daftar Materi Favorit, tampilkan ikon bookmark dalam keadaan aktif/tersimpan. Peserta dapat mengetuk ikon tersebut untuk menghapus halaman dari daftar favorit tanpa dialog konfirmasi.
+- Setelah permintaan penghapusan berhasil disimpan di backend, perbarui daftar dan tampilkan notifikasi singkat dengan tindakan **Urungkan**.
+- Tindakan Urungkan hanya tersedia selama jangka waktu singkat yang ditetapkan aplikasi; jika dipilih, sistem menyimpan kembali referensi favorit dan memperbarui waktu penyimpanan sesuai aturan yang konsisten.
+- Jika penghapusan gagal, pertahankan item pada daftar dan tampilkan pesan kegagalan; jangan memberi kesan bahwa item sudah terhapus.
+- Penghapusan favorit hanya menghapus relasi favorit milik peserta. Jangan menghapus materi, halaman, progres belajar, hasil kuis, atau data peserta lainnya.
+- Ikon harus memiliki label aksesibel yang berubah sesuai status, misalnya **Hapus dari Favorit** dan **Simpan ke Favorit**.
 
