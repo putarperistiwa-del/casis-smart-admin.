@@ -128,3 +128,13 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jangan menampilkan sapaan panjang, statistik progres, XP, atau target harian di dalam kartu profil beranda.
 - Gunakan avatar bawaan bila peserta belum mengunggah foto. Nama dan jalur harus tetap terbaca pada layar ponsel kecil.
 - Pertahankan konsistensi dengan palet navy–gold dan tipografi Poppins.
+
+## Standar banner informasi beranda
+- Pilihan: **C — Informasi dinamis yang dikelola admin**.
+- Banner beranda digunakan untuk pengumuman penting, perubahan informasi persiapan, pemeliharaan layanan, atau pengingat yang relevan bagi peserta; bukan teks promosi permanen.
+- Konten minimal: judul/pesan singkat, kategori informasi, periode tayang, dan tujuan tautan opsional.
+- Admin harus dapat membuat, mengubah, menjadwalkan, mengaktifkan, dan menonaktifkan pengumuman.
+- Hanya pengumuman aktif yang berada dalam periode tayang yang boleh ditampilkan. Jika tidak ada pengumuman aktif, banner disembunyikan agar beranda tetap ringkas.
+- Batasi panjang pesan agar tidak mendesak kartu kategori ke bawah. Pesan harus responsif, terbaca, dan tidak menghalangi navigasi.
+- Informasi terkait aturan seleksi harus mencantumkan sumber dan tanggal pembaruan; jangan menampilkan informasi yang belum diverifikasi sebagai ketentuan resmi.
+- Hindari klaim afiliasi resmi Polri, jaminan kelulusan, atau urgensi palsu.
