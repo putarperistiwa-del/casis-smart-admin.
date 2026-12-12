@@ -113,3 +113,10 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Kartu kategori harus konsisten, mudah dikenali, memiliki label dan deskripsi singkat, serta area sentuh yang memadai untuk perangkat seluler.
 - Pertahankan navigasi bawah yang ringkas. Jangan menambahkan menu utama yang menduplikasi kategori latihan.
 - Gunakan palet navy–gold, tipografi Poppins, dan ilustrasi kategori yang telah ditetapkan. Pastikan tata letak responsif dan tetap terbaca pada layar kecil.
+
+## Standar susunan menu latihan beranda
+- Susunan kategori utama: **grid 2 × 2** pada layar ponsel dan tetap dua kolom pada layar yang lebih lebar selama ruang mencukupi.
+- Urutan tetap: Tes Akademik, Tes Psikologi, Tes Jasmani, Tes Kesehatan.
+- Setiap kartu memuat ikon kategori, nama tes, deskripsi singkat, dan tautan/tindakan untuk membuka materi atau latihan terkait.
+- Keempat kartu harus terlihat sebagai satu kelompok utama tanpa perlu digeser secara horizontal.
+- Jaga tinggi kartu, jarak, ukuran ikon, dan area sentuh tetap konsisten. Pada layar sangat sempit, sesuaikan ukuran teks dan padding tanpa mengubah urutan kategori.
