@@ -105,3 +105,11 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Aturan durasi, jumlah soal, metode skor, penalti jawaban salah, dan ambang kelulusan harus ditetapkan per paket berdasarkan sumber/keputusan kurikulum yang dapat ditelusuri. Jangan menganggap ada penalti atau ambang resmi tanpa dasar tertulis.
 - CAT adalah fitur latihan independen, bukan sistem CAT resmi Polri. Jangan menggunakan logo/lambang resmi atau menyatakan hasil simulasi sebagai prediksi atau jaminan kelulusan.
 
+
+## Standar desain beranda peserta
+- Konsep beranda: **Sederhana**. Halaman setelah login harus langsung mengarahkan peserta ke empat kategori latihan utama: Akademik, Psikologi, Jasmani, dan Kesehatan.
+- Urutan prioritas: identitas/profil peserta, empat kartu kategori latihan, lalu tautan sekunder seperti materi pembelajaran dan aturan seleksi.
+- Hindari menjadikan statistik, target harian, misi, XP, atau riwayat sebagai elemen dominan di halaman utama. Informasi progres terperinci ditempatkan pada halaman Statistik.
+- Kartu kategori harus konsisten, mudah dikenali, memiliki label dan deskripsi singkat, serta area sentuh yang memadai untuk perangkat seluler.
+- Pertahankan navigasi bawah yang ringkas. Jangan menambahkan menu utama yang menduplikasi kategori latihan.
+- Gunakan palet navy–gold, tipografi Poppins, dan ilustrasi kategori yang telah ditetapkan. Pastikan tata letak responsif dan tetap terbaca pada layar kecil.
