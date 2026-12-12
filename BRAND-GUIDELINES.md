@@ -180,3 +180,13 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Berikan tindakan lanjutan yang jelas, seperti kembali ke daftar tryout atau mengulang latihan jika paket mengizinkan.
 - Jangan menyamakan hasil tryout dengan nilai resmi seleksi atau menyajikannya sebagai prediksi/jaminan kelulusan.
 
+## Standar halaman Daftar Tryout
+- Pilihan: **B — Daftar tryout berdasarkan kategori**.
+- Kelompok utama mengikuti empat kategori latihan BINTARA SMART: Tes Akademik, Tes Psikologi, Tes Jasmani, dan Tes Kesehatan.
+- Setiap kategori menampilkan paket tryout yang tersedia dalam bentuk daftar/kartu ringkas; kartu memuat judul paket, jenis/kategori tes, jumlah soal, durasi, dan status/ketersediaan bila datanya tersedia.
+- Tombol tindakan harus menyatakan langkah berikutnya dengan jelas, misalnya **Mulai Tryout** atau **Lanjutkan** untuk sesi yang memang dapat dilanjutkan.
+- Jangan menampilkan paket yang tidak tersedia bagi jalur peserta atau yang belum dipublikasikan.
+- Detail jumlah soal, durasi, aturan penilaian, dan mode umpan balik harus sesuai konfigurasi paket; jangan mengarang atau menganggapnya sebagai ketentuan resmi.
+- Jika suatu kategori belum memiliki paket aktif, tampilkan keadaan kosong yang informatif tanpa membuat paket fiktif.
+- Tata letak harus responsif dan mudah digunakan di ponsel, konsisten dengan navigasi bawah peserta dan identitas visual navy–gold.
+
