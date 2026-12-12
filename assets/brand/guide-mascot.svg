@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Karakter pemandu BINTARA SMART</title>
+<desc id="desc">Ilustrasi vektor instruktur pria dewasa muda dengan pakaian polo navy dan aksen emas, bergaya ramah dan profesional.</desc>
+<defs><clipPath id="frame"><rect x="20" y="20" width="472" height="472" rx="56"/></clipPath></defs>
+<rect x="20" y="20" width="472" height="472" rx="56" fill="#0D2B52"/>
+<circle cx="410" cy="100" r="84" fill="#14406B" opacity=".8"/>
+<circle cx="92" cy="430" r="105" fill="#14406B" opacity=".55"/>
+<g clip-path="url(#frame)">
+<path d="M95 490c10-100 68-153 161-153s151 53 161 153z" fill="#FFFFFF"/>
+<path d="M171 356c24 23 52 36 85 36s61-13 85-36l38 134H133z" fill="#14406B"/>
+<path d="M228 366h56l-28 48z" fill="#D4AF37"/>
+<path d="M256 414v76" stroke="#D4AF37" stroke-width="7"/>
+<path d="M177 191c0-79 33-123 79-123s79 44 79 123v69c0 64-34 108-79 108s-79-44-79-108z" fill="#E9B994"/>
+<path d="M174 201c-13-91 26-151 88-151 72 0 102 61 78 155-19-11-35-34-42-62-31 29-74 43-124 42z" fill="#17283B"/>
+<path d="M176 207c-17 4-22 24-13 43 5 11 12 17 21 17m151-60c17 4 22 24 13 43-5 11-12 17-21 17" fill="#E9B994"/>
+<path d="M207 220c10 7 20 7 30 0m38 0c10 7 20 7 30 0" fill="none" stroke="#49352F" stroke-width="7" stroke-linecap="round"/>
+<path d="M240 279c10 8 22 12 34 12s24-4 34-12" fill="none" stroke="#A75F54" stroke-width="7" stroke-linecap="round"/>
+<path d="M245 309h22" stroke="#D18F79" stroke-width="5" stroke-linecap="round"/>
+<path d="M202 355c17 18 35 27 54 27s37-9 54-27l24 27-78 108-78-108z" fill="#FFFFFF"/>
+<path d="m202 355 54 59-44 35-48-77zm108 0-54 59 44 35 48-77z" fill="#DCE5EF"/>
+<path d="M155 490c9-61 23-97 47-135l54 59 54-59c24 38 38 74 47 135z" fill="#0D2B52"/>
+<path d="M228 355h56l-28 59z" fill="#D4AF37"/>
+<path d="M256 414v76" stroke="#D4AF37" stroke-width="6"/>
+<path d="M314 395h29v29h-29z" rx="5" fill="#D4AF37"/>
+<path d="M321 409h15m-7-7v15" stroke="#0D2B52" stroke-width="4" stroke-linecap="round"/>
+</g>
+<rect x="20" y="20" width="472" height="472" rx="56" fill="none" stroke="#D4AF37" stroke-width="8"/>
+</svg>
