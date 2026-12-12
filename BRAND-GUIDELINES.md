@@ -225,3 +225,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Sediakan cara yang jelas untuk membuka kembali halaman yang telah selesai tanpa menghapus riwayat penyelesaian sebelumnya.
 - Jika penyimpanan gagal, jangan tampilkan status selesai; berikan pesan kegagalan dan kesempatan mencoba kembali.
 - Penyelesaian materi adalah catatan aktivitas belajar, bukan bukti penguasaan kompetensi atau prediksi kelulusan. Evaluasi pemahaman dilakukan melalui latihan/tes terpisah.
+
+## Standar latihan setelah modul
+- Pilihan: **A — Kuis singkat pada akhir setiap modul**.
+- Setiap modul dapat diakhiri kuis singkat untuk memeriksa pemahaman terhadap pokok materi yang baru dipelajari.
+- Jumlah soal, batas waktu (jika digunakan), metode penilaian, dan ketersediaan pembahasan harus dapat dikonfigurasi admin per kuis. Jangan mematok jumlah soal tetap untuk semua modul.
+- Kuis hanya memuat soal yang relevan dengan tujuan dan isi modul. Konten soal serta kunci jawaban harus ditinjau sebelum dipublikasikan.
+- Setelah peserta mengirim jawaban, tampilkan hasil yang jelas, termasuk skor atau ringkasan jawaban dan pembahasan sesuai pengaturan kuis.
+- Kuis modul tidak otomatis menjadi syarat untuk membuka modul berikutnya, kecuali suatu jalur pembelajaran secara eksplisit dikonfigurasi demikian dan ketentuannya dijelaskan kepada peserta.
+- Catat percobaan dan hasil kuis secara terpisah dari status **Tandai Selesai** pada materi. Jangan mengubah status penyelesaian materi hanya berdasarkan nilai kuis.
+- Pengulangan kuis, batas percobaan, dan pengacakan soal/pilihan harus dapat diatur per kuis. Riwayat percobaan harus tetap konsisten dan tidak boleh ditimpa secara tidak sengaja.
+- Jangan menyebut hasil kuis sebagai nilai resmi seleksi atau prediksi kelulusan.
