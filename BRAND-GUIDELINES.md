@@ -216,3 +216,12 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Gunakan tipografi yang nyaman dibaca, paragraf ringkas, subjudul, daftar, dan ilustrasi seperlunya. Hindari memecah satu gagasan secara tidak wajar hanya untuk menambah jumlah halaman.
 - Pada halaman terakhir modul, tampilkan rangkuman dan tautan latihan terkait bila tersedia. Jangan otomatis menyatakan peserta menguasai materi hanya karena seluruh halaman dibuka.
 - Halaman harus responsif, dapat digunakan dengan keyboard/pembaca layar, dan konsisten dengan identitas navy–gold serta tipografi Poppins.
+
+## Standar penyelesaian halaman materi
+- Pilihan: **A — Tombol Tandai Selesai**.
+- Peserta secara eksplisit menekan tombol **Tandai Selesai** setelah mempelajari halaman. Sistem mencatat status penyelesaian untuk peserta dan halaman terkait.
+- Membuka halaman, menggulir sampai bawah, atau berpindah halaman tidak otomatis menandai materi selesai.
+- Setelah berhasil dicatat, tampilkan status **Selesai** dan perubahan progres modul secara jelas. Cegah pencatatan ganda yang menambah progres lebih dari satu kali.
+- Sediakan cara yang jelas untuk membuka kembali halaman yang telah selesai tanpa menghapus riwayat penyelesaian sebelumnya.
+- Jika penyimpanan gagal, jangan tampilkan status selesai; berikan pesan kegagalan dan kesempatan mencoba kembali.
+- Penyelesaian materi adalah catatan aktivitas belajar, bukan bukti penguasaan kompetensi atau prediksi kelulusan. Evaluasi pemahaman dilakukan melalui latihan/tes terpisah.
