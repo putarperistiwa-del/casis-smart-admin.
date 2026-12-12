@@ -246,3 +246,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Admin dapat mengatur ketersediaan pembahasan. Jika pembahasan tidak tersedia atau belum disetujui, jangan membuat penjelasan otomatis yang tidak tervalidasi.
 - Mode umpan balik tidak boleh mengubah jawaban peserta, skor, atau riwayat percobaan secara diam-diam.
 - Untuk kuis yang dimaksudkan sebagai evaluasi tanpa bantuan, gunakan umpan balik setelah selesai. Mode langsung lebih sesuai untuk latihan formatif.
+
+## Standar tampilan daftar modul
+- Pilihan: **A — Kartu modul**.
+- Daftar modul ditampilkan sebagai kartu-kartu konsisten yang mudah dipindai pada layar ponsel.
+- Setiap kartu menampilkan nomor/urutan modul, judul, deskripsi singkat, dan status/progres penyelesaian jika tersedia.
+- Gunakan indikator progres yang merepresentasikan halaman yang benar-benar selesai; jangan mengarang persentase atau menampilkan progres jika data belum tersedia.
+- Kartu menyediakan tindakan yang jelas untuk membuka atau melanjutkan modul. Modul yang telah selesai tetap dapat dibuka kembali.
+- Secara default, peserta boleh memilih modul yang tersedia tanpa harus menyelesaikan modul sebelumnya. Pembatasan urutan hanya boleh diterapkan jika admin mengaktifkannya secara eksplisit dan alasannya dijelaskan.
+- Modul yang belum diterbitkan atau tidak tersedia untuk jalur peserta tidak ditampilkan sebagai konten aktif.
+- Pertahankan hierarki visual judul, deskripsi, dan status; gunakan warna navy–gold, tipografi Poppins, jarak konsisten, dan area sentuh yang memadai.
+- Jika suatu kategori belum memiliki modul aktif, tampilkan keadaan kosong yang informatif dan jangan membuat kartu modul fiktif.
