@@ -91,3 +91,17 @@ Gunakan gaya **Flat Modern** dengan palet navy (#0D2B52), navy sekunder (#14406B
 
 ## Catatan rilis
 SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspor dan uji PNG launcher icon, adaptive icon, feature graphic, dan screenshot sesuai spesifikasi Play Console terkini.
+
+## Standar antarmuka CAT (Computer Assisted Test)
+- Gaya CAT: **Profesional**. Prioritaskan keterbacaan, fokus, konsistensi, dan minim distraksi; jangan memakai animasi atau elemen gamifikasi yang mengganggu pengerjaan.
+- Area informasi ujian menampilkan nama simulasi, nomor soal aktif, jumlah soal, progres pengerjaan, dan sisa waktu secara jelas.
+- Pilihan jawaban ditampilkan sebagai baris/kartu terpisah dengan area sentuh yang memadai. Status terpilih harus terlihat jelas dan dapat diakses.
+- Sediakan tombol **Sebelumnya** dan **Berikutnya**, serta panel nomor soal untuk berpindah langsung. Nomor soal membedakan status belum dijawab, sudah dijawab, dan soal aktif.
+- Perpindahan soal tidak boleh menghapus jawaban yang telah dipilih. Jawaban tersimpan secara andal selama sesi; tampilkan indikator penyimpanan bila penyimpanan tidak instan.
+- Umpan balik hasil bersifat **dapat dikonfigurasi admin** per paket/simulasi: setelah ujian selesai (mode standar), setelah setiap jawaban, atau opsi lain yang secara eksplisit diaktifkan. Pengaturan harus dijelaskan sebelum peserta memulai ujian.
+- Mode umpan balik langsung tidak boleh mengubah jawaban atau membocorkan kunci jawaban jika simulasi dimaksudkan mengukur performa ujian.
+- Saat waktu habis, sistem menutup sesi dan mengirim jawaban yang sudah tersimpan untuk dinilai. Tampilkan konfirmasi sebelum peserta mengakhiri ujian lebih awal.
+- Hasil minimal memuat skor, jumlah benar/salah/kosong, durasi, dan pembahasan sesuai izin konten. Pisahkan skor latihan dari XP/level/lencana.
+- Aturan durasi, jumlah soal, metode skor, penalti jawaban salah, dan ambang kelulusan harus ditetapkan per paket berdasarkan sumber/keputusan kurikulum yang dapat ditelusuri. Jangan menganggap ada penalti atau ambang resmi tanpa dasar tertulis.
+- CAT adalah fitur latihan independen, bukan sistem CAT resmi Polri. Jangan menggunakan logo/lambang resmi atau menyatakan hasil simulasi sebagai prediksi atau jaminan kelulusan.
+
