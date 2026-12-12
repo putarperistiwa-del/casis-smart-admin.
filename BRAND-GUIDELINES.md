@@ -406,3 +406,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Sediakan tindakan **Mulai Belajar** atau **Jelajahi Materi** yang mengarahkan peserta ke daftar Materi Belajar.
 - Bedakan keadaan belum memiliki favorit dari keadaan gagal memuat data. Jika permintaan backend gagal, tampilkan pesan kegagalan dan tindakan coba lagi, bukan empty state.
 - Empty state harus responsif, ringkas, mudah dipahami, dan dapat diakses melalui pembaca layar.
+
+
+## Standar materi favorit yang sudah tidak tersedia
+- Pilihan: **C — Pesan dengan pilihan tindakan**.
+- Jika peserta membuka item favorit yang kontennya sudah diarsipkan, dihapus, tidak diterbitkan, atau tidak lagi dapat diakses, jangan tampilkan isi konten dan jangan mengarahkan ke versi draf.
+- Tampilkan judul **Materi tidak tersedia** dan penjelasan singkat bahwa halaman yang disimpan sudah tidak tersedia atau tidak lagi dipublikasikan.
+- Sediakan tindakan **Kembali ke Favorit** untuk kembali ke daftar Materi Favorit.
+- Sediakan tindakan **Hapus dari Favorit** agar peserta dapat menghapus relasi favorit yang sudah tidak relevan. Penghapusan hanya dilakukan setelah peserta memilih tindakan tersebut dan backend mengonfirmasi keberhasilan.
+- Jika penghapusan berhasil, perbarui daftar dan berikan konfirmasi singkat. Jika gagal, pertahankan item/referensinya dan tampilkan pesan kegagalan serta kesempatan mencoba kembali.
+- Jangan menghapus favorit secara otomatis hanya karena konten tidak tersedia; jangan menghapus materi atau progres belajar sebagai efek samping tindakan ini.
+- Jika penyebab spesifik tidak diketahui, gunakan penjelasan netral di atas. Jangan menyatakan konten dihapus atau diarsipkan secara pasti tanpa status backend yang mendukung.
+- Tampilan harus konsisten dengan identitas navy–gold, responsif, dan menyediakan label aksesibel untuk seluruh tindakan.
