@@ -384,3 +384,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jika penyimpanan gagal, jangan mengaktifkan ikon sebagai status tersimpan; tampilkan pesan kegagalan dan sediakan tindakan mencoba kembali.
 - Notifikasi harus singkat, tidak menutupi kontrol penting, tidak menghalangi interaksi, dan dapat diakses pembaca layar melalui pengumuman status yang sesuai.
 - Saat peserta menghapus favorit, ikuti standar penghapusan Materi Favorit yang telah ditetapkan, termasuk notifikasi singkat dan tindakan **Urungkan** setelah penghapusan berhasil.
+
+## Standar tampilan item daftar Materi Favorit
+- Pilihan: **C — Kartu dengan ikon kategori dan ringkasan singkat**.
+- Setiap item favorit ditampilkan sebagai kartu ringkas yang memuat ikon kategori, judul halaman/materi, nama kategori, dan ringkasan singkat bila tersedia.
+- Ikon kategori harus konsisten dengan empat kategori BINTARA SMART: Tes Akademik, Tes Psikologi, Tes Jasmani, dan Tes Kesehatan. Gunakan aset kategori yang telah ditetapkan; jangan mengganti dengan emoji atau ikon dari gaya visual berbeda.
+- Tampilkan konteks modul/halaman (misalnya nama modul dan nomor halaman) agar peserta dapat mengenali lokasi materi yang disimpan.
+- Tampilkan waktu/tanggal penyimpanan hanya jika tersedia dari data backend; jangan membuat tanggal contoh atau perkiraan.
+- Sediakan ikon bookmark aktif sebagai tindakan **Hapus dari Favorit**, dengan label aksesibel. Penghapusan mengikuti standar penghapusan Materi Favorit, termasuk notifikasi dan tindakan **Urungkan** setelah backend mengonfirmasi keberhasilan.
+- Seluruh kartu atau tindakan **Buka Materi** harus mengarahkan peserta ke halaman materi yang dirujuk, dengan pemeriksaan status publikasi dan hak akses terkini.
+- Ringkasan bersifat opsional. Jika ringkasan tidak tersedia, jangan mengarang isi; tata letak harus tetap rapi tanpa ruang kosong yang tidak perlu.
+- Prioritaskan keterbacaan dan kepadatan yang seimbang pada ponsel. Batasi ringkasan menjadi satu atau dua baris dengan pemotongan teks yang wajar; judul dan tindakan utama tidak boleh terpotong.
+- Gunakan palet navy–gold, tipografi Poppins, kontras memadai, serta jarak dan area sentuh yang konsisten.
