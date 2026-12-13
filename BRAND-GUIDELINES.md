@@ -844,3 +844,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Tampilkan status koneksi dan sediakan tindakan coba lagi tanpa menghapus data yang masih tersedia pada sesi aktif. Tangani timeout, server tidak tersedia, koneksi lambat, dan pengiriman ulang agar tidak membuat jawaban atau transaksi duplikat.
 - Uji aplikasi pada koneksi stabil, lambat, terputus, berpindah jaringan, timeout, dan server gagal; verifikasi bahwa jawaban/progres hanya dinyatakan tersimpan setelah konfirmasi backend.
 - Keputusan ini menetapkan kebutuhan konektivitas produk. Implementasi, perilaku cache/service worker, ketahanan sesi, dan pengujian jaringan belum dianggap selesai sampai diverifikasi pada web dan perangkat Android.
+
+## Strategi Platform — Website Responsif Terlebih Dahulu (Pilihan A)
+- Prioritas pengembangan tahap pertama adalah **website responsif** yang dapat digunakan pada ponsel, tablet, dan desktop melalui browser.
+- Website peserta dan panel admin menjadi implementasi utama untuk memvalidasi alur produk, autentikasi, materi, bank soal, latihan mandiri, simulasi CAT, statistik, dan pengelolaan konten.
+- Terapkan pendekatan **mobile-first**: navigasi, kartu, formulir, soal, timer, panel nomor soal, tabel, dan grafik harus dapat digunakan pada layar ponsel tanpa scroll horizontal yang tidak perlu.
+- Pastikan tampilan tetap adaptif pada tablet dan desktop; manfaatkan ruang lebih lebar untuk panel pendamping atau tata letak multi-kolom tanpa mengubah hierarki informasi.
+- Bangun komponen dan logika aplikasi agar dapat digunakan kembali ketika tahap Android dimulai. Hindari ketergantungan pada perilaku browser yang tidak tersedia atau berbeda secara material di Android WebView.
+- Sebelum packaging Android, website harus melewati pengujian fungsional dan keamanan, termasuk autentikasi, verifikasi email, pemulihan kata sandi, otorisasi admin/peserta, RLS Supabase, penyimpanan jawaban, simulasi, dan penanganan koneksi.
+- Setelah website stabil, lanjutkan ke tahap Android dengan mengevaluasi PWA terlebih dahulu dan/atau packaging Android yang sesuai. Pilihan teknologi final harus mempertimbangkan kebutuhan akses perangkat, distribusi, pemeliharaan, dan kebijakan Google Play yang berlaku.
+- Jangan menyebut aplikasi Android telah tersedia atau siap diuji sebelum paket Android benar-benar dibangun dan diuji pada perangkat fisik.
+- Keputusan ini menetapkan urutan prioritas pengembangan; bukan bukti bahwa website telah selesai, terpublikasi, atau lulus pengujian.
