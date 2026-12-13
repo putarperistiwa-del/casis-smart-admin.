@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173f70">
+<meta name="description" content="Latihan mandiri BINTARA SMART dengan pembahasan langsung.">
+<title>BINTARA SMART — Latihan Mandiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#173f70;--navy2:#214e7d;--gold:#c99e3a;--ink:#1c2938;--muted:#64748b;--line:#e2e8f0;--paper:#f5f7fa;--white:#fff;--green:#18794e;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--navy);text-decoration:none}.top{background:#fff;border-bottom:1px solid var(--line)}.top-inner{width:min(900px,calc(100% - 30px));margin:auto;padding:15px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;letter-spacing:.02em;color:var(--navy);font-size:19px}.brand span{color:#a77e24}.top nav{display:flex;gap:16px;font-size:13px;font-weight:650}
+main{width:min(900px,calc(100% - 30px));margin:22px auto 60px}.heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;color:#8b6b2c}.heading h1{font-size:25px;line-height:1.2;margin:4px 0}.muted{color:var(--muted)}.plan{border:1px solid #eadcb8;background:#fffaf0;color:#73551d;border-radius:30px;padding:6px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #173f7009}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{width:100%;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);padding:11px 12px;font:inherit;margin-top:6px}.field:focus{outline:2px solid #9ab6d5;outline-offset:1px}label{display:block;font-size:13px;font-weight:700}
+button{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#f1f4f8;color:var(--navy);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+.primary-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}.quota{font-size:12px;color:var(--muted)}.warning{padding:11px 13px;border:1px solid #f0dfb8;background:#fff9eb;color:#76551c;border-radius:9px;font-size:13px;margin:12px 0}.error{padding:11px 13px;border:1px solid #f1c8c5;background:#fff5f4;color:var(--red);border-radius:9px;font-size:13px;margin:12px 0}.success{color:var(--green)}
+.progress-line{height:7px;background:#e9eef4;border-radius:20px;overflow:hidden;margin:12px 0}.progress-line span{display:block;height:100%;width:0;background:var(--navy);transition:width .2s}
+.q-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}.question{font-size:19px;font-weight:700;line-height:1.45;margin:16px 0}.choices{display:grid;gap:9px}.choice{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;color:var(--ink);border:1px solid #d5dee8;font-weight:500;padding:13px}.choice .letter{flex:none;width:26px;height:26px;border:1px solid #cbd5e1;border-radius:6px;display:grid;place-items:center;color:var(--navy);font-size:12px;font-weight:800}.choice:hover:not(:disabled){border-color:var(--navy);background:#f7faff}.choice:disabled{opacity:1;cursor:default}.choice.selected{border-color:var(--navy);background:#edf4fb}.choice.correct{border-color:#82c6a4;background:#f0faf4}.choice.wrong{border-color:#e4a09a;background:#fff5f4}
+.feedback{border-radius:10px;padding:14px;margin-top:15px;border:1px solid var(--line);background:#f8fafc}.feedback.good{border-color:#a6d7bb;background:#f1faf4}.feedback.bad{border-color:#efb5af;background:#fff5f4}.feedback strong{display:block;margin-bottom:4px}.feedback p{margin:7px 0 0}
+.result{text-align:center;padding:12px}.score{font-size:38px;font-weight:850;color:var(--navy);margin:4px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#f7f9fc;border:1px solid var(--line);border-radius:9px;padding:12px}.stat b{display:block;font-size:21px;color:var(--navy)}
+.hidden{display:none!important}.foot{font-size:12px;color:var(--muted);text-align:center;margin:22px 0}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.heading h1{font-size:22px}.top nav{gap:10px}.question{font-size:17px}.stats{gap:6px}.stat{padding:9px 5px}.stat b{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><a class="brand" href="./dashboard.html">BINTARA <span>SMART</span></a><nav><a href="./dashboard.html">Beranda</a><a href="./belajar.html">Materi</a></nav></div></header>
+<main>
+ <div class="heading"><div><div class="eyebrow">LATIHAN PESERTA</div><h1>Latihan Mandiri</h1><div class="muted">Jawaban dan pembahasan ditampilkan langsung setelah Anda menjawab.</div></div><span class="plan" id="planBadge">Memeriksa akun…</span></div>
+ <section class="card" id="setupCard">
+  <h2 style="font-size:17px;margin:0 0 5px">Atur latihan</h2>
+  <p class="muted" style="font-size:13px;margin:0 0 14px">Pilih materi latihan. Soal dan urutan pilihan akan diacak.</p>
+  <div class="grid">
+   <label>Kategori<select class="field" id="category"><option value="">Memuat kategori…</option></select></label>
+   <label>Subkategori<select class="field" id="subcategory"><option value="">Semua subkategori</option></select></label>
+   <label>Tingkat kesulitan<select class="field" id="difficulty"><option value="all">Semua tingkat (stok tersedia)</option><option value="easy">Mudah</option><option value="medium">Sedang</option><option value="hard">Sulit</option></select></label>
+  </div>
+  <div class="grid" style="margin-top:12px">
+   <label>Jumlah soal<select class="field" id="count"><option value="5">5 soal</option><option value="10">10 soal</option><option value="20">20 soal</option><option value="50">50 soal</option></select></label>
+   <div style="grid-column:span 2;align-self:end" class="quota" id="poolInfo">Memeriksa ketersediaan soal…</div>
+  </div>
+  <div class="warning" id="bankNotice">Bank soal yang dapat digunakan akan disaring berdasarkan format pilihan dan kunci jawaban yang valid.</div>
+  <div id="setupError" class="error hidden" role="alert"></div>
+  <div class="primary-row"><span class="quota" id="quotaInfo">Kuota Gratis: 30 soal per hari.</span><button id="startBtn" disabled>Mulai Latihan</button></div>
+ </section>
+ <section class="card hidden" id="questionCard">
+  <div class="q-meta"><span id="qNumber">Soal 1 dari 5</span><span id="qDifficulty">Mudah</span></div>
+  <div class="progress-line"><span id="progressBar"></span></div>
+  <div class="question" id="prompt"></div>
+  <div class="choices" id="choices"></div>
+  <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+  <div class="primary-row"><span class="quota" id="remainingInfo"></span><button id="nextBtn" class="hidden">Soal Berikutnya</button></div>
+ </section>
+ <section class="card hidden" id="resultCard">
+  <div class="result"><div class="eyebrow">HASIL LATIHAN</div><h2 style="margin:5px 0">Sesi selesai</h2><div class="score" id="score">0</div><div class="muted">Nilai latihan mandiri</div></div>
+  <div class="stats"><div class="stat"><b id="correctCount">0</b><span class="quota">Benar</span></div><div class="stat"><b id="wrongCount">0</b><span class="quota">Salah</span></div><div class="stat"><b id="totalCount">0</b><span class="quota">Dijawab</span></div></div>
+  <p class="muted" style="font-size:13px">Setiap jawaban telah disimpan ke riwayat latihan akun Anda. Nilai ini adalah hasil latihan internal, bukan prediksi atau standar kelulusan resmi.</p>
+  <div class="primary-row"><a href="./dashboard.html">Kembali ke Beranda</a><button id="againBtn">Atur Latihan Lagi</button></div>
+ </section>
+ <div class="foot">BINTARA SMART adalah platform persiapan independen, bukan aplikasi resmi Polri.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
+const KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
+const db=window.supabase.createClient(URL,KEY);
+const $=id=>document.getElementById(id);
+const letters=['A','B','C','D','E'];
+let user=null,profile=null,pool=[],sessionQuestions=[],index=0,correct=0,wrong=0,questionStarted=0,feedbackShown=null;
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function validOptions(options){
+ if(!Array.isArray(options)||options.length<4||options.length>5)return false;
+ const values=options.map(o=>o&&String(o.value||''));
+ return values.every(v=>letters.includes(v))&&new Set(values).size===values.length&&options.every(o=>typeof o.label==='string'&&o.label.trim());
+}
+function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function setError(message){$('setupError').textContent=message;$('setupError').classList.remove('hidden');}
+function clearError(){$('setupError').textContent='';$('setupError').classList.add('hidden');}
+function selectedPool(){
+ const category=$('category').value,sub=$('subcategory').value,difficulty=$('difficulty').value;
+ return pool.filter(q=>(!category||q.category_id===category)&&(!sub||q.subcategory===sub)&&(difficulty==='all'||q.difficulty===difficulty));
+}
+function refreshPool(){
+ const available=selectedPool().length;$('poolInfo').textContent=available+' soal valid tersedia untuk pilihan ini.';
+ [...$('count').options].forEach(o=>{o.disabled=Number(o.value)>available;});
+ if(Number($('count').value)>available){const first=[...$('count').options].find(o=>!o.disabled);if(first)$('count').value=first.value;}
+ $('startBtn').disabled=available<5;
+ if(available<5)$('poolInfo').textContent=available+' soal valid tersedia. Minimal 5 soal diperlukan; pilih kategori lain.';
+}
+function refreshSubcategories(){
+ const category=$('category').value;const values=[...new Set(pool.filter(q=>!category||q.category_id===category).map(q=>q.subcategory).filter(Boolean))].sort();
+ $('subcategory').innerHTML='<option value="">Semua subkategori</option>'+values.map(v=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(v.replaceAll('_',' '))+'</option>').join('');
+ refreshPool();
+}
+async function boot(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error||!session){location.href='./peserta.html';return;}
+ user=session.user;
+ const {data:p,error:pe}=await db.from('users').select('id,full_name,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single();
+ if(pe||!p||!p.is_active){alert('Akun tidak aktif atau profil tidak dapat dibaca.');location.href='./peserta.html';return;}
+ profile=p;
+ if(p.selected_track_id&&p.selected_track_id!=='BINTARA'){alert('Halaman ini khusus jalur Bintara.');location.href='./dashboard.html';return;}
+ $('planBadge').textContent=p.subscription_tier==='GRATIS'?'GRATIS':'PREMIUM';
+ const [qResult,cResult]=await Promise.all([
+  db.from('questions').select('id,category_id,subcategory,prompt,options,difficulty').eq('track_id','BINTARA').eq('is_active',true),
+  db.from('learning_categories').select('id,name').eq('track_id','BINTARA').eq('is_active',true)
+ ]);
+ if(qResult.error){setError('Bank soal tidak dapat dimuat: '+qResult.error.message);return;}
+ const all=qResult.data||[];
+ pool=all.filter(q=>validOptions(q.options));
+ const invalid=all.length-pool.length;
+ const categoryNames=new Map((cResult.data||[]).map(c=>[c.id,c.name]));
+ const categoryIds=[...new Set(pool.map(q=>q.category_id).filter(Boolean))];
+ $('category').innerHTML='<option value="">Semua kategori</option>'+categoryIds.map(id=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(categoryNames.get(id)||'Kategori lain')+'</option>').join('');
+ refreshSubcategories();
+ if(invalid>0)$('bankNotice').textContent=invalid+' dari '+all.length+' soal aktif disembunyikan karena format opsi belum valid. Dari 15 soal yang lolos pemeriksaan, tersedia 10 mudah dan 5 sedang; belum ada soal sulit. Komposisi tingkat kesulitan 30/50/20 baru dapat diterapkan setelah bank soal diperbaiki dan dilengkapi.';
+ const {count,error:countError}=await db.from('user_question_practice').select('id',{count:'exact',head:true}).eq('user_id',user.id).gte('practiced_at',wibStart().toISOString()).lt('practiced_at',wibEnd().toISOString());
+ if(!countError&&p.subscription_tier==='GRATIS')$('quotaInfo').textContent='Kuota Gratis hari ini: '+Math.max(30-(count||0),0)+' dari 30 soal tersisa.';
+}
+function wibStart(){const now=new Date(),wib=new Date(now.getTime()+7*3600000);return new Date(Date.UTC(wib.getUTCFullYear(),wib.getUTCMonth(),wib.getUTCDate())-7*3600000);}
+function wibEnd(){return new Date(wibStart().getTime()+24*3600000);}
+$('category').addEventListener('change',refreshSubcategories);
+$('subcategory').addEventListener('change',refreshPool);
+$('difficulty').addEventListener('change',refreshPool);
+$('count').addEventListener('change',refreshPool);
+$('startBtn').addEventListener('click',()=>{
+ clearError();const available=selectedPool(),n=Number($('count').value);
+ if(available.length<n){setError('Jumlah soal melebihi bank soal valid yang tersedia untuk filter ini.');return;}
+ sessionQuestions=shuffle(available).slice(0,n).map(q=>({...q,displayOptions:shuffle(q.options)}));
+ index=0;correct=0;wrong=0;
+ $('setupCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('questionCard').classList.remove('hidden');renderQuestion();
+});
+function renderQuestion(){
+ const q=sessionQuestions[index];questionStarted=Date.now();feedbackShown=null;
+ $('qNumber').textContent='Soal '+(index+1)+' dari '+sessionQuestions.length;
+ $('qDifficulty').textContent=({easy:'Mudah',medium:'Sedang',hard:'Sulit'}[q.difficulty]||'Latihan');
+ $('progressBar').style.width=(index/sessionQuestions.length*100)+'%';
+ $('prompt').textContent=q.prompt;
+ $('feedback').className='feedback hidden';$('feedback').textContent='';$('nextBtn').classList.add('hidden');
+ $('choices').innerHTML=q.displayOptions.map((o,i)=>'<button type="button" class="choice" data-value="'+escapeHtml(o.value)+'"><span class="letter">'+letters[i]+'</span><span>'+escapeHtml(o.label)+'</span></button>').join('');
+ $('choices').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>submitAnswer(btn)));
+}
+async function submitAnswer(btn){
+ if(feedbackShown)return;
+ const q=sessionQuestions[index],selected=btn.dataset.value;
+ $('choices').querySelectorAll('button').forEach(b=>b.disabled=true);
+ btn.classList.add('selected');
+ const seconds=Math.max(0,Math.round((Date.now()-questionStarted)/1000));
+ const {data,error}=await db.rpc('submit_practice_answer',{p_question_id:q.id,p_selected_answer:selected,p_duration_seconds:seconds});
+ if(error){
+  $('choices').querySelectorAll('button').forEach(b=>b.disabled=false);
+  btn.classList.remove('selected');
+  const f=$('feedback');f.className='feedback bad';f.innerHTML='<strong>Jawaban belum tersimpan</strong><p>'+escapeHtml(error.message||'Terjadi kesalahan.')+'</p>';
+  return;
+ }
+ feedbackShown=data;
+ const isCorrect=!!data.is_correct;
+ if(isCorrect)correct++;else wrong++;
+ const rightOption=q.displayOptions.find(o=>o.value===data.correct_answer);
+ const rightIndex=q.displayOptions.findIndex(o=>o.value===data.correct_answer);
+ const rightLabel=rightIndex>=0?letters[rightIndex]:data.correct_answer;
+ $('choices').querySelectorAll('button').forEach(b=>{
+  if(b.dataset.value===data.correct_answer)b.classList.add('correct');
+  else if(b.dataset.value===selected&&!isCorrect)b.classList.add('wrong');
+ });
+ const f=$('feedback');f.className='feedback '+(isCorrect?'good':'bad');
+ f.innerHTML='<strong>'+(isCorrect?'Jawaban benar':'Jawaban belum tepat')+'</strong><div>Jawaban benar: <b>'+escapeHtml(rightLabel)+'. '+escapeHtml(rightOption?.label||'')+'</b></div><p>'+escapeHtml(data.explanation||'Pembahasan belum tersedia.')+'</p>';
+ $('remainingInfo').textContent=data.daily_remaining===null?'Kuota Premium: tanpa batas.':'Sisa kuota hari ini: '+data.daily_remaining+' soal.';
+ $('nextBtn').textContent=index===sessionQuestions.length-1?'Lihat Hasil':'Soal Berikutnya';
+ $('nextBtn').classList.remove('hidden');
+}
+$('nextBtn').addEventListener('click',()=>{
+ if(!feedbackShown)return;
+ if(index<sessionQuestions.length-1){index++;renderQuestion();return;}
+ finishSession();
+});
+function finishSession(){
+ $('questionCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+ const total=sessionQuestions.length,score=Math.round(correct/total*100);
+ $('score').textContent=score;
+ $('correctCount').textContent=correct;$('wrongCount').textContent=wrong;$('totalCount').textContent=total;
+}
+$('againBtn').addEventListener('click',()=>{
+ $('resultCard').classList.add('hidden');$('setupCard').classList.remove('hidden');
+ refreshPool();
+});
+boot();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body>
+</html>

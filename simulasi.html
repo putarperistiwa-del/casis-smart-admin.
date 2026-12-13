@@ -2,12 +2,32 @@
 <html lang="id"><head>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1426"><title>BINTARA SMART — Simulasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1426"><title>BINTARA SMART — Simulasi</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#0b1426;--panel:#14213a;--panel2:#101d33;--line:#263650;--gold:#d8b45a;--muted:#a9b4c7;--white:#f5f7fb;--green:#9de0b0;--red:#ff9b9b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,sans-serif}.wrap{max-width:980px;margin:auto;padding:18px}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:22px;font-weight:900}.brand span{color:var(--gold)}.muted,small{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px}.field,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#0d192d;color:white;margin:7px 0 12px;font:inherit}button{border:0;border-radius:9px;padding:11px 15px;background:var(--gold);color:#171717;font-weight:800;cursor:pointer}button.secondary{background:#263650;color:white}button:disabled{opacity:.5;cursor:wait}.hidden{display:none!important}.notice{white-space:pre-wrap;color:#ffd27a;margin:10px 0}.ok{color:var(--green)}.bad{color:var(--red)}.pill{border:1px solid var(--line);border-radius:20px;padding:4px 9px;color:var(--gold);font-size:12px}.question{padding:16px 0;border-bottom:1px solid var(--line)}.option{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);padding:11px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer}.option input{margin-top:4px}.timer{font-size:22px;font-weight:850;color:var(--gold);font-variant-numeric:tabular-nums}.actions{display:flex;gap:9px;flex-wrap:wrap}
-</style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head><body><main class="wrap">
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><style>
+/* BINTARA SMART — tampilan CBT terang */
+:root{--bg:#f5f7fa;--panel:#fff;--panel2:#f7f9fc;--line:#e1e7ef;--gold:#d9b45b;--muted:#64748b;--white:#1c2938;--green:#18794e;--red:#b42318}
+body{background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;padding:18px 16px 36px}
+.top{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+.brand{font-size:19px;color:#173f70}.brand span{color:#a77e24}
+.card{background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 8px rgba(24,48,76,.04)}
+.tile{background:#f7f9fc;border:1px solid var(--line);border-radius:9px}
+.field,select{background:#fff;color:#1c2938;border:1px solid #cfd8e3;border-radius:8px}
+button{background:#173f70;color:#fff;border-radius:8px;font-family:inherit}
+button.secondary{background:#f0f3f7;color:#173f70;border:1px solid var(--line)}
+.pill{color:#73551b;background:#fbf6e9;border-color:#eadcb8}
+.notice{color:#75551d;background:#fff8e8;padding:10px;border-radius:8px}
+.ok{color:#18794e}.bad{color:#b42318}
+.question{border-bottom:1px solid var(--line)}
+.option{background:#fff;border:1px solid #d6dee8;color:#1c2938;border-radius:8px}
+.option:has(input:checked){background:#edf3f9;border-color:#173f70}
+.timer{color:#173f70}
+</style>
+</head><body><main class="wrap">
 <header class="top"><div class="brand">BINTARA <span>SMART</span> · Simulasi</div><div class="actions"><a href="./dashboard.html" style="color:var(--gold)">Dashboard</a><a href="./peserta.html" style="color:var(--gold)">Ruang peserta</a><a href="./aturan-seleksi.html" style="color:var(--gold)">Aturan seleksi</a><a href="./" style="color:var(--gold)">Beranda</a></div></header>
 <section id="loading" class="card">Memeriksa sesi peserta...</section>
 <section id="login" class="card hidden"><h2>Masuk untuk simulasi</h2><p class="muted">Gunakan akun peserta BINTARA SMART yang sudah terdaftar.</p><label>Email<input id="email" class="field" type="email" autocomplete="username"></label><label>Password<input id="password" class="field" type="password" autocomplete="current-password"></label><button id="loginBtn">Masuk</button><p id="loginMsg" class="notice"></p></section>
@@ -45,11 +65,13 @@ async function startSimulation(id){
  if(se){msg('homeMsg','Gagal memuat tahapan: '+se.message);return;}
  const ids=[...new Set((steps||[]).flatMap(s=>s.question_ids||[]))];
  if(!ids.length){msg('homeMsg','Simulasi belum memiliki soal.');return;}
- const {data:qs,error:qe}=await db.from('questions').select('id,prompt,options,question_type,explanation').in('id',ids).eq('is_active',true);
+ const {data:qs,error:qe}=await db.from('questions').select('id,prompt,options,question_type').in('id',ids).eq('is_active',true);
  if(qe){msg('homeMsg','Gagal memuat soal: '+qe.message);return;}
  const byId=new Map((qs||[]).map(q=>[q.id,q]));
  activeQuestions=ids.map(id=>byId.get(id)).filter(Boolean);
  if(!activeQuestions.length){msg('homeMsg','Tidak ada soal aktif pada simulasi ini.');return;}
+ const malformed=activeQuestions.filter(q=>!Array.isArray(q.options)||q.options.length<4||q.options.length>5||new Set(q.options.map(o=>String(o?.value||''))).size!==q.options.length||q.options.some(o=>!['A','B','C','D','E'].includes(String(o?.value||''))||!String(o?.label||'').trim()||String(o.label).trim().toUpperCase()===String(o.value).trim().toUpperCase()));
+ if(malformed.length){msg('homeMsg','Simulasi belum dapat dimulai: '+malformed.length+' soal memiliki format opsi yang perlu diperbaiki Admin.');return;}
  const {data:attempt,error:ae}=await db.from('simulation_attempts').insert({simulation_id:id,track_id:sim.track_id}).select('id').single();
  if(ae){msg('homeMsg','Tidak dapat memulai: '+ae.message);return;}
  activeAttempt=attempt.id;answers={};questionStarted={};activeQuestions.forEach(q=>questionStarted[q.id]=Date.now());
