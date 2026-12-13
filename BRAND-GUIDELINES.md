@@ -115,3 +115,13 @@
 - Hindari pengulangan peringatan pada setiap render atau refresh; setiap ambang hanya diberitahukan sekali per sesi.
 - Untuk kuis tanpa batas waktu, tidak ada peringatan waktu.
 - Keputusan ini menetapkan pedoman UI dan perilaku; mekanisme notifikasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Saat Waktu Kuis Habis — Akhiri dan Kirim Otomatis (Pilihan A)
+- Ketika batas waktu sesi tercapai, sistem otomatis menghentikan pengerjaan dan memulai proses pengiriman jawaban yang sudah berhasil tersimpan.
+- Setelah batas waktu tercapai, peserta tidak dapat mengubah atau menambahkan jawaban.
+- Hanya jawaban yang telah berhasil disimpan/diterima server yang boleh dinilai; jawaban yang belum tersimpan tidak boleh dianggap terkirim.
+- Tampilkan status proses pengiriman dan hasil hanya setelah server mengonfirmasi penerimaan serta penilaian.
+- Jika pengiriman gagal karena koneksi atau server, pertahankan status sesi secara aman dan sediakan mekanisme pemulihan yang tidak membuka kembali waktu pengerjaan atau menerima jawaban setelah batas waktu.
+- Jangan menyatakan kuis selesai atau hasil tersedia sebelum konfirmasi backend diterima.
+- Keputusan ini menetapkan pedoman UI dan perilaku; implementasi auto-submit, persistensi jawaban, pemulihan kegagalan, dan pengujian aktual belum terkonfirmasi.
