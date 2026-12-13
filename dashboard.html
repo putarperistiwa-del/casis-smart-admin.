@@ -196,7 +196,7 @@ async function boot(){
  if(sessionError){showError('Sesi tidak dapat diperiksa: '+sessionError.message);return;}
  if(!session){location.replace('./peserta.html?next=dashboard.html');return;}
  const user=session.user;
- const todayStart=new Date();todayStart.setHours(0,0,0,0);const tomorrow=new Date(todayStart);tomorrow.setDate(tomorrow.getDate()+1);
+ const wibNow=new Date(Date.now()+7*60*60*1000);const todayStart=new Date(Date.UTC(wibNow.getUTCFullYear(),wibNow.getUTCMonth(),wibNow.getUTCDate())-7*60*60*1000);const tomorrow=new Date(todayStart.getTime()+24*60*60*1000);
  const [profileResult,categoriesResult,modulesResult,questionsResult,checklistResult,progressResult,attemptsResult,fitnessResult,checkProgressResult,dailyPracticeResult]=await Promise.all([
   db.from('users').select('id,full_name,avatar_url,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single(),
   db.from('learning_categories').select('id,name,sort_order').eq('track_id','BINTARA').eq('is_active',true),
