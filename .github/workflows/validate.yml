@@ -1,0 +1,23 @@
+name: Validate BINTARA SMART
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, bintara-minimal-prototype]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate inline JavaScript
+        run: node .github/scripts/check-inline-js.mjs
