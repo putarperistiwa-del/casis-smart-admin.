@@ -148,3 +148,13 @@
 - Status panel harus berasal dari jawaban yang benar-benar tersimpan; kegagalan simpan harus ditampilkan dan tidak boleh mengubah status menjadi sudah dijawab.
 - Aturan penguncian jawaban dan umpan balik tetap mengikuti mode aktivitas: latihan mandiri memberi umpan balik setelah jawaban diterima; simulasi CAT menunda umpan balik sampai sesi berakhir.
 - Keputusan ini menetapkan pedoman UI dan perilaku; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Posisi Panel Nomor Soal — Tombol Atas, Grid Expandable (Pilihan A)
+- Tempatkan kontrol pembuka panel nomor soal di bagian atas area pengerjaan, dekat informasi timer tetapi tidak mengganggu keterbacaan timer.
+- Panel grid nomor soal tersembunyi secara default dan dibuka ketika peserta menekan kontrol tersebut.
+- Setelah peserta memilih nomor, tampilkan soal yang dipilih dan tutup panel agar ruang membaca kembali maksimal.
+- Peserta dapat menutup panel tanpa berpindah soal.
+- Panel menampilkan status aktif, sudah dijawab, dan belum dijawab dengan ikon/label atau penanda nonwarna.
+- Pada layar ponsel, grid harus responsif, mudah disentuh, dan tidak menutupi kontrol penting.
+- Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
