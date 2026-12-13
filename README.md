@@ -63,7 +63,7 @@ Deployment:
 - Uji alur daftar, konfirmasi email, login, lupa password, pemulihan password dan logout pada perangkat nyata.
 - Pastikan URL GitHub Pages diizinkan pada Supabase Auth URL Configuration (Site URL dan Redirect URLs).
 - Pastikan admin aktif dapat masuk ke panel admin.
-- RPC `public.submit_practice_answer` memeriksa sesi login, status akun, jalur Bintara, validitas opsi dan kunci privat, mencatat jawaban, serta menerapkan kuota Gratis 30 soal per hari (WIB).\n- Migrasi RPC tersedia di `database/20261213_practice_answer_rpc.sql`; penerapannya perlu diverifikasi di lingkungan database sebelum deployment.\n- Audit RLS, penilaian simulasi, backup, dan log secara berkala.
+- RPC `public.submit_practice_answer` memeriksa sesi login, status akun, jalur Bintara, validitas opsi dan kunci privat, mencatat jawaban, serta menerapkan kuota Gratis 30 soal per hari (WIB).\n- Migrasi RPC tersedia di `database/20261213_practice_answer_rpc.sql` dan telah diterapkan pada proyek Supabase yang terhubung. Uji transaksi benar/salah dilakukan dalam transaksi yang di-rollback; belum ada uji end-to-end melalui browser dengan sesi pengguna nyata.\n- Audit RLS, penilaian simulasi, backup, dan log secara berkala.
 - Tambahkan konten soal dengan penelaah substansi; jumlah 15 soal saat ini adalah starter content, belum bank soal penuh.
 - Validasi norma penilaian dan persyaratan hanya setelah dokumen penerimaan resmi tahun berjalan diterbitkan.
 - PWA dapat dipasang melalui browser Android. Paket Play Store / APK native belum dibuat dan memerlukan proses packaging serta pengujian tersendiri.
