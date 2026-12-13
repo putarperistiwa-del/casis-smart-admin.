@@ -527,3 +527,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jika penyimpanan gagal, tampilkan pesan kegagalan dan jangan menyatakan jawaban atau progres telah tersimpan.
 - Aturan ini hanya berlaku untuk **latihan mandiri**. Dalam **simulasi tes**, kunci jawaban dan penjelasan tetap ditahan sampai seluruh sesi/tahap selesai dan jawaban diserahkan.
 - Implementasi UI, integrasi backend, dan pengujian perilaku ini harus diverifikasi terpisah; pencatatan pedoman tidak membuktikan fitur sudah berjalan.
+
+
+## Penguncian Jawaban — Latihan Mandiri (Pilihan A)
+- Pada latihan mandiri, pilihan jawaban dikunci segera setelah peserta memilih satu opsi dan jawaban diterima oleh sistem.
+- Setelah jawaban terkunci, tampilkan status benar/salah, kunci jawaban, dan penjelasan pada halaman soal yang sama sesuai standar umpan balik langsung.
+- Peserta tidak dapat mengganti atau mengirim ulang jawaban pada soal yang sama setelah umpan balik ditampilkan.
+- Sediakan tombol **Soal Berikutnya** untuk melanjutkan latihan.
+- Cegah klik ganda dan pengiriman jawaban berulang. Terapkan penguncian secara konsisten di UI dan backend, bukan hanya menonaktifkan pilihan pada tampilan.
+- Jika penyimpanan jawaban gagal, jangan mengunci jawaban secara permanen atau menampilkan status tersimpan; berikan pesan kegagalan dan mekanisme mencoba kembali yang aman.
+- Ketentuan ini khusus **latihan mandiri**. Pada **simulasi tes**, jawaban dapat ditinjau dan diubah sebelum sesi diserahkan, sesuai aturan navigasi simulasi; kunci dan pembahasan tetap disembunyikan hingga sesi selesai.
+- Pedoman ini belum membuktikan implementasi atau pengujian fitur. Verifikasi UI, persistensi backend, dan perilaku saat koneksi gagal secara terpisah.
