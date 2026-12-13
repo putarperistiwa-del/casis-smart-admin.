@@ -1007,3 +1007,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Gunakan ikon, label, ukuran, jarak, dan alignment yang konsisten pada seluruh daftar subtopik. Pastikan kontras dan keterbacaan pada layar ponsel serta dukungan aksesibilitas.
 - Perubahan status harus mengikuti data backend yang terotorisasi untuk peserta yang sedang login; jangan menampilkan progres peserta lain.
 - Keputusan ini menetapkan pedoman tampilan status; definisi teknis ambang progres, implementasi backend, dan pengujian aktual belum terkonfirmasi.
+
+
+## Tindakan Penyelesaian Subtopik — Tombol di Bagian Akhir (Pilihan A)
+- Sediakan tombol **Tandai Selesai** pada bagian akhir setiap subtopik, setelah isi materi.
+- Jangan menempatkan tindakan penyelesaian hanya di bagian atas atau menandai subtopik selesai secara otomatis berdasarkan scroll, waktu buka, atau ekspansi accordion.
+- Saat peserta menekan tombol, kirim perubahan progres ke backend. Tampilkan status **Selesai** hanya setelah backend mengonfirmasi penyimpanan berhasil.
+- Selama penyimpanan berlangsung, tampilkan indikator proses dan cegah pengiriman ganda. Jika penyimpanan gagal, pertahankan status sebelumnya, tampilkan pesan kegagalan, dan sediakan tindakan mencoba kembali.
+- Setelah berhasil, perbarui indikator status subtopik dan progres modul secara konsisten. Jangan menghapus progres yang sudah tercatat ketika peserta membuka kembali subtopik.
+- Tombol harus memiliki label teks yang jelas, area sentuh memadai, status fokus/disabled yang aksesibel, dan dapat digunakan pada layar ponsel.
+- Jika subtopik telah selesai, tampilkan status selesai secara jelas; tindakan dapat berubah menjadi **Selesai** atau bentuk status nonaktif yang tidak memberi kesan bahwa penyimpanan baru sedang dilakukan.
+- Keputusan ini menetapkan pedoman interaksi; integrasi backend, penanganan kegagalan, dan pengujian aktual belum terkonfirmasi.
