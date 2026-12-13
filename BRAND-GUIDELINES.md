@@ -136,3 +136,15 @@
 - Setelah peserta mengonfirmasi, kunci sesi dan kirim jawaban yang telah tersimpan; tampilkan hasil hanya setelah backend mengonfirmasi penerimaan dan penilaian.
 - Jika penyimpanan/pengiriman gagal, jangan menyatakan sesi selesai; pertahankan status secara aman dan sediakan pemulihan tanpa duplikasi pengiriman.
 - Keputusan ini menetapkan pedoman UI dan perilaku; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Navigasi Kuis — Satu Soal per Layar dengan Panel Nomor (Pilihan A)
+- Tampilkan satu soal pada satu layar agar fokus pengerjaan terjaga.
+- Sediakan panel nomor soal yang dapat dibuka untuk berpindah langsung ke nomor yang dipilih.
+- Panel menampilkan status setiap nomor: aktif, sudah dijawab, dan belum dijawab; gunakan ikon/label atau penanda selain warna.
+- Jawaban harus tetap tersimpan ketika peserta berpindah soal dan kembali ke nomor sebelumnya.
+- Sediakan tombol **Sebelumnya** dan **Berikutnya** sebagai navigasi tambahan; nonaktifkan pada batas pertama/terakhir sesuai konteks.
+- Pada layar ponsel, panel nomor dapat ditampilkan sebagai drawer, bottom sheet, atau panel ringkas yang tidak menutupi soal secara permanen.
+- Status panel harus berasal dari jawaban yang benar-benar tersimpan; kegagalan simpan harus ditampilkan dan tidak boleh mengubah status menjadi sudah dijawab.
+- Aturan penguncian jawaban dan umpan balik tetap mengikuti mode aktivitas: latihan mandiri memberi umpan balik setelah jawaban diterima; simulasi CAT menunda umpan balik sampai sesi berakhir.
+- Keputusan ini menetapkan pedoman UI dan perilaku; implementasi dan pengujian aktual belum terkonfirmasi.
