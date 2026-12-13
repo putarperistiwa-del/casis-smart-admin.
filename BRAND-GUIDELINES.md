@@ -188,3 +188,14 @@
 - Peserta dapat menandai atau membatalkan penanda kapan saja selama sesi, tanpa mengubah jawaban.
 - Pastikan posisi kontrol tidak memecah hubungan visual antara pertanyaan dan pilihan jawaban serta tetap nyaman pada layar ponsel.
 - Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Navigasi Setelah Memilih Jawaban — Berikutnya Manual (Pilihan A)
+- Setelah peserta memilih jawaban, jangan otomatis berpindah ke soal berikutnya.
+- Peserta menekan tombol **Berikutnya** secara manual untuk melanjutkan.
+- Pertahankan jawaban yang sudah dipilih dan berhasil disimpan ketika peserta belum menekan tombol berikutnya.
+- Pada mode latihan mandiri, tampilkan umpan balik langsung setelah jawaban diterima dan disimpan; peserta kemudian menekan **Soal Berikutnya**.
+- Pada mode simulasi CAT, jangan tampilkan kunci atau pembahasan sebelum sesi berakhir; peserta dapat meninjau atau mengubah jawaban sebelum pengiriman akhir sesuai kebijakan sesi.
+- Jika penyimpanan jawaban gagal, jangan berpindah seolah-olah jawaban telah tersimpan; tampilkan status dan opsi mencoba lagi.
+- Tombol navigasi harus jelas, mudah disentuh, dan mengikuti batas soal pertama/terakhir.
+- Keputusan ini menetapkan pedoman UI dan perilaku; implementasi dan pengujian aktual belum terkonfirmasi.
