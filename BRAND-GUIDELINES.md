@@ -614,3 +614,11 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Tautan tindakan harus menuju materi/latihan kategori yang sesuai dan hanya menampilkan konten yang tersedia serta dipublikasikan.
 - Jika data berubah atau belum diperbarui, tampilkan periode/waktu data yang digunakan jika tersedia. Jangan membuat rekomendasi dari data gagal dimuat.
 - Pedoman ini perlu diimplementasikan dan diuji dengan kondisi data kosong, data tidak seimbang, dan nilai seri; dokumentasi bukan bukti implementasi.
+
+
+## Pengingat Belajar — Tanpa Notifikasi (Pilihan C)
+- BINTARA SMART tidak mengirim pengingat belajar harian atau notifikasi pengingat terjadwal.
+- Peserta mengakses materi dan latihan secara mandiri sesuai kebutuhan; tidak ada target harian yang memicu notifikasi.
+- Jangan meminta izin notifikasi perangkat untuk tujuan pengingat belajar.
+- Informasi progres dan rekomendasi belajar tetap dapat ditampilkan saat peserta membuka aplikasi, tanpa notifikasi push.
+- Ketentuan ini tidak melarang pemberitahuan penting yang memang diperlukan untuk keamanan akun atau transaksi/aktivitas yang dimulai peserta; pemberitahuan semacam itu harus dibatasi pada kebutuhan fungsional dan dijelaskan terpisah.
