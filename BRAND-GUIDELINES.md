@@ -229,3 +229,15 @@
 - Untuk stimulus panjang, tabel, atau soal berbasis gambar, gunakan tata letak responsif tanpa mengecilkan teks hingga sulit dibaca.
 - Hormati zoom sistem/peramban dan jangan mengunci pembesaran layar.
 - Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Tampilan Pilihan Jawaban — Kartu Terpisah dengan Lingkaran Huruf (Pilihan A)
+- Tampilkan setiap opsi jawaban sebagai kartu terpisah dengan huruf pilihan di dalam lingkaran.
+- Gunakan label A, B, C, D sesuai urutan opsi dari data soal; dukung jumlah opsi lain jika konfigurasi soal memang mengizinkannya.
+- Seluruh area kartu menjadi target sentuh untuk memilih opsi, dengan ukuran sentuh memadai pada perangkat seluler.
+- Bedakan keadaan normal, dipilih, dan terkunci setelah jawaban diterima melalui kombinasi border, ikon/label, dan warna; jangan mengandalkan warna saja.
+- Tampilkan teks jawaban dengan ukuran yang nyaman dibaca dan tata letak responsif untuk jawaban panjang, tabel, atau gambar.
+- Pada latihan mandiri, setelah jawaban berhasil diterima dan disimpan, tampilkan umpan balik serta kunci pilihan sesuai aturan latihan mandiri.
+- Pada simulasi CAT, pilihan tetap dapat ditinjau/diubah sebelum sesi dikirim; jangan tampilkan kunci atau pembahasan selama sesi.
+- Kegagalan simpan harus mempertahankan kesempatan memilih ulang/mencoba simpan; jangan tampilkan status terpilih sebagai jawaban tersimpan sebelum backend mengonfirmasi.
+- Keputusan ini menetapkan pedoman UI dan perilaku; implementasi serta pengujian aktual belum terkonfirmasi.
