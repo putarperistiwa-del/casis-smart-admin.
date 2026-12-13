@@ -602,3 +602,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Grafik harus tetap terbaca di layar ponsel, menampilkan angka dan label (bukan warna saja), serta tidak menyiratkan ambang kelulusan resmi.
 - Angka pada contoh desain hanya ilustrasi, bukan data peserta.
 - Pedoman ini perlu diimplementasikan dan diuji dengan data aktual; dokumentasi bukan bukti implementasi.
+
+
+## Rekomendasi Belajar Otomatis — Kategori dengan Nilai Terendah (Pilihan A)
+- Halaman Statistik menampilkan satu rekomendasi prioritas berdasarkan kategori dengan nilai terendah dari data penilaian yang memenuhi syarat.
+- Rekomendasi menyebut kategori, nilai/periode penilaian yang menjadi dasar, serta tindakan belajar yang relevan (misalnya membuka materi atau latihan kategori tersebut).
+- Gunakan data yang cukup dan sebanding. Jika kategori belum memiliki data atau jumlah percobaan tidak memadai, jangan menyebutnya sebagai kategori terlemah; tampilkan bahwa data belum cukup.
+- Jika beberapa kategori memiliki nilai terendah yang sama, tampilkan semuanya atau jelaskan aturan pemilihan secara konsisten; jangan memilih secara acak.
+- Jangan menyamakan nilai terendah dengan ketidakmampuan peserta atau peluang gagal seleksi. Gunakan bahasa netral seperti **Prioritas belajar** atau **Perlu latihan lebih lanjut**.
+- Rekomendasi bersifat bantuan belajar, bukan keputusan kelulusan, diagnosis kemampuan resmi, atau pengganti evaluasi pelatih.
+- Tautan tindakan harus menuju materi/latihan kategori yang sesuai dan hanya menampilkan konten yang tersedia serta dipublikasikan.
+- Jika data berubah atau belum diperbarui, tampilkan periode/waktu data yang digunakan jika tersedia. Jangan membuat rekomendasi dari data gagal dimuat.
+- Pedoman ini perlu diimplementasikan dan diuji dengan kondisi data kosong, data tidak seimbang, dan nilai seri; dokumentasi bukan bukti implementasi.
