@@ -65,3 +65,12 @@
 - Pertahankan kartu kuis yang ringkas: judul, jumlah soal, durasi jika dikonfigurasi, dan tombol **Mulai Kuis**.
 - Jangan menambahkan kolom pencarian kosong atau kontrol pencarian yang tidak berfungsi.
 - Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Penanda Kuis yang Pernah Dikerjakan — Status Saja (Pilihan B)
+- Pada kartu kuis yang sudah memiliki minimal satu percobaan selesai dan berhasil disimpan, tampilkan status **Sudah Dikerjakan**.
+- Jangan tampilkan nilai terakhir pada kartu kuis; nilai dan pembahasan tersedia pada hasil percobaan/riwayat.
+- Kuis yang belum pernah dikerjakan tidak perlu label status tambahan.
+- Percobaan yang belum selesai, gagal disimpan, atau belum dinilai tidak boleh dianggap sebagai kuis yang sudah dikerjakan.
+- Kuis tetap dapat diulang sesuai kebijakan percobaan tanpa batas; status **Sudah Dikerjakan** tidak menonaktifkan tombol **Mulai Kuis**.
+- Keputusan ini menetapkan pedoman UI dan aturan status; implementasi dan pengujian aktual belum terkonfirmasi.
