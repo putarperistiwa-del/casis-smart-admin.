@@ -713,3 +713,18 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Evaluasi kembali keputusan tanpa 2FA sebelum rilis produksi atau ketika aplikasi menyimpan data yang lebih sensitif, jumlah admin bertambah, atau muncul indikasi penyalahgunaan. Pertimbangkan 2FA terlebih dahulu untuk akun dengan hak istimewa.
 - Jangan menyatakan akun atau aplikasi terlindungi sepenuhnya hanya karena kontrol login dasar tersedia.
 - Keputusan ini merupakan standar produk tahap awal; konfigurasi autentikasi dan pengamanan aktual harus diverifikasi serta diuji terpisah.
+
+
+
+## Kebijakan Sesi Login Peserta — Berakhir Setelah 30 Hari Tidak Aktif (Pilihan B)
+- Sesi login peserta tetap aktif selama peserta menggunakan aplikasi dan sesi masih valid.
+- Jika tidak ada aktivitas selama **30 hari**, sesi harus berakhir dan peserta diminta masuk kembali.
+- Definisikan aktivitas yang memperbarui masa tidak aktif secara jelas; jangan memperbarui sesi hanya karena proses latar belakang yang tidak mencerminkan penggunaan peserta.
+- Terapkan masa hidup sesi absolut sebagai kontrol tambahan yang ditetapkan berdasarkan risiko; kebijakan 30 hari tidak aktif bukan berarti sesi berlaku tanpa batas.
+- Saat sesi berakhir, arahkan peserta ke login dan pertahankan konteks yang aman bila memungkinkan. Jangan menyimpan atau memulihkan token sesi yang sudah kedaluwarsa.
+- Sediakan tindakan logout yang mengakhiri sesi pada perangkat tersebut. Jika tersedia fitur pengelolaan sesi/perangkat, tampilkan sesi aktif secara akurat dan sediakan pencabutan sesi.
+- Token akses dan refresh token harus dikelola oleh mekanisme autentikasi yang aman; jangan menyimpan kredensial mentah atau mengekspos token dalam log, URL, maupun pesan kesalahan.
+- Untuk perangkat bersama atau perangkat yang tidak lagi dikuasai peserta, sarankan logout setelah selesai dan sediakan proses pemulihan akun yang terverifikasi.
+- Akun administrator harus menggunakan kebijakan sesi lebih ketat daripada peserta, termasuk batas tidak aktif dan masa hidup absolut yang lebih pendek sesuai risiko hak akses.
+- Uji kedaluwarsa karena tidak aktif, masa hidup absolut, logout, refresh token, pencabutan sesi, perpindahan perangkat, dan kondisi jaringan. Pastikan sesi yang kedaluwarsa tidak tetap dapat mengakses data melalui API.
+- Keputusan ini adalah standar produk. Nilai konfigurasi aktual pada penyedia autentikasi, perilaku token, dan penegakan backend harus diverifikasi serta diuji terpisah.
