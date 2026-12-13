@@ -690,3 +690,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pemberitahuan hasil proses hanya dikirim melalui aplikasi atau kanal yang telah diverifikasi; jangan mengirim informasi sensitif ke alamat yang belum diverifikasi.
 - Kebijakan privasi harus menjelaskan kategori data, tujuan pemrosesan, retensi, pihak pemroses, prosedur pemulihan/nonaktif, prosedur penghapusan, dan pengecualian retensi.
 - Fitur ini perlu ditinjau terhadap ketentuan perlindungan data yang berlaku di Indonesia sebelum rilis. Pedoman ini bukan bukti implementasi atau kepatuhan hukum telah diverifikasi.
+
+
+## Perlindungan Login — Pembatasan Otomatis Sementara (Pilihan A)
+- Terapkan pembatasan percobaan login otomatis ketika terjadi kegagalan berulang dalam jangka waktu yang ditentukan.
+- Gunakan pembatasan bertahap dengan jeda yang meningkat secara wajar, disertai batas maksimum dan mekanisme pemulihan; jangan mengunci akun secara permanen hanya karena kegagalan login.
+- Terapkan rate limiting terutama di sisi server dan pertimbangkan kombinasi akun, alamat IP, serta sinyal risiko agar pembatasan tidak mudah dilewati atau disalahgunakan untuk mengunci akun orang lain.
+- Pesan kepada pengguna harus netral dan tidak mengungkap apakah alamat email terdaftar. Tampilkan kapan pengguna dapat mencoba kembali atau jalur pemulihan yang aman.
+- Catat peristiwa keamanan yang diperlukan secara proporsional untuk pemantauan penyalahgunaan; batasi akses dan masa retensi log.
+- Jangan menyimpan kata sandi dalam log. Gunakan penyimpanan kata sandi yang aman melalui penyedia autentikasi dan jangan membangun mekanisme kata sandi sendiri tanpa kebutuhan.
+- Pastikan pembatasan tidak menghalangi alur pemulihan akun yang sah; sediakan proses pemulihan yang terverifikasi.
+- Uji skenario brute force, percobaan terdistribusi, penguncian akun yang disengaja oleh pihak lain, pemulihan, dan pengguna sah yang salah memasukkan kata sandi.
+- Pedoman ini menetapkan rancangan keamanan; konfigurasi autentikasi, rate limit, pemantauan, dan pengujian aktual harus diverifikasi terpisah.
