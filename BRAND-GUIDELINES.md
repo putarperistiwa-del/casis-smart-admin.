@@ -125,3 +125,14 @@
 - Jika pengiriman gagal karena koneksi atau server, pertahankan status sesi secara aman dan sediakan mekanisme pemulihan yang tidak membuka kembali waktu pengerjaan atau menerima jawaban setelah batas waktu.
 - Jangan menyatakan kuis selesai atau hasil tersedia sebelum konfirmasi backend diterima.
 - Keputusan ini menetapkan pedoman UI dan perilaku; implementasi auto-submit, persistensi jawaban, pemulihan kegagalan, dan pengujian aktual belum terkonfirmasi.
+
+
+## Mengakhiri Kuis Lebih Awal — Tombol Selesai dengan Konfirmasi (Pilihan A)
+- Sediakan tombol **Selesai** selama sesi kuis berlangsung.
+- Saat ditekan, tampilkan dialog konfirmasi sebelum sesi dikunci dan jawaban akhir dikirim.
+- Dialog menampilkan jumlah soal yang sudah dijawab dan belum dijawab berdasarkan data sesi yang tersimpan.
+- Sediakan tindakan **Kembali Mengerjakan** dan **Akhiri Kuis** yang jelas.
+- Soal yang belum dijawab tetap kosong; sistem tidak mengisi jawaban otomatis.
+- Setelah peserta mengonfirmasi, kunci sesi dan kirim jawaban yang telah tersimpan; tampilkan hasil hanya setelah backend mengonfirmasi penerimaan dan penilaian.
+- Jika penyimpanan/pengiriman gagal, jangan menyatakan sesi selesai; pertahankan status secara aman dan sediakan pemulihan tanpa duplikasi pengiriman.
+- Keputusan ini menetapkan pedoman UI dan perilaku; implementasi dan pengujian aktual belum terkonfirmasi.
