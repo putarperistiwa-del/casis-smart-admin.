@@ -757,3 +757,16 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pilihan ini hanya menetapkan notifikasi dalam aplikasi untuk login perangkat baru. Tidak ada email atau push notification otomatis untuk peristiwa tersebut pada tahap awal.
 - Tinjau kembali kanal pemberitahuan sebelum produksi apabila risiko akun meningkat atau pengguna membutuhkan peringatan saat tidak membuka aplikasi.
 - Standar ini belum membuktikan pencatatan peristiwa, pusat notifikasi, atau tindakan pengamanan telah diimplementasikan dan diuji.
+
+
+
+## Riwayat Keamanan Akun Peserta — Tidak Ditampilkan (Pilihan A)
+- Pada tahap awal, peserta tidak memiliki halaman atau daftar riwayat keamanan akun yang dapat ditelusuri.
+- Pemberitahuan dalam aplikasi untuk login dari perangkat baru tetap berlaku sesuai standar **Pemberitahuan Login Perangkat Baru**.
+- Ketiadaan riwayat yang terlihat oleh peserta tidak menghapus kebutuhan pencatatan keamanan internal di backend. Catat hanya peristiwa yang diperlukan untuk mendeteksi penyalahgunaan, investigasi insiden, dan menjaga keamanan layanan.
+- Log internal harus membatasi data sensitif, menerapkan kontrol akses berbasis peran, melindungi integritas log, dan memiliki masa retensi yang ditetapkan berdasarkan tujuan serta kewajiban yang berlaku.
+- Jangan menyimpan kata sandi, token akses/refresh, atau rahasia autentikasi dalam log. Hindari pencatatan data pribadi berlebihan.
+- Jangan menambahkan menu **Riwayat Keamanan** pada pengaturan peserta selama keputusan ini berlaku.
+- Peserta tetap harus dapat meninjau dan mencabut sesi/perangkat aktif sesuai standar batas maksimal dua perangkat; pengelolaan sesi aktif ini bukan halaman riwayat keamanan.
+- Evaluasi kembali kebutuhan riwayat yang dapat dilihat peserta jika terjadi insiden, peningkatan risiko, atau kebutuhan transparansi yang lebih besar.
+- Standar ini mengatur tampilan dan pengalaman peserta, bukan penghapusan log internal. Implementasi pencatatan, akses, dan retensi backend tetap harus diverifikasi.
