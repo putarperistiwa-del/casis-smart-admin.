@@ -492,3 +492,17 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Tombol **Mulai Kuis** memulai sesi hanya setelah konfigurasi kuis dan akses peserta berhasil divalidasi. Hindari memulai timer sebelum peserta menekan tombol tersebut.
 - Halaman harus ringkas, mudah dipindai, responsif pada ponsel, dan konsisten dengan identitas navy–gold serta tipografi Poppins.
 - Sediakan cara kembali ke materi tanpa memulai kuis. Kembali ke materi tidak boleh mengubah status penyelesaian modul atau menghapus progres yang telah tersimpan.
+
+
+## Standar tampilan soal Kuis Modul
+- Pilihan: **C — Satu soal per layar dengan panel nomor soal**.
+- Tampilkan satu soal pada area utama agar peserta dapat fokus membaca pertanyaan dan pilihan jawaban tanpa gangguan soal lain.
+- Sediakan panel nomor soal yang dapat dibuka untuk berpindah langsung ke nomor tertentu; tampilkan status setiap nomor secara jelas: aktif, sudah dijawab, dan belum dijawab.
+- Panel nomor soal tidak boleh menutupi pertanyaan atau pilihan jawaban secara permanen. Pada ponsel, panel dapat dibuka/tutup sebagai panel ringkas atau bottom sheet.
+- Tampilkan indikator posisi (nomor soal saat ini dan jumlah soal) serta sisa waktu hanya jika kuis memiliki batas waktu.
+- Sediakan navigasi **Sebelumnya** dan **Berikutnya**. Perpindahan soal melalui tombol maupun panel nomor tidak boleh menghapus jawaban yang sudah dipilih.
+- Jawaban harus tersimpan secara andal selama sesi. Jika penyimpanan tertunda atau gagal, tampilkan status yang jelas dan jangan mengklaim jawaban telah tersimpan.
+- Jika umpan balik dikonfigurasi setelah setiap jawaban, tampilkan sesuai aturan yang sudah diinformasikan pada halaman pengantar; jika umpan balik ditunda sampai kuis selesai, jangan membocorkan kunci atau pembahasan selama pengerjaan.
+- Pada soal terakhir, tampilkan tindakan **Selesaikan Kuis**. Sebelum mengakhiri, beri ringkasan jumlah soal yang sudah dijawab dan belum dijawab serta minta konfirmasi.
+- Panel nomor soal dan seluruh kontrol harus dapat digunakan dengan sentuhan, keyboard, serta teknologi bantu; jangan mengandalkan warna saja untuk menunjukkan status.
+- Desain harus responsif, mengutamakan keterbacaan dan area sentuh yang memadai, serta konsisten dengan gaya CAT profesional dan identitas navy–gold.
