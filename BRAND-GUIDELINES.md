@@ -770,3 +770,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Peserta tetap harus dapat meninjau dan mencabut sesi/perangkat aktif sesuai standar batas maksimal dua perangkat; pengelolaan sesi aktif ini bukan halaman riwayat keamanan.
 - Evaluasi kembali kebutuhan riwayat yang dapat dilihat peserta jika terjadi insiden, peningkatan risiko, atau kebutuhan transparansi yang lebih besar.
 - Standar ini mengatur tampilan dan pengalaman peserta, bukan penghapusan log internal. Implementasi pencatatan, akses, dan retensi backend tetap harus diverifikasi.
+
+## Kebijakan Penggantian dan Pemulihan Kata Sandi — Kedua Metode (Pilihan C)
+- Sediakan dua jalur yang terpisah dan mudah ditemukan: **Ganti Kata Sandi** pada Pengaturan akun dan **Lupa Kata Sandi** pada halaman login.
+- **Ganti Kata Sandi melalui Pengaturan:** hanya untuk pengguna yang sudah masuk. Minta kata sandi saat ini, kata sandi baru, dan konfirmasi kata sandi baru. Validasi kesesuaian kata sandi baru dan konfirmasi; jangan pernah menampilkan atau mencatat kata sandi dalam log.
+- **Lupa Kata Sandi melalui email:** pada layar permintaan pemulihan, minta **alamat email saja**. Jangan tampilkan kolom kata sandi lama, kata sandi baru, atau konfirmasi kata sandi pada layar permintaan. Kirim instruksi/tautan pemulihan melalui mekanisme autentikasi ke alamat email yang terdaftar dan terverifikasi.
+- Gunakan pesan respons yang netral agar layar permintaan tidak mengungkap apakah suatu email terdaftar. Sediakan penanganan untuk email tidak valid, permintaan berulang, kegagalan pengiriman, dan tautan kedaluwarsa tanpa membocorkan status akun.
+- Tautan/token pemulihan harus berumur terbatas, sekali pakai bila didukung penyedia autentikasi, dan diverifikasi oleh backend. Setelah verifikasi berhasil, arahkan pengguna ke layar khusus untuk menetapkan kata sandi baru dan konfirmasinya.
+- Setelah kata sandi berhasil diubah melalui salah satu jalur, tampilkan konfirmasi hanya setelah penyedia autentikasi/backend menyatakan berhasil. Terapkan kebijakan sesi dan pencabutan sesi lain sesuai kemampuan serta kebijakan keamanan yang berlaku; jangan mengklaim semua sesi telah berakhir jika tidak diverifikasi.
+- Jangan mengirim kata sandi melalui email, URL, analitik, atau log. Jangan membuat mekanisme penyimpanan kata sandi sendiri; gunakan penyedia autentikasi yang aman.
+- Uji kedua alur pada perangkat seluler dan web: kata sandi saat ini benar/salah, konfirmasi tidak cocok, email tidak terdaftar, permintaan berulang, email terlambat/gagal, tautan kedaluwarsa/digunakan ulang, perubahan berhasil, dan sesi setelah perubahan.
+- Keputusan ini adalah standar pengalaman dan keamanan produk. Dokumentasi ini **bukan bukti** bahwa kedua alur telah diimplementasikan, terhubung ke Supabase, atau lulus pengujian end-to-end.
