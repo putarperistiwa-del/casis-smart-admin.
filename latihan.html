@@ -107,7 +107,7 @@ async function boot(){
  if(p.selected_track_id&&p.selected_track_id!=='BINTARA'){alert('Halaman ini khusus jalur Bintara.');location.href='./dashboard.html';return;}
  $('planBadge').textContent=p.subscription_tier==='GRATIS'?'GRATIS':'PREMIUM';
  const [qResult,cResult]=await Promise.all([
-  db.from('questions').select('id,category_id,subcategory,prompt,options,explanation,difficulty').eq('track_id','BINTARA').eq('is_active',true),
+  db.from('questions').select('id,category_id,subcategory,prompt,options,difficulty').eq('track_id','BINTARA').eq('is_active',true),
   db.from('learning_categories').select('id,name').eq('track_id','BINTARA').eq('is_active',true)
  ]);
  if(qResult.error){setError('Bank soal tidak dapat dimuat: '+qResult.error.message);return;}
