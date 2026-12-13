@@ -448,3 +448,11 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Indikator progres harus bersumber dari catatan penyelesaian halaman yang berhasil tersimpan. Jangan menghitung kunjungan atau scroll sebagai penyelesaian.
 - Jika data progres belum dimuat atau gagal diperoleh, tampilkan status yang sesuai; jangan mengasumsikan 0% atau 100%.
 - Header harus tetap konsisten dengan posisi bookmark yang telah ditetapkan di pojok kanan atas, serta mendukung pembaca layar dan area sentuh yang memadai.
+
+## Standar ukuran teks pada halaman Materi Belajar
+- Pilihan: **A — Ukuran teks tetap**.
+- Gunakan ukuran teks yang telah ditetapkan dalam sistem desain secara konsisten pada seluruh halaman materi; jangan menambahkan kontrol untuk memperbesar atau memperkecil teks pada halaman Detail Modul.
+- Tetapkan ukuran dasar yang nyaman dibaca pada ponsel, dengan hierarki jelas antara judul, subjudul, isi, keterangan, dan teks pendukung.
+- Pastikan ukuran dasar, tinggi baris, lebar kolom teks, dan jarak antarparagraf mendukung keterbacaan tanpa mengharuskan peserta mengubah pengaturan.
+- Jangan mengecilkan teks isi untuk memuat lebih banyak konten. Pecah materi yang terlalu panjang menjadi halaman/subtopik sesuai standar Detail Modul.
+- Ukuran teks harus tetap responsif terhadap ukuran layar dan pengaturan pembesaran teks sistem operasi/browser sejauh didukung, tanpa merusak tata letak atau memotong konten.
