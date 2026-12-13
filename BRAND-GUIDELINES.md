@@ -179,3 +179,12 @@
 - Saat sesi berakhir, penanda dapat disimpan sebagai bagian dari rekam sesi untuk tinjauan, tetapi tidak boleh mengubah penilaian.
 - Gunakan ikon/label selain warna agar penanda dapat dikenali secara aksesibel.
 - Keputusan ini menetapkan pedoman UI dan perilaku; implementasi persistensi dan pengujian aktual belum terkonfirmasi.
+
+
+## Posisi Tombol Tandai Ragu — Di Bawah Pertanyaan (Pilihan A)
+- Tempatkan kontrol **Tandai Ragu** tepat di bawah teks pertanyaan dan sebelum daftar pilihan jawaban.
+- Kontrol harus tetap mudah ditemukan pada soal dengan teks panjang, gambar, atau stimulus.
+- Sediakan status aktif/nonaktif yang jelas dengan ikon dan label; jangan mengandalkan warna saja.
+- Peserta dapat menandai atau membatalkan penanda kapan saja selama sesi, tanpa mengubah jawaban.
+- Pastikan posisi kontrol tidak memecah hubungan visual antara pertanyaan dan pilihan jawaban serta tetap nyaman pada layar ponsel.
+- Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
