@@ -456,3 +456,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pastikan ukuran dasar, tinggi baris, lebar kolom teks, dan jarak antarparagraf mendukung keterbacaan tanpa mengharuskan peserta mengubah pengaturan.
 - Jangan mengecilkan teks isi untuk memuat lebih banyak konten. Pecah materi yang terlalu panjang menjadi halaman/subtopik sesuai standar Detail Modul.
 - Ukuran teks harus tetap responsif terhadap ukuran layar dan pengaturan pembesaran teks sistem operasi/browser sejauh didukung, tanpa merusak tata letak atau memotong konten.
+
+## Standar navigasi antarhalaman Materi Belajar
+- Pilihan: **C — Tombol bawah dan daftar isi**.
+- Navigasi utama antarhalaman menggunakan tombol **Sebelumnya** dan **Berikutnya** di bagian bawah konten materi.
+- Sediakan kontrol **Daftar Isi** yang dapat dibuka untuk menampilkan urutan halaman/subtopik dalam modul dan memungkinkan peserta menuju halaman tertentu secara langsung.
+- Tandai halaman yang sedang aktif pada daftar isi; bila status penyelesaian tersedia, tampilkan status tersebut secara terpisah dan jangan menyamakan halaman aktif dengan halaman selesai.
+- Perpindahan langsung melalui daftar isi maupun tombol sebelumnya/berikutnya tidak boleh menghapus jawaban kuis, progres, atau data yang sudah tersimpan.
+- Simpan posisi halaman terakhir yang dibuka agar peserta dapat melanjutkan belajar dari posisi tersebut ketika kembali, sesuai autentikasi dan hak aksesnya.
+- Pada halaman pertama, tombol Sebelumnya dinonaktifkan atau tidak ditampilkan. Pada halaman terakhir, tombol Berikutnya diganti dengan tindakan yang sesuai, misalnya **Lanjut ke Kuis** bila modul memiliki kuis, atau kembali ke daftar modul.
+- Daftar isi harus mencerminkan struktur dan urutan konten yang diterbitkan; jangan menampilkan halaman draf atau halaman yang tidak dapat diakses peserta.
+- Pastikan kontrol mudah disentuh, memiliki label aksesibel, dan tidak menutupi konten pada layar ponsel.
