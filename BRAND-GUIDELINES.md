@@ -803,3 +803,17 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pastikan alur berjalan konsisten pada web dan perangkat seluler, termasuk tautan yang dibuka dari aplikasi email, pengalihan kembali ke aplikasi, dan penanganan jika aplikasi tidak terpasang.
 - Uji pendaftaran dengan email valid/tidak valid, email belum diverifikasi, verifikasi berhasil, tautan kedaluwarsa atau digunakan ulang, kirim ulang, permintaan berulang, kegagalan pengiriman, dan upaya mengakses API sebelum verifikasi.
 - Keputusan ini menetapkan standar produk. Konfigurasi Supabase Auth, template dan pengiriman email, redirect URL, serta penegakan akses belum dianggap selesai sampai diuji end-to-end.
+
+
+## Penggantian Alamat Email Akun — Verifikasi Email Baru (Pilihan A)
+- Peserta yang sudah masuk dapat mengajukan perubahan alamat email melalui Pengaturan akun.
+- Minta alamat email baru dan validasi formatnya. Jangan mengganti alamat email login yang aktif hanya berdasarkan input formulir.
+- Kirim tautan verifikasi ke alamat email baru. Alamat email baru hanya menjadi alamat login utama setelah tautan diverifikasi melalui penyedia autentikasi.
+- Sebelum verifikasi berhasil, pertahankan alamat email lama sebagai alamat akun yang berlaku. Tampilkan status permintaan perubahan secara jelas agar peserta mengetahui bahwa proses masih menunggu verifikasi.
+- Tautan/token verifikasi harus memiliki masa berlaku terbatas dan diproses oleh penyedia autentikasi. Sediakan opsi kirim ulang dengan pembatasan frekuensi serta penanganan tautan kedaluwarsa.
+- Setelah backend mengonfirmasi verifikasi dan perubahan email, perbarui tampilan akun. Jangan menyatakan perubahan berhasil sebelum konfirmasi backend diterima.
+- Berikan pemberitahuan keamanan ke alamat email lama bila didukung penyedia autentikasi, tanpa menyertakan tautan yang dapat digunakan untuk mengambil alih akun. Pertimbangkan autentikasi ulang untuk perubahan yang berisiko.
+- Jangan mengungkap apakah alamat email baru telah digunakan oleh akun lain melalui pesan yang dapat dimanfaatkan untuk enumerasi akun. Tampilkan pesan yang netral dan aman.
+- Pastikan perubahan email tidak memindahkan kepemilikan akun, progres, favorit, riwayat latihan, atau hasil simulasi ke akun lain. Seluruh data tetap terikat pada identitas akun yang sama.
+- Uji email baru valid/tidak valid, email sudah digunakan, tautan berhasil/kedaluwarsa/digunakan ulang, kirim ulang, perubahan dibatalkan, kegagalan jaringan, sesi setelah perubahan, serta pemberitahuan ke email lama.
+- Standar ini belum membuktikan fitur perubahan email telah diimplementasikan atau diuji. Konfigurasi Supabase Auth, template email, redirect URL, dan alur end-to-end harus diverifikasi terpisah.
