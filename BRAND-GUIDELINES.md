@@ -40,3 +40,11 @@
 - Kategori tanpa kuis menampilkan keadaan kosong yang informatif; kegagalan memuat data harus ditampilkan terpisah.
 - Tampilan harus responsif dan mudah digunakan pada ponsel.
 - Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Penanda Tingkat Kesulitan Kuis — Tidak Ditampilkan (Pilihan B)
+- Jangan tampilkan label tingkat kesulitan pada kartu kuis peserta.
+- Informasi utama kartu tetap: judul kuis, jumlah soal, durasi jika dikonfigurasi, dan tombol **Mulai Kuis**.
+- Hindari menampilkan label Mudah/Sedang/Sulit atau level angka 1–5 pada daftar kuis.
+- Jika tingkat kesulitan tetap digunakan secara internal untuk pengelolaan bank soal atau analisis admin, jangan tampilkan otomatis kepada peserta.
+- Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
