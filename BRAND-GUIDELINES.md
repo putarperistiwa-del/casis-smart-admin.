@@ -1,9 +1,9 @@
-## Akses Kuis Modul — Satu Kartu Ringkas (Pilihan A)
-- Tampilkan kuis akhir modul yang tersedia dalam satu kartu ringkas pada konteks modul/ringkasan penyelesaian.
-- Kartu memuat judul kuis, jumlah soal, durasi hanya jika dikonfigurasi, dan tombol teks penuh **Mulai Kuis**.
-- Tampilkan hanya kuis yang telah diterbitkan dan tersedia untuk modul serta jalur peserta. Jika kuis belum tersedia, jangan membuat kartu atau rincian fiktif.
-- Pertahankan hierarki visual sederhana: judul jelas, metadata singkat, dan tindakan mudah ditemukan. Gunakan sistem visual navy–gold, tipografi Poppins, kontras memadai, serta area sentuh yang sesuai untuk ponsel.
-- Jangan memasukkan aturan panjang ke kartu. Jika aturan khusus perlu disampaikan, tampilkan sebelum sesi dimulai dan sebelum timer berjalan.
-- Jumlah soal, durasi, metode penilaian, dan kebijakan umpan balik harus berasal dari konfigurasi kuis yang tersimpan; jangan menampilkan nilai default seolah-olah konfigurasi nyata.
-- Kartu kuis tidak boleh menyiratkan bahwa kuis wajib untuk membuka modul berikutnya. Hasil kuis dicatat terpisah dari status penyelesaian materi.
-- Keputusan ini menetapkan pedoman UI; implementasi, sumber konfigurasi, dan pengujian aktual belum terkonfirmasi.
+## Percobaan Ulang Kuis Modul — Tanpa Batas dengan Riwayat (Pilihan A)
+- Peserta boleh mengulang kuis modul tanpa batas jumlah percobaan, selama kuis masih diterbitkan dan tersedia bagi peserta.
+- Setiap percobaan harus dicatat sebagai rekaman terpisah; jangan menimpa atau menghapus hasil percobaan sebelumnya.
+- Riwayat percobaan menampilkan informasi yang benar-benar tersimpan, seperti waktu, skor, dan status penyelesaian. Jangan membuat nilai atau waktu fiktif.
+- Tampilkan ringkasan perkembangan secara objektif. Jika menampilkan nilai terbaik, terbaru, atau rata-rata, beri label dan definisi yang jelas; jangan menyamakan hasil kuis berulang dengan skor simulasi seleksi.
+- Kunci jawaban dan pembahasan mengikuti kebijakan umpan balik kuis yang telah dikonfigurasi. Untuk kuis latihan mandiri, umpan balik dapat muncul setelah setiap jawaban; jika kuis ditetapkan sebagai simulasi, pembahasan ditampilkan setelah sesi berakhir.
+- Cegah duplikasi rekaman akibat klik ganda atau pengiriman ulang jaringan dengan identitas sesi/idempotensi di backend. Percobaan hanya dianggap tercatat setelah penyimpanan dikonfirmasi.
+- Pengulangan tidak boleh memberikan XP tanpa batas untuk aktivitas yang sama; aturan XP dan pencegahan eksploitasi mengikuti standar sistem penghargaan.
+- Keputusan ini menetapkan pedoman produk; implementasi backend, tampilan riwayat, perhitungan ringkasan, dan pengujian aktual belum terkonfirmasi.
