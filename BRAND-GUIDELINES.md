@@ -866,3 +866,17 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Gunakan desain mobile-first, responsif, ringan, dan konsisten dengan identitas Shield Modern navy–gold serta tipografi Poppins. Tombol Daftar dan Login harus tetap terlihat jelas pada layar ponsel.
 - Jika pengguna sudah memiliki sesi login yang valid, arahkan ke beranda sesuai perannya; otorisasi peserta dan admin tetap ditegakkan di backend.
 - Keputusan ini menetapkan rancangan halaman awal; implementasi routing, autentikasi, dan tampilan aktual harus diuji terpisah.
+
+## Struktur Beranda Peserta — Fokus Kategori Tes (Pilihan A)
+- Setelah autentikasi peserta berhasil, arahkan ke beranda yang memprioritaskan akses langsung ke empat kategori persiapan: **Tes Akademik, Tes Psikologi, Tes Jasmani, dan Tes Kesehatan**.
+- Urutan konten beranda:
+  1. **Profil ringkas**: avatar/foto, nama peserta, dan jalur Bintara PTU/SPKT.
+  2. **Banner informasi**: tampil hanya jika ada pengumuman aktif dalam periode tayang; konten dikelola admin dan informasi seleksi harus memiliki sumber serta tanggal pembaruan.
+  3. **Empat kartu kategori tes**: grid 2 × 2, dengan label, ilustrasi, deskripsi singkat, dan tindakan untuk membuka materi atau latihan.
+  4. **Akses Materi Belajar**: tautan yang jelas menuju daftar modul/materi.
+- Jangan menempatkan grafik statistik, riwayat aktivitas, target harian, XP, atau lencana sebagai elemen utama beranda; informasi tersebut berada pada halaman khusus sesuai standar masing-masing.
+- Jangan menampilkan bagian banner kosong, placeholder pengumuman, atau pengumuman kedaluwarsa. Jika tidak ada pengumuman aktif, sembunyikan banner dan rapatkan jarak antarkomponen.
+- Pertahankan navigasi bawah peserta: **Beranda, Tryout, Statistik, Pengaturan**. Materi Belajar dapat dibuka dari beranda tanpa menambah item navigasi bawah.
+- Terapkan mobile-first, grid kategori yang konsisten, area sentuh memadai, dan urutan konten yang tetap logis pada tablet/desktop.
+- Data profil dan pengumuman harus berasal dari sumber backend yang berwenang. Jangan menampilkan data contoh seolah-olah data peserta atau pengumuman nyata.
+- Keputusan ini menetapkan hierarki dan susunan beranda; implementasi komponen, integrasi data, dan pengujian responsif harus diverifikasi terpisah.
