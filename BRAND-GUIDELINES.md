@@ -912,3 +912,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pada layar ponsel, susunan tetap satu kolom tanpa scroll horizontal; pada layar lebih lebar, pertahankan keterbacaan dan konsistensi tata letak.
 - Kartu mengarahkan peserta ke aktivitas sesuai kategori yang sedang dibuka.
 - Keputusan ini menetapkan standar visual dan interaksi; implementasi dan pengujian responsif, aksesibilitas, serta ketepatan navigasi harus diverifikasi terpisah.
+
+
+## Daftar Materi Belajar — Kartu Modul Informatif (Pilihan A)
+- Tampilkan setiap modul dalam bentuk kartu informatif yang konsisten. Setiap kartu memuat nomor/urutan modul, judul, deskripsi singkat, status/progres belajar, dan tindakan **Buka** atau **Lanjutkan** sesuai keadaan modul.
+- Status mengikuti catatan progres yang benar-benar tersimpan: **Belum dimulai**, **Sedang dipelajari**, atau **Selesai**. Jangan menyimpulkan status selesai hanya karena peserta membuka atau menggulir materi.
+- Jika progres halaman tersedia, tampilkan indikator ringkas seperti halaman selesai dibanding total halaman; angka harus berasal dari data backend yang valid. Jika data belum tersedia atau gagal dimuat, jangan menggantinya dengan angka nol seolah-olah progres peserta memang nol.
+- Modul yang belum dimulai menggunakan tindakan **Mulai** atau **Buka**; modul yang sedang dipelajari menggunakan **Lanjutkan** dan membuka posisi terakhir yang tersimpan; modul selesai tetap dapat dibuka kembali.
+- Pertahankan urutan modul sesuai struktur kurikulum/konten yang ditetapkan admin. Jangan mengurutkan berdasarkan progres pribadi kecuali ada pilihan pengurutan yang jelas.
+- Gunakan judul dan deskripsi yang ringkas agar mudah dipindai. Ikon/ilustrasi kecil boleh digunakan sebagai penanda kategori, tetapi jangan mengalahkan hierarki judul dan status.
+- Kartu harus responsif, mudah dibaca, memiliki area sentuh memadai, serta konsisten dengan palet navy–gold dan tipografi Poppins. Hindari kepadatan informasi dan scroll horizontal pada ponsel.
+- Hanya tampilkan modul yang telah diterbitkan dan tersedia bagi jalur peserta. Jika belum ada modul aktif, tampilkan empty state; bedakan kondisi kosong dari kegagalan memuat data.
+- Keputusan ini menetapkan standar desain daftar modul. Implementasi komponen, sumber progres, navigasi lanjut belajar, dan pengujian responsif harus diverifikasi terpisah.
