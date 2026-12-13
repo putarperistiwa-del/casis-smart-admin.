@@ -105,3 +105,13 @@
 - Gunakan peringatan visual yang tidak mengganggu saat waktu mendekati batas; jangan mengandalkan warna saja.
 - Saat waktu habis, proses pengakhiran dan penyimpanan jawaban mengikuti aturan sesi; jangan mengklaim jawaban tersimpan sebelum server mengonfirmasi.
 - Keputusan ini menetapkan pedoman UI dan perilaku; sinkronisasi waktu server, auto-submit, dan pengujian aktual belum terkonfirmasi.
+
+
+## Peringatan Waktu Kuis — 5 Menit, 1 Menit, dan 30 Detik (Pilihan A)
+- Untuk kuis dengan batas waktu, tampilkan peringatan saat sisa waktu mencapai **5 menit**, **1 menit**, dan **30 detik**.
+- Peringatan hanya muncul jika durasi kuis cukup panjang untuk mencapai ambang tersebut; jangan menampilkan peringatan yang terlewati saat durasi awal lebih singkat.
+- Gunakan notifikasi ringkas dan tidak menghalangi soal atau kontrol navigasi.
+- Sertakan teks waktu yang jelas; jangan mengandalkan perubahan warna atau suara saja.
+- Hindari pengulangan peringatan pada setiap render atau refresh; setiap ambang hanya diberitahukan sekali per sesi.
+- Untuk kuis tanpa batas waktu, tidak ada peringatan waktu.
+- Keputusan ini menetapkan pedoman UI dan perilaku; mekanisme notifikasi dan pengujian aktual belum terkonfirmasi.
