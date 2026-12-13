@@ -1,9 +1,9 @@
-## Tindakan pada Ringkasan Modul Selesai — Kuis dan Modul Berikutnya Sejajar (Pilihan C)
-- Pada ringkasan modul selesai, tampilkan dua tindakan yang setara dan jelas: **Kerjakan Kuis** dan **Mulai Modul Berikutnya**.
-- Jangan membuat salah satu tindakan tampak wajib atau menghalangi tindakan lainnya. Kuis akhir modul tetap opsional dan bukan syarat membuka modul berikutnya, kecuali kebijakan kurikulum yang eksplisit kelak menetapkan prasyarat.
-- Tampilkan informasi kuis yang benar-benar dikonfigurasi, seperti jumlah soal, durasi, dan aturan umpan balik; jangan mengarang rincian yang belum tersedia.
-- **Kerjakan Kuis** membuka kuis untuk modul yang baru diselesaikan. **Mulai Modul Berikutnya** membuka modul berikutnya yang telah diterbitkan dan tersedia bagi jalur peserta.
-- Jika kuis tidak tersedia, jangan tampilkan tombol aktif atau kuis fiktif; jika modul berikutnya tidak tersedia, tampilkan hanya tindakan yang valid dan akses kembali ke daftar modul.
-- Kedua tindakan harus memiliki bobot visual seimbang, label teks penuh, area sentuh memadai, dan tata letak responsif. Jangan mengandalkan warna atau ikon saja.
-- Menyelesaikan kuis tidak boleh mengubah status penyelesaian materi secara keliru; hasil kuis dicatat terpisah dari progres modul. Pembukaan modul berikutnya juga tidak boleh menghapus hasil atau progres sebelumnya.
-- Keputusan ini menetapkan pedoman tampilan dan alur; implementasi, konfigurasi kuis, navigasi, dan pengujian aktual belum terkonfirmasi.
+## Akses Kuis Modul — Satu Kartu Ringkas (Pilihan A)
+- Tampilkan kuis akhir modul yang tersedia dalam satu kartu ringkas pada konteks modul/ringkasan penyelesaian.
+- Kartu memuat judul kuis, jumlah soal, durasi hanya jika dikonfigurasi, dan tombol teks penuh **Mulai Kuis**.
+- Tampilkan hanya kuis yang telah diterbitkan dan tersedia untuk modul serta jalur peserta. Jika kuis belum tersedia, jangan membuat kartu atau rincian fiktif.
+- Pertahankan hierarki visual sederhana: judul jelas, metadata singkat, dan tindakan mudah ditemukan. Gunakan sistem visual navy–gold, tipografi Poppins, kontras memadai, serta area sentuh yang sesuai untuk ponsel.
+- Jangan memasukkan aturan panjang ke kartu. Jika aturan khusus perlu disampaikan, tampilkan sebelum sesi dimulai dan sebelum timer berjalan.
+- Jumlah soal, durasi, metode penilaian, dan kebijakan umpan balik harus berasal dari konfigurasi kuis yang tersimpan; jangan menampilkan nilai default seolah-olah konfigurasi nyata.
+- Kartu kuis tidak boleh menyiratkan bahwa kuis wajib untuk membuka modul berikutnya. Hasil kuis dicatat terpisah dari status penyelesaian materi.
+- Keputusan ini menetapkan pedoman UI; implementasi, sumber konfigurasi, dan pengujian aktual belum terkonfirmasi.
