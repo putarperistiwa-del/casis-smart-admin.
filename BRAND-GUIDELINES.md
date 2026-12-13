@@ -943,3 +943,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Nomor menggunakan gaya tipografi tegas dengan palet navy–gold, tetapi tetap sekunder terhadap judul modul.
 - Pada layar sangat sempit, pertahankan susunan kiri-kanan selama konten tetap terbaca; jika perlu, sesuaikan ukuran nomor, padding, dan jarak tanpa mengubah urutan informasi.
 - Keputusan ini menetapkan posisi nomor pada kartu modul; implementasi dan pengujian responsif harus diverifikasi terpisah.
+
+
+## Tampilan Status Progres Modul — Ikon dan Teks Tanpa Badge (Pilihan C)
+- Tampilkan status progres modul menggunakan ikon sederhana yang disertai label teks; jangan membungkus status dalam badge atau kapsul berwarna.
+- Gunakan tiga status yang konsisten: **Belum dimulai** (ikon lingkaran kosong/penanda netral), **Sedang dipelajari** (ikon progres/lingkaran sebagian), dan **Selesai** (ikon centang).
+- Ikon dan label harus tampil berdampingan agar status dapat dipahami tanpa mengandalkan warna atau bentuk ikon saja.
+- Gunakan warna ikon secara hemat dan konsisten dengan palet BINTARA SMART; teks status harus memiliki kontras memadai.
+- Tempatkan status dekat indikator progres atau informasi modul, tanpa mengalahkan judul dan deskripsi.
+- Status harus bersumber dari catatan progres yang berhasil disimpan di backend. Jangan menandai modul selesai hanya karena dibuka atau digulir.
+- Jika data progres gagal dimuat, tampilkan keadaan tidak tersedia/gagal dimuat; jangan mengasumsikan status **Belum dimulai**.
+- Pertahankan ukuran ikon, jarak, alignment, dan tipografi yang konsisten pada seluruh kartu modul serta pastikan keterbacaan di layar ponsel.
+- Keputusan ini menetapkan pedoman tampilan; implementasi dan pengujian aktual belum terkonfirmasi.
