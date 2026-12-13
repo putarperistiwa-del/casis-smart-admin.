@@ -29,3 +29,14 @@
 - Urutkan percobaan terbaru lebih dahulu; tampilkan kategori yang jelas pada setiap kartu bila daftar semua kategori digunakan.
 - Bedakan kategori tanpa riwayat dari kegagalan memuat data.
 - Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Halaman Utama Latihan Mandiri — Kelompok Kategori (Pilihan A)
+- Kelompokkan latihan mandiri ke empat kategori utama: **Akademik, Psikologi, Jasmani, dan Kesehatan**.
+- Di dalam setiap kategori, tampilkan kartu kuis yang tersedia dan telah diterbitkan.
+- Setiap kartu kuis menampilkan judul, jumlah soal, durasi jika dikonfigurasi, dan tombol **Mulai Kuis**.
+- Pertahankan konsistensi kategori dengan halaman riwayat kuis dan navigasi kategori utama.
+- Kuis yang belum diterbitkan atau tidak tersedia tidak boleh ditampilkan sebagai kuis aktif.
+- Kategori tanpa kuis menampilkan keadaan kosong yang informatif; kegagalan memuat data harus ditampilkan terpisah.
+- Tampilan harus responsif dan mudah digunakan pada ponsel.
+- Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
