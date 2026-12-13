@@ -506,3 +506,13 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pada soal terakhir, tampilkan tindakan **Selesaikan Kuis**. Sebelum mengakhiri, beri ringkasan jumlah soal yang sudah dijawab dan belum dijawab serta minta konfirmasi.
 - Panel nomor soal dan seluruh kontrol harus dapat digunakan dengan sentuhan, keyboard, serta teknologi bantu; jangan mengandalkan warna saja untuk menunjukkan status.
 - Desain harus responsif, mengutamakan keterbacaan dan area sentuh yang memadai, serta konsisten dengan gaya CAT profesional dan identitas navy–gold.
+
+
+## Standar umpan balik Kuis Modul berdasarkan jenis sesi
+- Keputusan: **dua mode umpan balik berdasarkan jenis aktivitas**, bukan satu pengaturan global yang sama untuk semua kuis.
+- **Latihan mandiri:** setelah peserta memilih jawaban, sistem langsung menampilkan status benar/salah dan penjelasan untuk soal tersebut. Penjelasan harus sesuai kunci dan sumber materi yang telah diverifikasi. Peserta dapat melanjutkan ke soal berikutnya setelah umpan balik ditampilkan.
+- **Simulasi tes:** selama sesi berlangsung, sistem tidak menampilkan kunci jawaban, status benar/salah, atau pembahasan. Jawaban peserta tetap direkam; hasil dan pembahasan baru ditampilkan setelah seluruh sesi/tahap simulasi selesai dan jawaban berhasil dikumpulkan.
+- Jenis aktivitas (latihan mandiri atau simulasi tes) harus terlihat jelas sebelum peserta memulai agar ekspektasi umpan balik tidak mengejutkan.
+- Konfigurasi backend/admin harus mengikat mode umpan balik pada jenis aktivitas yang dipilih. Jangan sampai simulasi tes tanpa sengaja menampilkan jawaban langsung atau latihan mandiri menahan pembahasan sampai akhir.
+- Jika jawaban gagal tersimpan, jangan menampilkan konfirmasi penyimpanan berhasil. Pada simulasi, jangan mengakhiri sesi atau menilai hasil berdasarkan jawaban yang belum berhasil dikirim; sediakan penanganan kegagalan dan pemulihan yang aman.
+- Setelah simulasi selesai, tampilkan ringkasan hasil dan pembahasan sesuai izin konten. Bedakan hasil simulasi dari nilai resmi seleksi dan jangan menyebutnya sebagai prediksi/jaminan kelulusan.
