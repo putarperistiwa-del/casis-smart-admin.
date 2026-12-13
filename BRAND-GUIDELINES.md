@@ -791,3 +791,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Gunakan penyedia autentikasi untuk penyimpanan dan verifikasi kata sandi; jangan menyimpan kata sandi dalam teks biasa atau membuat skema hashing sendiri.
 - Minimum 8 karakter adalah keputusan kebijakan produk tahap awal, bukan jaminan bahwa kata sandi otomatis kuat. Dorong penggunaan kata sandi unik dan pertimbangkan peningkatan minimum atau kontrol tambahan sebelum produksi berdasarkan penilaian risiko.
 - Standar ini belum membuktikan validasi panjang kata sandi telah diterapkan pada seluruh alur pendaftaran, penggantian, dan pemulihan; implementasi serta pengujian harus diverifikasi terpisah.
+
+
+## Verifikasi Email Saat Pendaftaran — Wajib Sebelum Login (Pilihan A)
+- Setiap akun baru harus memverifikasi alamat email sebelum dapat masuk dan menggunakan fitur peserta.
+- Setelah pendaftaran berhasil, kirim tautan verifikasi melalui penyedia autentikasi. Tampilkan instruksi yang jelas agar peserta memeriksa kotak masuk dan folder spam/junk.
+- Akun berstatus belum terverifikasi tidak boleh memperoleh sesi login yang dapat mengakses fitur atau data peserta. Penegakan harus dilakukan oleh penyedia autentikasi/backend, bukan hanya dengan menyembunyikan halaman di antarmuka.
+- Sediakan tindakan untuk mengirim ulang email verifikasi dengan pembatasan frekuensi dan penanganan kegagalan pengiriman. Jangan mengungkap apakah alamat email tertentu telah terdaftar melalui pesan yang berbeda.
+- Tautan/token verifikasi harus memiliki masa berlaku terbatas dan diverifikasi oleh penyedia autentikasi. Setelah tautan kedaluwarsa, peserta dapat meminta tautan baru.
+- Setelah verifikasi berhasil, peserta dapat masuk menggunakan kredensial yang telah didaftarkan. Tampilkan status berhasil hanya setelah penyedia autentikasi mengonfirmasi verifikasi.
+- Pastikan alur berjalan konsisten pada web dan perangkat seluler, termasuk tautan yang dibuka dari aplikasi email, pengalihan kembali ke aplikasi, dan penanganan jika aplikasi tidak terpasang.
+- Uji pendaftaran dengan email valid/tidak valid, email belum diverifikasi, verifikasi berhasil, tautan kedaluwarsa atau digunakan ulang, kirim ulang, permintaan berulang, kegagalan pengiriman, dan upaya mengakses API sebelum verifikasi.
+- Keputusan ini menetapkan standar produk. Konfigurasi Supabase Auth, template dan pengiriman email, redirect URL, serta penegakan akses belum dianggap selesai sampai diuji end-to-end.
