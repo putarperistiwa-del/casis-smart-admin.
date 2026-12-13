@@ -19,3 +19,13 @@
 - Pada layar ponsel, kelompok kategori harus mudah dipindai dan tidak memerlukan tabel horizontal.
 - Data riwayat dan hasil hanya boleh berasal dari percobaan yang tersimpan; pisahkan keadaan kosong, gagal memuat, dan gagal menyimpan.
 - Keputusan ini menetapkan pedoman UI dan perilaku yang diharapkan; implementasi backend, query, dan pengujian aktual belum terkonfirmasi.
+
+
+## Filter Riwayat Kuis — Kategori Saja (Pilihan B)
+- Sediakan filter kategori untuk menampilkan riwayat kuis Akademik, Psikologi, Jasmani, atau Kesehatan.
+- Tidak perlu filter rentang tanggal pada tahap awal.
+- Sediakan pilihan **Semua Kategori** sebagai tampilan awal agar seluruh riwayat tetap mudah diakses.
+- Perubahan filter hanya memengaruhi tampilan daftar, tidak mengubah atau menghapus rekaman percobaan.
+- Urutkan percobaan terbaru lebih dahulu; tampilkan kategori yang jelas pada setiap kartu bila daftar semua kategori digunakan.
+- Bedakan kategori tanpa riwayat dari kegagalan memuat data.
+- Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
