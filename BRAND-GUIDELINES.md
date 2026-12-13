@@ -209,3 +209,13 @@
 - Pada latihan mandiri, label tindakan setelah umpan balik adalah **Soal Berikutnya**.
 - Pastikan kedua tombol memiliki area sentuh memadai dan tetap terlihat pada layar ponsel tanpa menutupi konten.
 - Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Informasi Posisi Soal — Di Atas Pertanyaan (Pilihan A)
+- Tampilkan informasi **Soal X dari Y** tepat di atas teks pertanyaan.
+- Gunakan nomor soal aktif dan jumlah total soal dari konfigurasi sesi yang benar-benar dimuat.
+- Format harus ringkas, mudah dibaca, dan konsisten di seluruh sesi.
+- Jangan menampilkan posisi soal sebagai pengganti timer; keduanya memiliki fungsi berbeda.
+- Pastikan informasi tetap terlihat pada layar ponsel dan tidak mengurangi keterbacaan pertanyaan.
+- Jika total soal belum berhasil dimuat, tampilkan status pemuatan/kesalahan yang sesuai, bukan angka perkiraan.
+- Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
