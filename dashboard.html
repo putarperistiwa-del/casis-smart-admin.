@@ -86,20 +86,49 @@ button{font:inherit}
 @media(max-width:430px){.brand{font-size:20px}.brand img{width:43px;height:43px}.page{width:calc(100% - 24px);margin-top:16px}.profile-card{grid-template-columns:96px 1fr;gap:12px;padding:13px}.avatar-shell{width:92px;height:92px;border-width:4px}.avatar{font-size:27px}.profile-name{font-size:19px}.profile-subtitle{font-size:13px;margin:4px 0 7px}.track-pill{font-size:10px;padding:4px 9px}.profile-meta{font-size:10px}.profile-progress{height:8px;margin-top:9px}.daily-banner{font-size:12px;margin:16px 0 20px}.section-title{font-size:16px}.training-grid{gap:10px}.training-card{min-height:188px;padding:12px 9px 10px;border-radius:15px}.training-card img{width:65px;height:65px;margin-bottom:5px}.training-card h3{font-size:15px}.training-card p{font-size:10px;min-height:30px}.card-action{font-size:10px;padding:5px 8px}.daily-card{padding:14px 12px}.daily-heading{font-size:17px}.daily-progress-row{grid-template-columns:49px 1fr auto;gap:8px}.progress-ring{width:48px;height:48px}.progress-ring:before{inset:6px}.daily-percent{font-size:19px}.daily-count{font-size:10px}.mission{font-size:10px;padding:4px 7px}.quick-grid{gap:8px}.quick-link{font-size:11px;padding:10px}}
 @media(max-width:345px){.profile-card{grid-template-columns:78px 1fr;padding:10px;gap:9px}.avatar-shell{width:76px;height:76px}.profile-name{font-size:17px}.training-card{min-height:180px}.training-card img{width:58px;height:58px}}
 
-/* BINTARA SMART minimal CBT refresh */
-:root{--navy:#173f70;--navy2:#214e7d;--gold:#d9b45b;--ink:#1c2938;--muted:#64748b;--line:#e3e8ef;--paper:#f5f7fa;--white:#fff;--shadow:0 2px 10px rgba(24,48,76,.06)}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
-.app-header{background:#fff;color:var(--navy);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 0 10px}
-.brand{font-size:20px;color:var(--navy);font-weight:750}.brand img{filter:none;width:38px;height:38px}.brand span span{color:#a77e24}
-.icon-btn{color:var(--navy);border:1px solid var(--line);background:#fff;border-radius:9px}.notice-dot{border-color:#fff}
-.page{margin:16px auto 24px}.profile-card{border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:14px;grid-template-columns:64px 1fr;gap:12px}.avatar-shell{width:60px;height:60px;border:1px solid var(--line);padding:2px;box-shadow:none}.avatar{font-size:20px}.avatar-status{width:12px;height:12px;border-width:2px;right:0;bottom:2px}.profile-name{font-size:16px;font-weight:700}.verified{display:none}.profile-subtitle{font-size:12px;color:var(--muted);margin:3px 0 6px}.track-pill{background:#f4edda;color:#73551b;font-size:10px;padding:3px 8px;font-weight:700}
-.continue-card{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 22px;padding:16px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px}.eyebrow{font-size:10px;letter-spacing:.08em;font-weight:700;color:#8a6b2e}.continue-card h2,.daily-card h2,.streak-card h2{font-size:15px;margin:3px 0 2px;font-weight:700;color:var(--navy)}.continue-card p,.daily-card p,.streak-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.continue-btn{flex:none;background:var(--navy);color:white;padding:9px 12px;border-radius:7px;font-size:11px;font-weight:600}.section-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:10px}.section-title:before{width:6px;height:16px;border-radius:2px}
-.training-grid{gap:9px}.training-card{min-height:130px;align-items:flex-start;text-align:left;justify-content:flex-start;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;box-shadow:none}.training-card:before{display:none}.training-card:hover,.training-card:focus-visible{transform:none;border-color:var(--gold)}.training-card img{width:35px;height:35px;margin:0 0 8px;filter:none}.training-card h3{font-size:13px;color:var(--navy);font-weight:700;margin:0 0 4px}.training-card p{font-size:10px;color:var(--muted);min-height:29px}.card-action{margin-top:auto;background:#f5f7fa;border:0;border-radius:6px;color:var(--navy);padding:5px 7px;font-size:10px}
-.daily-card{display:block;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:none}.daily-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.daily-count{font-size:15px;color:var(--navy);font-weight:700}.daily-bar{height:7px;background:#e9edf2;border-radius:20px;margin:11px 0 7px}.daily-bar span{background:var(--navy)}.daily-foot{font-size:10px;color:var(--muted);margin:0}.streak-card{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:9px}.streak-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#f4edda;color:#8a6b2e;font-weight:700}
-.bottom-nav{background:#fff;border-top:1px solid var(--line);padding:7px max(9px,calc((100% - 800px)/2)) calc(7px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(24,48,76,.04)}.nav-item{color:#718096;font-size:10px;gap:2px}.nav-item.active{color:var(--navy)}.nav-item.active:after{display:none}.nav-glyph{font-size:20px;line-height:22px}.disclaimer{font-size:9px;margin-top:14px}
-@media(min-width:700px){.page{margin-top:22px}.training-grid{gap:12px}.training-card{min-height:145px}.training-card img{width:40px;height:40px}.training-card h3{font-size:14px}.profile-card{padding:16px 18px}}
-@media(max-width:430px){.page{width:calc(100% - 24px)}.continue-card{align-items:flex-start;flex-direction:column}.continue-btn{width:100%;text-align:center}.training-card{min-height:138px;padding:11px}.training-card img{width:32px;height:32px}.training-card h3{font-size:12px}.training-card p{font-size:9px}.card-action{font-size:9px}}
-.practice-shortcut{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 15px;margin:0 0 18px}.practice-shortcut h3{font-size:14px;color:var(--navy);margin:0 0 3px}.practice-shortcut p{font-size:11px;color:var(--muted);margin:0}.practice-shortcut a{flex:none;background:var(--navy);color:#fff;padding:9px 12px;border-radius:7px;font-size:11px;font-weight:650}@media(max-width:420px){.practice-shortcut{align-items:flex-start;flex-direction:column}.practice-shortcut a{align-self:flex-start}}</style></head>
+/* Dashboard visual system aligned to the supplied BINTARA SMART reference */
+:root{--navy:#071f3d;--navy2:#10345b;--navy3:#174674;--gold:#d9ae3d;--gold2:#f0cb65;--ink:#172b46;--muted:#68778b;--line:#e3e8ef;--paper:#f1f4f8;--white:#fff;--shadow:0 4px 14px rgba(13,38,66,.10)}
+body{background:var(--paper);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.app-header{background:linear-gradient(110deg,#061b36,#0b2b50);color:#fff;border:0;padding:calc(13px + env(safe-area-inset-top)) 0 16px}
+.header-inner,.page{width:min(940px,calc(100% - 30px));}
+.brand{font-size:22px;color:var(--gold2);font-weight:850;letter-spacing:.01em}.brand span span{color:var(--gold2)}.brand img{width:48px;height:48px;filter:drop-shadow(0 2px 4px #0005)}
+.icon-btn{border:0;background:transparent;color:var(--gold2)}.icon-btn svg{width:27px;height:27px}.notice-dot{border-color:#0b2b50}
+.page{margin:20px auto 24px}
+.profile-card{background:#fff;border:1px solid #e4e8ed;border-radius:18px;box-shadow:var(--shadow);padding:15px;grid-template-columns:88px minmax(0,1fr);gap:13px}
+.avatar-shell{width:84px;height:84px;border:3px solid #d9bd70;padding:3px}.avatar{font-size:25px}.avatar-status{display:none}
+.profile-name{font-size:clamp(17px,3.5vw,23px);font-weight:800}.verified{display:grid;width:19px;height:19px;font-size:11px}
+.profile-subtitle{font-size:12px;margin:4px 0 7px;color:#536176}.track-pill{background:linear-gradient(90deg,#e4bd50,#f0d16e);font-size:10px;padding:4px 10px;color:#25344a}
+.profile-progress{display:block;height:8px;margin:10px 0 5px}.profile-meta{display:block;font-size:10px}
+.profile-score{grid-column:1/-1;border-top:1px solid #edf0f3;padding:10px 2px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.profile-score-label{font-size:11px;color:#536176}.profile-score-value{font-size:20px;font-weight:850;color:var(--navy);white-space:nowrap}.profile-score-note{font-size:10px;color:var(--muted)}
+.daily-banner{margin:18px 0 22px;background:linear-gradient(105deg,#09264a,#123d69);color:white;border:2px solid var(--gold);border-radius:13px;min-height:53px;display:flex;align-items:center;justify-content:center;text-align:center;padding:11px 14px;font-size:13px;font-weight:750;letter-spacing:.02em}
+.daily-banner a{color:inherit;text-decoration:none}.daily-banner .clock{font-size:18px;margin-right:9px}
+.section-title{font-size:18px;font-weight:850;color:#142b49;margin:0 0 14px;gap:10px}.section-title:before{width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.training-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.training-card{min-height:188px;align-items:center;text-align:center;justify-content:flex-start;background:linear-gradient(145deg,#123e6b,#082447);border:1px solid #365d82;border-radius:17px;color:white;padding:13px 10px 11px;box-shadow:0 4px 10px #0b29451c}
+.training-card:before{background:radial-gradient(circle at 50% 0,#ffffff14,transparent 58%)}
+.training-card img{width:67px;height:67px;margin:1px auto 5px;filter:drop-shadow(0 3px 4px #061a2f55)}
+.training-card h3{font-size:16px;color:white;font-weight:800;margin:0 0 5px}
+.training-card p{font-size:10px;line-height:1.35;color:#e3ebf5;min-height:31px}
+.card-action{margin-top:auto;background:#ffffff19;border:1px solid #ffffff42;border-radius:30px;padding:6px 9px;color:#f5f8fc;font-size:10px}
+.card-action b{font-size:17px}
+.practice-shortcut{display:flex;align-items:center;justify-content:center;background:linear-gradient(105deg,#09264a,#123d69);border:1px solid var(--gold);border-radius:12px;color:white;padding:12px;margin:17px 0 0}
+.practice-shortcut h3{font-size:13px;color:white;margin:0}.practice-shortcut p{font-size:10px;color:#e1eaf4;margin:2px 0 0}.practice-shortcut a{background:#ffffff1c;border:1px solid #ffffff45;border-radius:30px;color:#fff;padding:7px 11px;font-size:10px}
+.daily-card{display:block;margin-top:18px;background:#fff;border:1px solid #e2e7ed;border-radius:17px;padding:15px;box-shadow:var(--shadow)}
+.daily-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.daily-heading{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:850;margin:0 0 11px;color:#172d49}.daily-heading svg{width:23px;height:23px;color:var(--gold)}
+.daily-progress-row{display:grid;grid-template-columns:55px 1fr auto;align-items:center;gap:10px}.progress-ring{width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--gold) 0deg,#e1e6ec 0deg);display:grid;place-items:center;position:relative}.progress-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}.progress-ring span{position:relative;font-size:10px;font-weight:850;color:#32445e}
+.daily-percent{font-size:20px;font-weight:850;color:#1a2e48}.daily-count{font-size:10px;color:#4b586a;text-align:right}
+.daily-bar{height:9px;background:#e0e4ea;border-radius:99px;overflow:hidden;margin:10px 0 12px}.daily-bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d8b444,#cda53b);transition:width .3s}
+.mission-list{display:flex;flex-wrap:wrap;gap:7px}.mission{border:1px solid #d9dfe7;background:#f2f4f7;color:#344156;border-radius:30px;padding:5px 9px;font-size:10px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.mission.done{background:#edf5ed;border-color:#cbdcc9;color:#2b6639}.mission-mark{font-size:11px;font-weight:900}
+.daily-foot{font-size:11px;color:#8a6828;margin-top:11px;display:flex;align-items:center;gap:7px}
+.streak-card{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e2e7ed;border-radius:13px;padding:12px;margin-top:10px}.streak-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#fff5d9;color:#b18420;font-weight:800}
+.bottom-nav{background:linear-gradient(105deg,#061b36,#0b2b50);border-top:2px solid var(--gold);padding:7px max(9px,calc((100% - 800px)/2)) calc(7px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px #0c29451d}
+.nav-item{color:#aebed0;font-size:10px;gap:2px}.nav-item svg{width:23px;height:23px}.nav-item.active{color:var(--gold2)}.nav-item.active:after{display:block}
+.disclaimer{font-size:9px;color:#738096;margin-top:13px}
+@media(min-width:700px){.page{margin-top:26px}.profile-card{grid-template-columns:100px minmax(0,1fr) 230px;padding:20px 22px}.avatar-shell{width:94px;height:94px}.profile-score{grid-column:auto;border-top:0;border-left:1px solid #edf0f3;padding:4px 0 4px 18px;display:block}.profile-score-value{font-size:24px}.training-grid{gap:15px}.training-card{min-height:220px;padding:17px}.training-card img{width:82px;height:82px}.training-card h3{font-size:19px}.training-card p{font-size:12px}.card-action{font-size:11px}.daily-card{padding:19px 22px}}
+@media(max-width:430px){.brand{font-size:19px}.brand img{width:43px;height:43px}.page{width:calc(100% - 24px);margin-top:15px}.profile-card{grid-template-columns:78px minmax(0,1fr);gap:10px;padding:12px}.avatar-shell{width:74px;height:74px}.profile-name{font-size:16px}.profile-subtitle{font-size:11px}.track-pill{font-size:9px}.profile-meta{font-size:9px}.daily-banner{font-size:11px;margin:15px 0 19px}.section-title{font-size:15px}.training-grid{gap:9px}.training-card{min-height:181px;padding:11px 8px 9px;border-radius:15px}.training-card img{width:61px;height:61px}.training-card h3{font-size:14px}.training-card p{font-size:9px;min-height:31px}.card-action{font-size:9px;padding:5px 7px}.daily-card{padding:13px 11px}.daily-heading{font-size:15px}.daily-progress-row{grid-template-columns:46px 1fr auto;gap:8px}.progress-ring{width:44px;height:44px}.progress-ring:before{inset:5px}.daily-percent{font-size:17px}.daily-count{font-size:9px}.mission{font-size:9px;padding:4px 7px}.practice-shortcut{gap:8px}.practice-shortcut p{font-size:9px}.practice-shortcut a{font-size:9px;padding:7px 9px}}
+@media(max-width:345px){.profile-card{grid-template-columns:66px minmax(0,1fr);padding:10px;gap:8px}.avatar-shell{width:64px;height:64px}.profile-name{font-size:15px}.training-card{min-height:170px}.training-card img{width:55px;height:55px}.daily-progress-row{grid-template-columns:40px 1fr}.daily-count{grid-column:2;text-align:left}}
+</style></head>
 <body>
 <header class="app-header">
  <div class="header-inner">
@@ -113,7 +142,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:
  </div>
 </header>
 <main class="page">
- <section class="profile-card" aria-label="Profil peserta">
+ <section class="profile-card" aria-label="Profil dan nilai peserta">
   <div class="avatar-shell"><div class="avatar" id="avatar">BS</div><span class="avatar-status"></span></div>
   <div>
    <div class="profile-name-row"><h1 class="profile-name" id="profileName">Memuat profil...</h1><span class="verified" title="Profil aktif">✓</span></div>
@@ -122,12 +151,10 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:
    <div class="profile-progress"><span id="profileProgress"></span></div>
    <p class="profile-meta" id="profileMeta">Memuat progres belajar...</p>
   </div>
+  <div class="profile-score"><div><div class="profile-score-label" id="scoreCaption">Rata-rata nilai tryout</div><div class="profile-score-value" id="scoreValue">—</div><div class="profile-score-note">Berdasarkan simulasi yang telah dinilai</div></div></div>
  </section>
 
- <section class="continue-card" aria-label="Lanjutkan belajar">
- <div><span class="eyebrow">AKTIVITAS BELAJAR</span><h2>Lanjutkan Belajar</h2><p>Teruskan materi atau mulai latihan sesuai kebutuhan.</p></div>
- <a class="continue-btn" href="./belajar.html">Buka Materi <span aria-hidden="true">→</span></a>
-</section>
+ <section class="daily-banner" aria-label="Latihan harian"><span class="clock" aria-hidden="true">⌛</span><a href="./latihan.html">LATIHAN HARIAN&nbsp; · &nbsp;TINGKATKAN DIRI SETIAP HARI&nbsp; →</a></section>
 
  <h2 class="section-title">MENU LATIHAN UTAMA</h2>
  <section class="training-grid" aria-label="Menu latihan utama">
@@ -155,13 +182,15 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:
 
  <section class="practice-shortcut" aria-label="Latihan mandiri"><div><h3>Latihan Mandiri</h3><p>Kerjakan soal per kategori dan lihat pembahasan setelah menjawab.</p></div><a href="./latihan.html">Mulai Latihan →</a></section>
 
- <section class="daily-card" aria-label="Target latihan harian">
- <div class="daily-top"><div><span class="eyebrow">TARGET HARIAN</span><h2>Latihan 20 Soal</h2><p>Hitungan berdasarkan soal latihan mandiri yang tersimpan hari ini.</p></div><strong class="daily-count" id="dailyCount">0/20</strong></div>
+ <section class="daily-card" aria-label="Target harian">
+ <h2 class="daily-heading"><span aria-hidden="true">◎</span> TARGET HARIAN</h2>
+ <div class="daily-progress-row"><div class="progress-ring" id="dailyRing"><span id="dailyRingText">0/4</span></div><div><div class="daily-percent" id="dailyPercent">0% Selesai</div><div class="daily-count" id="dailyCount">0 dari 4 Misi Hari Ini</div></div></div>
  <div class="daily-bar"><span id="dailyBar"></span></div>
- <div class="daily-foot" id="dailyStatus">Mulai latihan untuk mengisi target harian.</div>
+ <div class="mission-list" id="missionList"></div>
+ <div class="daily-foot" id="dailyStatus">Selesaikan misi harian secara bertahap.</div>
 </section>
-<section class="streak-card" aria-label="Streak latihan">
- <div class="streak-icon" aria-hidden="true">↗</div><div><span class="eyebrow">KONSISTENSI</span><h2>Latihan Berkelanjutan</h2><p>Riwayat hari latihan akan ditampilkan setelah pencatatan sesi diterapkan.</p></div>
+<section class="streak-card" aria-label="Konsistensi latihan">
+ <div class="streak-icon" aria-hidden="true">↗</div><div><span class="eyebrow">KONSISTENSI</span><h2>Latihan Berkelanjutan</h2><p>Progres misi diperbarui dari aktivitas yang tersimpan di akun.</p></div>
 </section>
 
  
@@ -169,9 +198,9 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:
 </main>
 <nav class="bottom-nav" aria-label="Navigasi utama">
  <a class="nav-item active" href="./dashboard.html" aria-current="page"><span class="nav-glyph">⌂</span><span>Beranda</span></a>
- <a class="nav-item" href="./belajar.html"><span class="nav-glyph">▤</span><span>Belajar</span></a>
- <a class="nav-item" href="./statistik.html"><span class="nav-glyph">▥</span><span>Progres</span></a>
- <a class="nav-item" href="./settings.html"><span class="nav-glyph">⋯</span><span>Lainnya</span></a>
+ <a class="nav-item" href="./simulasi.html"><span class="nav-glyph">▣</span><span>Tryout</span></a>
+ <a class="nav-item" href="./statistik.html"><span class="nav-glyph">▥</span><span>Statistik</span></a>
+ <a class="nav-item" href="./settings.html"><span class="nav-glyph">⚙</span><span>Pengaturan</span></a>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -227,6 +256,8 @@ async function boot(){
  const average=avgScores.length?(avgScores.reduce((a,b)=>a+b,0)/avgScores.length).toFixed(1):null;
  const name=p.full_name||user.email?.split('@')[0]||'Peserta';
  el('profileName').textContent=name;
+ el('scoreValue').textContent=average||'—';
+ el('scoreCaption').textContent=average?'Skor tryout rata-rata':'Belum ada nilai tryout';
  el('avatar').textContent=initials(name);
  if(safeImage(p.avatar_url)){const photo=document.createElement('img');photo.src=p.avatar_url;photo.alt='Foto profil';el('avatar').replaceChildren(photo);}
  el('trackPill').textContent='Paket '+String(p.subscription_tier||'GRATIS').toUpperCase();
@@ -256,7 +287,8 @@ async function boot(){
   {label:'Catat Fisik',done:fitness.some(x=>x.test_date===today),href:'./peserta.html#fitnessDate'},
   {label:'Checklist Rikkes',done:checkProgress.some(x=>x.status==='selesai'&&x.completed_at&&x.completed_at.slice(0,10)===today),href:'./belajar.html?area=kesehatan'}
  ];
- const dailyCount=dailyPracticeResult.count||0;const dailyTarget=20;const dailyDone=Math.min(dailyCount,dailyTarget);const dailyPercent=Math.round(dailyDone/dailyTarget*100);el('dailyCount').textContent=dailyDone+'/'+dailyTarget;el('dailyBar').style.width=dailyPercent+'%';el('dailyStatus').textContent=dailyDone>=dailyTarget?'Target latihan harian tercapai.':'Tersisa '+(dailyTarget-dailyDone)+' soal untuk mencapai target.';
+ updateMissionProgress(missions);
+ el('dailyStatus').textContent=(dailyPracticeResult.count||0)+' soal latihan mandiri tercatat hari ini.';
  el('pageMsg').textContent='Akun aktif · Paket '+(p.subscription_tier||'GRATIS')+' · Aktivitas tersimpan ke akun.';
 }
 el('notificationBtn').addEventListener('click',()=>{const panel=el('notificationPanel');const open=panel.classList.toggle('show');el('notificationBtn').setAttribute('aria-expanded',String(open));});
