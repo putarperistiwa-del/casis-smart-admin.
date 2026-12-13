@@ -199,3 +199,13 @@
 - Jika penyimpanan jawaban gagal, jangan berpindah seolah-olah jawaban telah tersimpan; tampilkan status dan opsi mencoba lagi.
 - Tombol navigasi harus jelas, mudah disentuh, dan mengikuti batas soal pertama/terakhir.
 - Keputusan ini menetapkan pedoman UI dan perilaku; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Posisi Tombol Navigasi Soal — Sebelumnya Kiri, Berikutnya Kanan (Pilihan A)
+- Tempatkan tombol **Sebelumnya** di sisi kiri dan **Berikutnya** di sisi kanan, sejajar pada bagian bawah area soal.
+- Tombol **Berikutnya** menjadi tindakan utama secara visual; **Sebelumnya** menjadi tindakan sekunder.
+- Pada soal pertama, tombol **Sebelumnya** dinonaktifkan atau tidak ditampilkan; pilih satu pola secara konsisten di seluruh sesi.
+- Pada soal terakhir, tombol **Berikutnya** diganti atau disesuaikan dengan tindakan **Selesai** sesuai alur konfirmasi pengakhiran.
+- Pada latihan mandiri, label tindakan setelah umpan balik adalah **Soal Berikutnya**.
+- Pastikan kedua tombol memiliki area sentuh memadai dan tetap terlihat pada layar ponsel tanpa menutupi konten.
+- Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
