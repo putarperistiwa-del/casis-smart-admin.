@@ -48,3 +48,11 @@
 - Hindari menampilkan label Mudah/Sedang/Sulit atau level angka 1–5 pada daftar kuis.
 - Jika tingkat kesulitan tetap digunakan secara internal untuk pengelolaan bank soal atau analisis admin, jangan tampilkan otomatis kepada peserta.
 - Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Urutan Kartu Kuis — Terbaru Lebih Dahulu (Pilihan B)
+- Dalam setiap kategori Latihan Mandiri, urutkan kuis yang tersedia berdasarkan waktu publikasi terbaru ke terlama.
+- Gunakan timestamp publikasi yang tersimpan dan andal; jangan menebak urutan dari judul atau ID.
+- Kuis terjadwal yang belum memasuki waktu publikasi dan kuis yang tidak lagi tersedia tidak ditampilkan sebagai kuis aktif.
+- Jika timestamp publikasi sama atau tidak tersedia, gunakan urutan fallback yang deterministik dari data admin; jangan tampilkan tanggal rekaan.
+- Keputusan ini menetapkan pedoman UI dan pengurutan; implementasi query serta pengujian aktual belum terkonfirmasi.
