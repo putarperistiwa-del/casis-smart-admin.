@@ -516,3 +516,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Konfigurasi backend/admin harus mengikat mode umpan balik pada jenis aktivitas yang dipilih. Jangan sampai simulasi tes tanpa sengaja menampilkan jawaban langsung atau latihan mandiri menahan pembahasan sampai akhir.
 - Jika jawaban gagal tersimpan, jangan menampilkan konfirmasi penyimpanan berhasil. Pada simulasi, jangan mengakhiri sesi atau menilai hasil berdasarkan jawaban yang belum berhasil dikirim; sediakan penanganan kegagalan dan pemulihan yang aman.
 - Setelah simulasi selesai, tampilkan ringkasan hasil dan pembahasan sesuai izin konten. Bedakan hasil simulasi dari nilai resmi seleksi dan jangan menyebutnya sebagai prediksi/jaminan kelulusan.
+
+
+## Umpan Balik Jawaban — Latihan Mandiri (Pilihan A)
+- Setelah peserta memilih jawaban, tampilkan umpan balik langsung di halaman soal yang sama, tepat di bawah pilihan jawaban.
+- Tampilkan status benar/salah, kunci jawaban yang benar, dan penjelasan yang relevan.
+- Sediakan tindakan utama **Soal Berikutnya** setelah umpan balik tampil; jangan memindahkan peserta ke halaman penjelasan terpisah.
+- Pertahankan konteks soal dan pilihan jawaban agar peserta dapat memahami koreksi tanpa kehilangan posisi.
+- Cegah pengiriman jawaban berulang untuk soal yang sama; perubahan status jawaban hanya dianggap tersimpan setelah backend mengonfirmasi.
+- Jika penyimpanan gagal, tampilkan pesan kegagalan dan jangan menyatakan jawaban atau progres telah tersimpan.
+- Aturan ini hanya berlaku untuk **latihan mandiri**. Dalam **simulasi tes**, kunci jawaban dan penjelasan tetap ditahan sampai seluruh sesi/tahap selesai dan jawaban diserahkan.
+- Implementasi UI, integrasi backend, dan pengujian perilaku ini harus diverifikasi terpisah; pencatatan pedoman tidak membuktikan fitur sudah berjalan.
