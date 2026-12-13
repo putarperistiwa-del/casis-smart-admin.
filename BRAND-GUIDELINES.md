@@ -552,3 +552,16 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jangan menandai soal sebagai sudah dijawab sebelum sistem menerima dan menyimpan jawaban. Jika penyimpanan gagal, pertahankan status yang benar dan tampilkan kegagalan secara jelas.
 - Panel nomor soal harus tetap mudah digunakan pada layar ponsel, mendukung navigasi langsung ke nomor yang dipilih, dan tidak menghilangkan status saat panel digulir.
 - Pedoman visual ini perlu diterapkan dan diuji pada tampilan CAT; pencatatan pedoman bukan bukti implementasi.
+
+
+## Konfirmasi Mengakhiri Simulasi — Pilihan A
+- Ketika peserta memilih **Selesaikan Simulasi**, tampilkan dialog konfirmasi sebelum sesi diserahkan.
+- Dialog memuat ringkasan jumlah soal **sudah dijawab** dan **belum dijawab**, dihitung dari status jawaban yang benar-benar tersimpan dalam sesi.
+- Sediakan dua tindakan yang jelas: **Kembali** untuk melanjutkan atau memeriksa soal, dan **Akhiri Simulasi** untuk menyerahkan sesi.
+- Jika masih ada soal belum dijawab, tampilkan jumlahnya secara jelas. Jangan mengisi jawaban secara otomatis.
+- Mengakhiri simulasi adalah tindakan final setelah konfirmasi dan penyimpanan/penyerahan berhasil; cegah pengiriman ganda.
+- Jangan menampilkan hasil akhir atau pembahasan sebelum jawaban sesi berhasil diserahkan dan diproses.
+- Jika penyerahan gagal, pertahankan sesi dan jawaban yang tersimpan, tampilkan pesan kegagalan, dan sediakan cara mencoba kembali dengan aman.
+- Ringkasan harus akurat terhadap data backend; jangan menghitung jawaban lokal yang belum tersimpan sebagai jawaban final.
+- Dialog harus responsif, mudah diakses, dan dapat digunakan dengan keyboard maupun perangkat sentuh.
+- Pedoman ini perlu diimplementasikan dan diuji, termasuk kondisi jaringan terputus dan jawaban belum lengkap; dokumentasi saja bukan bukti fitur berjalan.
