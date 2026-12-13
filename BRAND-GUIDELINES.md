@@ -74,3 +74,12 @@
 - Percobaan yang belum selesai, gagal disimpan, atau belum dinilai tidak boleh dianggap sebagai kuis yang sudah dikerjakan.
 - Kuis tetap dapat diulang sesuai kebijakan percobaan tanpa batas; status **Sudah Dikerjakan** tidak menonaktifkan tombol **Mulai Kuis**.
 - Keputusan ini menetapkan pedoman UI dan aturan status; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Tombol Mulai Kuis — Lebar Penuh di Bawah Kartu (Pilihan A)
+- Tempatkan tombol **Mulai Kuis** di bagian bawah setiap kartu kuis.
+- Tombol menggunakan lebar penuh kartu agar mudah ditemukan dan disentuh pada layar ponsel.
+- Pertahankan urutan konten kartu: judul, jumlah soal, durasi jika tersedia, status **Sudah Dikerjakan** jika berlaku, lalu tombol tindakan.
+- Status **Sudah Dikerjakan** tidak menghilangkan atau menonaktifkan tombol; kuis tetap dapat diulang.
+- Beri jarak dan area sentuh yang memadai; cegah kartu dan tombol memicu tindakan ganda.
+- Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
