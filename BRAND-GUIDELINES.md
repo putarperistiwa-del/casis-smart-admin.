@@ -924,3 +924,13 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Kartu harus responsif, mudah dibaca, memiliki area sentuh memadai, serta konsisten dengan palet navy–gold dan tipografi Poppins. Hindari kepadatan informasi dan scroll horizontal pada ponsel.
 - Hanya tampilkan modul yang telah diterbitkan dan tersedia bagi jalur peserta. Jika belum ada modul aktif, tampilkan empty state; bedakan kondisi kosong dari kegagalan memuat data.
 - Keputusan ini menetapkan standar desain daftar modul. Implementasi komponen, sumber progres, navigasi lanjut belajar, dan pengujian responsif harus diverifikasi terpisah.
+
+
+## Penanda Visual Kartu Modul — Nomor Modul Besar (Pilihan B)
+- Gunakan nomor urut modul berukuran besar sebagai penanda visual utama pada kartu daftar materi.
+- Nomor harus mengikuti urutan modul yang ditetapkan admin dan tetap konsisten dengan daftar/struktur bab. Jangan menggunakan nomor sebagai pengganti judul atau deskripsi.
+- Jangan menambahkan thumbnail atau ilustrasi khusus pada setiap kartu modul. Pertahankan tampilan minimalis agar daftar mudah dipindai dan ringan dimuat.
+- Judul, deskripsi singkat, status/progres, dan tindakan **Mulai**, **Lanjutkan**, atau **Buka** tetap ditampilkan sesuai standar kartu modul informatif.
+- Pastikan nomor memiliki kontras yang cukup, tidak mendominasi informasi utama, dan tetap terbaca pada layar kecil. Gunakan palet navy–gold dan tipografi Poppins.
+- Jika modul tidak memiliki urutan numerik yang bermakna, gunakan penanda netral yang tidak mengarang urutan.
+- Keputusan ini menetapkan penanda visual kartu modul; implementasi dan pengujian responsif harus diverifikasi terpisah.
