@@ -467,3 +467,16 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pada halaman pertama, tombol Sebelumnya dinonaktifkan atau tidak ditampilkan. Pada halaman terakhir, tombol Berikutnya diganti dengan tindakan yang sesuai, misalnya **Lanjut ke Kuis** bila modul memiliki kuis, atau kembali ke daftar modul.
 - Daftar isi harus mencerminkan struktur dan urutan konten yang diterbitkan; jangan menampilkan halaman draf atau halaman yang tidak dapat diakses peserta.
 - Pastikan kontrol mudah disentuh, memiliki label aksesibel, dan tidak menutupi konten pada layar ponsel.
+
+
+## Standar tampilan Daftar Isi Detail Modul
+- Pilihan: **C — Dropdown di bagian atas halaman**.
+- Tempatkan kontrol **Daftar Isi** pada area atas halaman Detail Modul, dekat judul/indikator posisi halaman, agar peserta dapat membuka navigasi tanpa harus menggulir ke bagian bawah.
+- Saat dibuka, tampilkan daftar halaman/subtopik dalam panel dropdown yang terhubung secara visual dengan kontrol pemicunya; tutup kembali setelah peserta memilih halaman atau menutup panel.
+- Tampilkan judul atau nomor setiap halaman secara ringkas. Tandai halaman aktif dengan pembeda visual dan label yang jelas; jika status penyelesaian tersedia, tampilkan secara terpisah dari status aktif.
+- Pemilihan item harus membawa peserta langsung ke halaman yang dipilih dalam modul yang sama, mempertahankan konteks modul dan mengikuti aturan penyimpanan posisi terakhir.
+- Dropdown harus dapat digunakan dengan sentuhan, keyboard, dan teknologi bantu; sediakan label aksesibel, fokus yang terlihat, serta perilaku tutup yang dapat dipahami.
+- Pada layar ponsel, batasi tinggi panel dan izinkan daftar digulir bila panjang; jangan sampai panel menutupi seluruh materi atau kontrol navigasi penting.
+- Jika daftar halaman sangat panjang, pastikan panel tetap mudah dipindai dan posisi halaman aktif terlihat. Jangan tampilkan halaman draf atau konten yang tidak dapat diakses peserta.
+- Jika struktur daftar isi gagal dimuat, tampilkan pesan kegagalan dan tindakan coba lagi; jangan menampilkan daftar kosong seolah-olah modul tidak memiliki halaman.
+- Dropdown dipilih untuk menjaga ruang baca tetap luas dan memberi akses cepat ke navigasi. Karena daftar panjang kurang nyaman dipindai dalam dropdown, gunakan judul singkat, penanda halaman aktif, dan area panel yang dapat digulir.
