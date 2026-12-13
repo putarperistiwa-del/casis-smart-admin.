@@ -219,3 +219,13 @@
 - Pastikan informasi tetap terlihat pada layar ponsel dan tidak mengurangi keterbacaan pertanyaan.
 - Jika total soal belum berhasil dimuat, tampilkan status pemuatan/kesalahan yang sesuai, bukan angka perkiraan.
 - Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Tipografi Pertanyaan Kuis — Ukuran Sedang, Kata Kunci Tebal (Pilihan C)
+- Gunakan ukuran teks pertanyaan sedang dengan bobot reguler sebagai gaya dasar.
+- Cetak tebal hanya kata atau frasa kunci yang memang membantu peserta memahami fokus pertanyaan; jangan menebalkan seluruh kalimat secara otomatis.
+- Penekanan harus mempertahankan makna asli soal dan tidak memberi petunjuk jawaban yang tidak disengaja.
+- Pertahankan kontras teks yang memadai, spasi baris nyaman, dan keterbacaan pada layar ponsel.
+- Untuk stimulus panjang, tabel, atau soal berbasis gambar, gunakan tata letak responsif tanpa mengecilkan teks hingga sulit dibaca.
+- Hormati zoom sistem/peramban dan jangan mengunci pembesaran layar.
+- Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
