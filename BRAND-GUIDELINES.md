@@ -578,3 +578,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pastikan halaman responsif, mudah dibaca, dan menyediakan navigasi kembali ke daftar simulasi atau latihan berikutnya tanpa mengubah hasil sesi yang sudah selesai.
 - Contoh angka pada mockup hanya ilustrasi, bukan nilai aktual atau standar kelulusan Polri.
 - Pedoman ini harus diterapkan dan diuji terhadap hasil sesi nyata; dokumentasi tidak membuktikan fitur telah berjalan.
+
+
+## Grafik Perkembangan Nilai — Grafik Batang (Pilihan B)
+- Pada halaman Statistik, gunakan grafik batang untuk membandingkan nilai setiap simulasi yang telah selesai.
+- Setiap batang merepresentasikan satu sesi simulasi; sumbu kategori menampilkan urutan atau tanggal sesi yang tersedia, sedangkan sumbu nilai menggunakan skala konsisten 0–100 jika sistem penilaian memang menggunakan skala tersebut.
+- Tampilkan nilai secara terbaca dan sediakan detail sesi saat peserta memilih batang, termasuk tanggal/nama simulasi jika tersedia.
+- Urutkan sesi secara kronologis dan batasi jumlah batang awal agar tetap terbaca di layar ponsel; sediakan akses untuk melihat riwayat lebih lengkap.
+- Hanya gunakan hasil simulasi yang sudah berhasil diserahkan dan diproses. Jangan memasukkan sesi yang sedang berlangsung, gagal, atau belum memiliki nilai.
+- Jangan menyimpulkan peningkatan kemampuan dari satu sesi atau dari perbedaan yang tidak sebanding. Beri konteks jika jenis simulasi atau tingkat kesulitannya berbeda.
+- Jika belum ada riwayat, tampilkan empty state yang menjelaskan bahwa grafik akan muncul setelah peserta menyelesaikan simulasi pertama; jangan membuat data contoh seolah-olah data nyata.
+- Grafik harus memiliki label dan informasi yang dapat dipahami tanpa mengandalkan warna saja, serta responsif pada layar kecil.
+- Pedoman ini perlu diterapkan dan diuji dengan data peserta yang sebenarnya; dokumentasi bukan bukti implementasi.
