@@ -418,3 +418,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jangan menghapus favorit secara otomatis hanya karena konten tidak tersedia; jangan menghapus materi atau progres belajar sebagai efek samping tindakan ini.
 - Jika penyebab spesifik tidak diketahui, gunakan penjelasan netral di atas. Jangan menyatakan konten dihapus atau diarsipkan secara pasti tanpa status backend yang mendukung.
 - Tampilan harus konsisten dengan identitas navy–gold, responsif, dan menyediakan label aksesibel untuk seluruh tindakan.
+
+
+## Standar navigasi saat membuka Materi Favorit
+- Pilihan: **C — Buka halaman favorit dengan konteks modul**.
+- Saat peserta memilih item Materi Favorit, arahkan langsung ke halaman spesifik yang disimpan, bukan otomatis ke halaman pertama modul.
+- Pertahankan konteks modul: tampilkan identitas/judul modul, posisi halaman dalam urutan modul, dan navigasi ke halaman sebelum/sesudahnya sesuai struktur konten yang masih aktif.
+- Tandai halaman yang sedang dibuka sebagai halaman favorit dengan status bookmark yang benar berdasarkan data backend.
+- Sediakan akses ke daftar isi modul agar peserta dapat memahami susunan materi dan berpindah ke subtopik lain tanpa kehilangan konteks.
+- Jangan mengubah progres penyelesaian hanya karena peserta membuka halaman favorit. Progres hanya berubah melalui tindakan penyelesaian yang telah ditetapkan dan berhasil disimpan.
+- Jika halaman favorit tidak lagi tersedia atau peserta tidak lagi memiliki hak akses, ikuti standar **materi favorit yang sudah tidak tersedia**; jangan membuka konten draf atau versi yang tidak diizinkan.
+- Navigasi harus konsisten dengan standar Detail Modul, responsif pada ponsel, dan menyediakan label aksesibel untuk kontrol navigasi.
