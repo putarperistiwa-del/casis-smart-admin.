@@ -3,7 +3,7 @@
 <head>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b31">
 <title>BINTARA SMART — Ruang Belajar</title>
@@ -29,7 +29,25 @@ select{width:100%;background:#0d192d;color:white;border:1px solid var(--line);ma
 @media(max-width:560px){.wrap{padding:14px}.card{padding:16px}.top button{width:100%}}
 .button-link{display:inline-block;background:var(--gold);color:#171717;text-decoration:none;font-weight:800;padding:10px 14px;border-radius:9px}.tile a{color:var(--gold)}@media(max-width:600px){.row .button-link{width:100%;text-align:center}}
 </style>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><style>
+/* BINTARA SMART — autentikasi dan ruang peserta */
+:root{--bg:#f5f7fa;--panel:#fff;--panel2:#f7f9fc;--gold:#d9b45b;--muted:#64748b;--line:#e3e8ef;--white:#1c2938}
+body{background:var(--bg);color:#1c2938;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px}
+.brand{color:#173f70}.brand span{color:#a77e24}
+.card,.auth{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 9px rgba(24,48,76,.04)}
+.auth{padding:20px}
+.field,select{background:#fff;color:#1c2938;border:1px solid #cfd8e3;border-radius:8px}
+button{background:#173f70;color:#fff;border-radius:8px;font-family:inherit}
+button.secondary{background:#f0f3f7;color:#173f70;border:1px solid var(--line)}
+.link{color:#173f70}
+.tile{background:#f7f9fc;border:1px solid var(--line);border-radius:10px}
+.pill{color:#73551b;background:#fbf6e9;border-color:#eadcb8}
+.notice{color:#75551d;background:#fff8e8;border:1px solid #f0e2bf;border-radius:8px;padding:10px}
+.success{color:#18794e}
+.empty{color:var(--muted)}
+</style>
+</head>
 <body><main class="wrap">
 <header class="top"><div class="brand">BINTARA <span>SMART</span></div><div class="actions"><a href="./dashboard.html" style="color:var(--gold);margin-right:12px">Dashboard peserta</a><a href="./simulasi.html" style="color:var(--gold);margin-right:12px">Simulasi tes</a><a href="./aturan-seleksi.html" style="color:var(--gold);margin-right:12px">Aturan seleksi</a><a href="./" style="color:var(--gold);margin-right:12px">Beranda</a></div><div id="userbar" class="hidden"><span id="userlabel" class="muted"></span> <button id="logout" class="secondary">Keluar</button></div></header>
 <section id="config" class="card auth hidden"><h2>Hubungkan BINTARA SMART</h2><p class="muted">Masukkan Project URL dan Publishable Key Supabase. Jangan gunakan Secret key atau service_role key.</p><label>Project URL<input id="projectUrl" class="field" placeholder="https://project-ref.supabase.co"></label><label>Publishable Key<input id="publishableKey" class="field" placeholder="sb_publishable_..."></label><button id="saveConfig" class="full">Simpan koneksi di perangkat ini</button><div id="configMsg" class="notice"></div></section>
