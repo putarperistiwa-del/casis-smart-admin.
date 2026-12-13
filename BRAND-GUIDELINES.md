@@ -969,3 +969,16 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Aksi hanya dinyatakan berhasil setelah navigasi/kondisi backend yang diperlukan terkonfirmasi. Cegah klik ganda yang dapat memicu permintaan berulang.
 - Pertahankan perbedaan antara tombol tindakan dan area informasi kartu; jangan membuat elemen dekoratif tampak seperti tombol.
 - Keputusan ini menetapkan pedoman desain dan perilaku tombol; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Tampilan Detail Materi — Subtopik Accordion (Pilihan C)
+- Halaman detail materi menggunakan susunan subtopik berbentuk **accordion** yang dapat dibuka dan ditutup oleh peserta.
+- Tampilkan judul modul, ringkasan/tujuan pembelajaran, serta daftar subtopik secara hierarkis. Setiap baris accordion memuat judul subtopik dan indikator buka/tutup yang jelas.
+- Saat subtopik dibuka, tampilkan isi materi di bawah judulnya dengan tata letak artikel yang telah ditetapkan: subjudul, paragraf, daftar, tabel, ilustrasi, atau elemen penjelas seperlunya.
+- Pada perangkat ponsel, peserta dapat membuka satu subtopik tanpa harus meninggalkan halaman modul. Jaga agar kontrol accordion mudah disentuh, memiliki label aksesibel, dan menunjukkan status terbuka/tertutup.
+- Tetapkan perilaku buka/tutup secara konsisten. Jika hanya satu subtopik boleh terbuka pada satu waktu, perpindahan ke subtopik lain harus mempertahankan konteks dan tidak menghapus progres yang telah tersimpan. Jika beberapa subtopik dapat terbuka bersamaan, pastikan halaman tetap mudah dipindai.
+- Status penyelesaian subtopik harus berasal dari tindakan penyelesaian yang eksplisit dan catatan backend yang berhasil disimpan; membuka accordion atau menggulir isi tidak otomatis menandai selesai.
+- Simpan posisi belajar terakhir secara andal agar peserta dapat kembali ke subtopik yang relevan. Jangan menyatakan posisi/progres tersimpan sebelum backend mengonfirmasi.
+- Daftar subtopik hanya menampilkan konten yang telah diterbitkan dan tersedia bagi peserta. Tangani konten kosong, gagal dimuat, atau tidak lagi tersedia secara jelas.
+- Accordion adalah pola navigasi/penyajian konten, bukan pengganti standar tombol **Tandai Selesai**, progres halaman, bookmark, atau kuis akhir modul yang telah ditetapkan.
+- Keputusan ini menetapkan pedoman desain; implementasi accordion, penyimpanan posisi, integrasi progres, dan pengujian responsif/aksesibilitas belum terkonfirmasi.
