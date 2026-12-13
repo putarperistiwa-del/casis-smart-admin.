@@ -1,11 +1,9 @@
-## Halaman Hasil Kuis Modul — Skor dan Pembahasan Per Soal (Pilihan A)
-- Setelah kuis selesai dan jawaban berhasil dikirim serta dinilai backend, tampilkan satu halaman hasil yang memuat ringkasan skor dan evaluasi per soal.
-- Bagian ringkasan menampilkan skor, jumlah jawaban benar, salah, dan kosong, serta informasi percobaan yang relevan jika tersedia. Metode perhitungan skor harus sesuai konfigurasi kuis.
-- Di bawah ringkasan, tampilkan daftar pembahasan per soal: nomor soal, pertanyaan atau konteks yang diperlukan, jawaban peserta, kunci jawaban, status benar/salah/kosong, dan penjelasan.
-- Bedakan jawaban peserta dan kunci jawaban secara visual serta dengan label teks; jangan mengandalkan warna saja.
-- Pembahasan harus berasal dari konten yang telah disiapkan dan diverifikasi. Jika kunci atau penjelasan tidak tersedia atau tidak diizinkan, tampilkan status yang jelas; jangan mengarang pembahasan.
-- Sediakan navigasi yang mudah untuk meninjau soal, dan pastikan halaman tetap terbaca pada ponsel. Untuk kuis panjang, gunakan daftar yang dapat dipindai atau navigasi/filter tanpa menghilangkan konteks.
-- Sediakan tindakan yang jelas untuk **Ulangi Kuis** dan kembali ke modul/daftar materi. Pengulangan membuat rekaman percobaan baru dan tidak menimpa hasil lama.
-- Hasil kuis dicatat terpisah dari status penyelesaian materi, skor simulasi CAT, dan XP. Jangan menyajikan hasil kuis sebagai prediksi atau jaminan kelulusan seleksi.
-- Jangan menampilkan hasil sebagai selesai sebelum backend mengonfirmasi pengiriman dan penilaian. Jika proses gagal, pertahankan jawaban sesi dan sediakan pemulihan yang aman tanpa membuat rekaman ganda.
-- Keputusan ini menetapkan pedoman UI dan alur; implementasi, perhitungan skor, sumber pembahasan, dan pengujian aktual belum terkonfirmasi.
+## Navigasi Pembahasan Hasil Kuis — Satu Halaman Bergulir (Pilihan A)
+- Tampilkan seluruh pembahasan soal secara berurutan dalam satu halaman yang dapat digulir dari atas ke bawah.
+- Letakkan ringkasan hasil di bagian paling atas, diikuti pembahasan soal sesuai urutan pengerjaan.
+- Setiap blok soal menampilkan nomor soal, pertanyaan/konteks, jawaban peserta, kunci jawaban, status benar/salah/kosong, dan penjelasan yang tersedia.
+- Gunakan pemisah dan hierarki visual yang jelas agar setiap soal mudah dipindai. Jangan membuat panel navigasi nomor soal permanen yang mengurangi ruang baca pada layar ponsel.
+- Pastikan halaman tetap ringan dan terbaca pada perangkat seluler. Untuk hasil dengan banyak soal, pertimbangkan pemuatan bertahap atau daftar yang efisien tanpa mengubah urutan dan tanpa menghilangkan informasi.
+- Tindakan **Ulangi Kuis** dan **Kembali ke Modul** harus mudah ditemukan, tetapi tidak mengganggu pembacaan pembahasan.
+- Jangan menampilkan hasil sebelum pengiriman dan penilaian backend berhasil. Jika data pembahasan belum tersedia, tampilkan status yang jujur.
+- Keputusan ini menetapkan pedoman UI; implementasi, performa pada kuis panjang, dan pengujian aktual belum terkonfirmasi.
