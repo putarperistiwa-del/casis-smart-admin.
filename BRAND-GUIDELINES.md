@@ -565,3 +565,16 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Ringkasan harus akurat terhadap data backend; jangan menghitung jawaban lokal yang belum tersimpan sebagai jawaban final.
 - Dialog harus responsif, mudah diakses, dan dapat digunakan dengan keyboard maupun perangkat sentuh.
 - Pedoman ini perlu diimplementasikan dan diuji, termasuk kondisi jaringan terputus dan jawaban belum lengkap; dokumentasi saja bukan bukti fitur berjalan.
+
+
+## Halaman Hasil Simulasi — Dashboard Lengkap (Pilihan A)
+- Setelah sesi simulasi berhasil diserahkan dan diproses, tampilkan dashboard hasil sebagai halaman pertama.
+- Bagian utama menampilkan nilai akhir secara menonjol, status sesi selesai, serta ringkasan jumlah jawaban benar, salah, dan tidak dijawab.
+- Tampilkan rincian performa per kategori jika sesi memang memiliki kategori dan data yang cukup; jangan menampilkan kategori atau angka yang tidak tersedia.
+- Sediakan akses yang jelas ke **Lihat Pembahasan Soal**, yang membuka evaluasi per soal berisi jawaban peserta, kunci jawaban, status benar/salah/tidak dijawab, dan penjelasan yang tersedia.
+- Nilai dan statistik harus dihitung dari jawaban yang berhasil diserahkan, menggunakan aturan penilaian yang dikonfigurasi untuk simulasi tersebut.
+- Jangan menyebut nilai sebagai prediksi kelulusan atau membandingkannya dengan ambang kelulusan resmi kecuali ada dasar resmi, terverifikasi, relevan dengan jalur dan tahun seleksi, serta diberi konteks.
+- Jika data kategori tidak tersedia, tampilkan ringkasan yang ada tanpa membuat nilai perkiraan. Jika pemrosesan hasil gagal, tampilkan status yang jelas dan jangan mengarang nilai.
+- Pastikan halaman responsif, mudah dibaca, dan menyediakan navigasi kembali ke daftar simulasi atau latihan berikutnya tanpa mengubah hasil sesi yang sudah selesai.
+- Contoh angka pada mockup hanya ilustrasi, bukan nilai aktual atau standar kelulusan Polri.
+- Pedoman ini harus diterapkan dan diuji terhadap hasil sesi nyata; dokumentasi tidak membuktikan fitur telah berjalan.
