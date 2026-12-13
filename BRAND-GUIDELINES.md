@@ -168,3 +168,14 @@
 - Status aktif tetap terlihat jelas ketika nomor juga sudah dijawab; prioritaskan indikator fokus/aktif yang tidak menghapus informasi status jawaban.
 - Gunakan gaya visual konsisten dengan sistem desain navy–gold BINTARA SMART.
 - Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Penanda Soal — Fitur Tandai Ragu (Pilihan A)
+- Sediakan kontrol **Tandai Ragu** pada setiap soal selama sesi pengerjaan.
+- Peserta dapat mengaktifkan dan membatalkan penanda tanpa mengubah jawaban yang dipilih.
+- Tampilkan indikator khusus pada nomor soal di panel navigasi agar soal yang ditandai mudah ditemukan.
+- Status ragu merupakan metadata navigasi pribadi, bukan jawaban, bukan status benar/salah, dan tidak memengaruhi skor.
+- Pertahankan penanda ketika peserta berpindah antarsoal; simpan statusnya pada sesi secara andal.
+- Saat sesi berakhir, penanda dapat disimpan sebagai bagian dari rekam sesi untuk tinjauan, tetapi tidak boleh mengubah penilaian.
+- Gunakan ikon/label selain warna agar penanda dapat dikenali secara aksesibel.
+- Keputusan ini menetapkan pedoman UI dan perilaku; implementasi persistensi dan pengujian aktual belum terkonfirmasi.
