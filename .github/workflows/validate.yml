@@ -21,3 +21,5 @@ jobs:
           node-version: 22
       - name: Validate inline JavaScript
         run: node .github/scripts/check-inline-js.mjs
+      - name: Validate local page references
+        run: node .github/scripts/check-local-links.mjs
