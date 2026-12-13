@@ -1018,3 +1018,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Tombol harus memiliki label teks yang jelas, area sentuh memadai, status fokus/disabled yang aksesibel, dan dapat digunakan pada layar ponsel.
 - Jika subtopik telah selesai, tampilkan status selesai secara jelas; tindakan dapat berubah menjadi **Selesai** atau bentuk status nonaktif yang tidak memberi kesan bahwa penyimpanan baru sedang dilakukan.
 - Keputusan ini menetapkan pedoman interaksi; integrasi backend, penanganan kegagalan, dan pengujian aktual belum terkonfirmasi.
+
+
+## Setelah Subtopik Selesai — Konfirmasi dan Tombol Lanjut (Pilihan A)
+- Setelah peserta menekan **Tandai Selesai** dan backend mengonfirmasi penyimpanan, tetap tampilkan peserta pada subtopik yang sama.
+- Tampilkan konfirmasi yang jelas, misalnya **Subtopik berhasil diselesaikan**, disertai status selesai yang diperbarui.
+- Sediakan tombol **Lanjut ke Subtopik Berikutnya** sebagai tindakan eksplisit; jangan otomatis berpindah halaman setelah penyimpanan berhasil.
+- Jika subtopik tersebut merupakan subtopik terakhir dalam modul, ganti tindakan lanjut dengan aksi yang sesuai, misalnya **Lihat Ringkasan Modul** atau **Kembali ke Daftar Modul**. Jangan menampilkan tombol menuju subtopik yang tidak ada.
+- Jika penyimpanan gagal, jangan tampilkan konfirmasi berhasil atau tombol lanjut seolah-olah progres sudah tersimpan. Tampilkan pesan kegagalan dan opsi mencoba kembali.
+- Perpindahan ke subtopik berikutnya harus mempertahankan konteks modul dan posisi navigasi; jangan menghapus progres yang telah tercatat.
+- Konfirmasi dan tombol harus mudah dibaca serta dioperasikan pada perangkat seluler, dengan status aksesibel dan tanpa mengandalkan warna saja.
+- Keputusan ini menetapkan pedoman interaksi; implementasi backend, navigasi, dan pengujian aktual belum terkonfirmasi.
