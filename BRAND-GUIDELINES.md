@@ -630,3 +630,16 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Aplikasi tetap mencatat progres belajar dan hasil latihan/simulasi yang benar-benar terjadi, lalu menampilkannya sebagai riwayat dan statistik deskriptif.
 - Jangan mengubah statistik aktivitas menjadi penilaian disiplin atau kepatuhan terhadap target yang tidak pernah ditetapkan peserta.
 - Pilihan ini tidak menghapus fitur progres modul, riwayat latihan, atau rekomendasi belajar berbasis data yang telah disepakati.
+
+
+## Riwayat Aktivitas Belajar — Timeline (Pilihan A)
+- Tampilkan riwayat aktivitas peserta dalam urutan kronologis terbaru ke terlama menggunakan format timeline.
+- Setiap entri menampilkan tanggal/waktu jika tersedia, jenis aktivitas, kategori atau nama modul/simulasi, serta hasil atau status yang relevan.
+- Contoh jenis aktivitas: membuka/menyelesaikan modul, latihan mandiri, dan simulasi tes. Jangan mencatat aktivitas yang tidak benar-benar terjadi atau menyatakan modul selesai tanpa catatan penyelesaian yang tersimpan.
+- Untuk latihan dan simulasi, tampilkan jumlah soal atau nilai hanya jika data tersebut tersedia dan tersimpan. Untuk materi, tampilkan status progres yang berasal dari rekaman progres.
+- Kelompokkan entri berdasarkan hari/tanggal bila membantu pemindaian; gunakan zona waktu yang konsisten dan hindari tanggal buatan jika timestamp tidak tersedia.
+- Riwayat hanya memuat aktivitas milik akun peserta yang sedang masuk. Terapkan otorisasi backend agar peserta tidak dapat membaca riwayat pengguna lain.
+- Sediakan empty state yang menjelaskan bahwa riwayat akan muncul setelah peserta mulai belajar; bedakan dari kondisi gagal memuat.
+- Tampilan harus responsif dan mudah dipindai pada ponsel; jangan memerlukan target harian/mingguan karena fitur target pribadi tidak digunakan.
+- Data contoh pada mockup hanya ilustrasi, bukan aktivitas aktual.
+- Pedoman ini perlu diimplementasikan dan diuji terhadap data akun yang berbeda; dokumentasi bukan bukti implementasi.
