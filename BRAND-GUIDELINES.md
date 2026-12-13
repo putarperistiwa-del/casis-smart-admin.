@@ -880,3 +880,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Terapkan mobile-first, grid kategori yang konsisten, area sentuh memadai, dan urutan konten yang tetap logis pada tablet/desktop.
 - Data profil dan pengumuman harus berasal dari sumber backend yang berwenang. Jangan menampilkan data contoh seolah-olah data peserta atau pengumuman nyata.
 - Keputusan ini menetapkan hierarki dan susunan beranda; implementasi komponen, integrasi data, dan pengujian responsif harus diverifikasi terpisah.
+
+## Kartu Kategori Tes Beranda — Ilustrasi Besar (Pilihan A)
+- Setiap kategori utama ditampilkan sebagai kartu ilustratif dengan ilustrasi Flat Modern yang menonjol pada bagian atas kartu.
+- Empat kartu: **Tes Akademik, Tes Psikologi, Tes Jasmani, dan Tes Kesehatan**. Gunakan aset ilustrasi kategori yang telah ditetapkan; jangan mengganti dengan emoji atau ilustrasi dari gaya berbeda.
+- Di bawah ilustrasi, tampilkan nama kategori, deskripsi singkat yang menjelaskan cakupan persiapan, dan tindakan yang jelas untuk membuka kategori tersebut.
+- Gunakan latar navy, ilustrasi dengan palet navy–gold–putih, serta teks berkontras tinggi. Jaga komposisi dan proporsi ilustrasi tetap konsisten di seluruh kartu.
+- Pertahankan susunan grid 2 × 2 pada ponsel dan dua kolom pada layar lebih lebar selama ruang mencukupi. Kartu harus memiliki tinggi, padding, radius, dan jarak yang konsisten.
+- Seluruh kartu harus dapat dikenali dan diakses tanpa scroll horizontal. Pada layar kecil, sesuaikan skala ilustrasi dan padding tanpa mengecilkan teks secara berlebihan.
+- Jangan tampilkan progres, skor, atau statistik pada kartu kategori; informasi performa berada di halaman Statistik.
+- Kartu harus memiliki area sentuh yang memadai, label aksesibel, serta status fokus/aktif yang jelas. Seluruh kartu membuka kategori yang benar dan tidak sekadar menjadi elemen dekoratif.
+- Keputusan ini menetapkan desain visual kartu; implementasi dan pengujian responsif/aksesibilitas harus diverifikasi terpisah.
