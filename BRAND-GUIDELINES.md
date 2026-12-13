@@ -643,3 +643,16 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Tampilan harus responsif dan mudah dipindai pada ponsel; jangan memerlukan target harian/mingguan karena fitur target pribadi tidak digunakan.
 - Data contoh pada mockup hanya ilustrasi, bukan aktivitas aktual.
 - Pedoman ini perlu diimplementasikan dan diuji terhadap data akun yang berbeda; dokumentasi bukan bukti implementasi.
+
+
+## Filter Riwayat Aktivitas — Jenis dan Periode (Pilihan A)
+- Sediakan filter jenis aktivitas: **Semua**, **Materi**, **Latihan**, dan **Simulasi**.
+- Sediakan filter rentang tanggal agar peserta dapat membatasi riwayat ke periode tertentu.
+- Kedua filter dapat digunakan bersamaan; hasil harus memenuhi seluruh filter aktif.
+- Tampilkan filter aktif secara jelas dan sediakan tindakan untuk menghapus/reset filter.
+- Urutan hasil tetap terbaru ke terlama setelah filter diterapkan.
+- Filter tanggal menggunakan timestamp aktivitas yang tersimpan dan zona waktu yang konsisten. Jangan mengarang tanggal ketika data waktu tidak tersedia.
+- Jika tidak ada aktivitas yang cocok, tampilkan empty state hasil filter dengan tindakan reset; bedakan dari akun yang memang belum memiliki riwayat dan dari kegagalan memuat data.
+- Filter hanya bekerja pada riwayat milik akun yang sedang masuk; otorisasi tetap ditegakkan di backend, bukan hanya melalui penyaringan tampilan.
+- Antarmuka filter harus mudah digunakan pada layar ponsel dan tidak menutupi daftar secara permanen.
+- Pedoman ini perlu diimplementasikan dan diuji dengan kombinasi filter, periode kosong, serta akun berbeda; dokumentasi bukan bukti implementasi.
