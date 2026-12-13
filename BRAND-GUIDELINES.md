@@ -955,3 +955,17 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jika data progres gagal dimuat, tampilkan keadaan tidak tersedia/gagal dimuat; jangan mengasumsikan status **Belum dimulai**.
 - Pertahankan ukuran ikon, jarak, alignment, dan tipografi yang konsisten pada seluruh kartu modul serta pastikan keterbacaan di layar ponsel.
 - Keputusan ini menetapkan pedoman tampilan; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Tombol Tindakan Kartu Modul — Tombol Teks Penuh (Pilihan A)
+- Setiap kartu modul menampilkan tombol tindakan yang jelas dan terlihat, bukan hanya menjadikan seluruh kartu sebagai area klik dengan ikon petunjuk.
+- Label tombol mengikuti status progres yang tersimpan:
+  - **Mulai** atau **Mulai Belajar** untuk modul yang belum dimulai.
+  - **Lanjutkan** untuk modul yang sedang dipelajari; tindakan membuka posisi terakhir yang berhasil disimpan.
+  - **Buka Kembali** untuk modul yang telah selesai.
+- Letakkan tombol secara konsisten pada bagian bawah kartu atau area tindakan yang mudah ditemukan, dengan ukuran sentuh memadai pada ponsel.
+- Gunakan gaya tombol yang konsisten dengan sistem navy–gold, hierarki visual jelas, kontras memadai, serta status hover/focus/disabled yang aksesibel.
+- Jangan menampilkan tombol **Lanjutkan** jika posisi terakhir tidak tersedia; gunakan tindakan yang sesuai dengan data aktual.
+- Aksi hanya dinyatakan berhasil setelah navigasi/kondisi backend yang diperlukan terkonfirmasi. Cegah klik ganda yang dapat memicu permintaan berulang.
+- Pertahankan perbedaan antara tombol tindakan dan area informasi kartu; jangan membuat elemen dekoratif tampak seperti tombol.
+- Keputusan ini menetapkan pedoman desain dan perilaku tombol; implementasi dan pengujian aktual belum terkonfirmasi.
