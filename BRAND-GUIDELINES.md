@@ -781,3 +781,13 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jangan mengirim kata sandi melalui email, URL, analitik, atau log. Jangan membuat mekanisme penyimpanan kata sandi sendiri; gunakan penyedia autentikasi yang aman.
 - Uji kedua alur pada perangkat seluler dan web: kata sandi saat ini benar/salah, konfirmasi tidak cocok, email tidak terdaftar, permintaan berulang, email terlambat/gagal, tautan kedaluwarsa/digunakan ulang, perubahan berhasil, dan sesi setelah perubahan.
 - Keputusan ini adalah standar pengalaman dan keamanan produk. Dokumentasi ini **bukan bukti** bahwa kedua alur telah diimplementasikan, terhubung ke Supabase, atau lulus pengujian end-to-end.
+
+## Kebijakan Panjang Kata Sandi — Minimum 8 Karakter (Pilihan A)
+- Kata sandi akun peserta dan administrator harus memiliki panjang minimum **8 karakter**.
+- Terima kata sandi yang lebih panjang; jangan menetapkan batas maksimum yang terlalu rendah. Tetapkan batas maksimum teknis yang wajar dan konsisten dengan penyedia autentikasi.
+- Jangan mewajibkan aturan komposisi yang tidak perlu seperti harus mengandung huruf besar, huruf kecil, angka, dan simbol sekaligus. Utamakan pemeriksaan kata sandi yang umum, mudah ditebak, atau diketahui pernah bocor jika mekanisme pemeriksaan tersedia.
+- Jangan memotong, mengubah, atau menormalisasi kata sandi secara diam-diam. Pastikan kolom kata sandi dan konfirmasi diproses secara konsisten.
+- Berikan indikator dan pesan validasi yang jelas sebelum pengiriman; jangan menampilkan kata sandi dalam log, analitik, URL, atau pesan kesalahan.
+- Gunakan penyedia autentikasi untuk penyimpanan dan verifikasi kata sandi; jangan menyimpan kata sandi dalam teks biasa atau membuat skema hashing sendiri.
+- Minimum 8 karakter adalah keputusan kebijakan produk tahap awal, bukan jaminan bahwa kata sandi otomatis kuat. Dorong penggunaan kata sandi unik dan pertimbangkan peningkatan minimum atau kontrol tambahan sebelum produksi berdasarkan penilaian risiko.
+- Standar ini belum membuktikan validasi panjang kata sandi telah diterapkan pada seluruh alur pendaftaran, penggantian, dan pemulihan; implementasi serta pengujian harus diverifikasi terpisah.
