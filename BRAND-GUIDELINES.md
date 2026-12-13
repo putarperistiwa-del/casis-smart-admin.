@@ -480,3 +480,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jika daftar halaman sangat panjang, pastikan panel tetap mudah dipindai dan posisi halaman aktif terlihat. Jangan tampilkan halaman draf atau konten yang tidak dapat diakses peserta.
 - Jika struktur daftar isi gagal dimuat, tampilkan pesan kegagalan dan tindakan coba lagi; jangan menampilkan daftar kosong seolah-olah modul tidak memiliki halaman.
 - Dropdown dipilih untuk menjaga ruang baca tetap luas dan memberi akses cepat ke navigasi. Karena daftar panjang kurang nyaman dipindai dalam dropdown, gunakan judul singkat, penanda halaman aktif, dan area panel yang dapat digulir.
+
+
+## Standar halaman pengantar Kuis Modul
+- Pilihan: **B — Halaman pengantar ringkas**.
+- Setelah peserta memilih **Lanjut ke Kuis** dari halaman terakhir modul, tampilkan halaman pengantar khusus sebelum sesi kuis dimulai.
+- Informasi utama yang wajib terlihat: judul kuis, jumlah soal, durasi (jika diberlakukan), dan tombol **Mulai Kuis**.
+- Tampilkan aturan tambahan hanya jika relevan dan telah dikonfigurasi, misalnya batas percobaan, navigasi soal, cara penilaian, atau waktu pengerjaan.
+- Kebijakan umpan balik (setelah setiap jawaban atau setelah seluruh kuis) harus diinformasikan sebelum kuis dimulai, mengikuti konfigurasi admin yang berlaku.
+- Jangan menampilkan durasi atau aturan yang tidak ditetapkan. Jika kuis tidak dibatasi waktu, nyatakan bahwa tidak ada batas waktu; jika jumlah soal belum dapat dimuat, jangan mengarang angka dan jangan mengizinkan sesi dimulai dengan konfigurasi tidak lengkap.
+- Tombol **Mulai Kuis** memulai sesi hanya setelah konfigurasi kuis dan akses peserta berhasil divalidasi. Hindari memulai timer sebelum peserta menekan tombol tersebut.
+- Halaman harus ringkas, mudah dipindai, responsif pada ponsel, dan konsisten dengan identitas navy–gold serta tipografi Poppins.
+- Sediakan cara kembali ke materi tanpa memulai kuis. Kembali ke materi tidak boleh mengubah status penyelesaian modul atau menghapus progres yang telah tersimpan.
