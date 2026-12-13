@@ -831,3 +831,16 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Catat bukti permintaan dan hasil proses secara minimal untuk audit, dengan pembatasan akses dan retensi yang sesuai. Jangan menyimpan kata sandi, token, atau data pribadi berlebihan dalam log.
 - Uji autentikasi ulang, konfirmasi, pembatalan sebelum konfirmasi akhir, pencabutan sesi, penghapusan relasi dan objek Storage, pengecualian retensi, kegagalan sebagian, percobaan ulang, serta pencegahan akses setelah penghapusan.
 - Pilihan ini menetapkan penghapusan tanpa masa tunggu pembatalan, bukan janji bahwa semua data fisik hilang seketika. Implementasi backend, prosedur retensi, dan pengujian end-to-end harus diverifikasi sebelum fitur dinyatakan aktif.
+
+
+## Konektivitas Aplikasi — Wajib Online (Pilihan A)
+- BINTARA SMART memerlukan koneksi internet aktif untuk menggunakan seluruh fitur peserta dan administrator. Tidak ada mode offline untuk materi, latihan, simulasi, atau pengelolaan akun.
+- Materi dan paket latihan dimuat dari layanan/backend saat dibutuhkan; jawaban, progres, hasil latihan, dan hasil simulasi harus dikirim serta dikonfirmasi oleh backend.
+- Jangan menampilkan jawaban, progres, atau hasil sebagai telah tersimpan sebelum server mengonfirmasi penyimpanan. Berikan indikator proses dan pesan kegagalan yang jelas.
+- Jika koneksi terputus, hentikan tindakan yang membutuhkan server dan tampilkan pesan bahwa koneksi diperlukan beserta opsi mencoba kembali. Jangan membuat data lokal seolah-olah telah tersinkron.
+- Pada sesi latihan atau simulasi, tangani putus koneksi secara eksplisit. Pertahankan jawaban di memori sesi selama halaman masih tersedia bila aman, beri tahu peserta bahwa perubahan belum tersimpan, dan jangan mengklaim sesi dapat dipulihkan setelah aplikasi ditutup atau perangkat kehilangan data.
+- Untuk simulasi, jelaskan sebelum mulai bahwa koneksi stabil diperlukan. Jangan menilai atau menyatakan sesi selesai berdasarkan jawaban yang belum diterima backend. Aturan pemulihan sesi setelah gangguan harus ditentukan dan diuji sebelum fitur dirilis.
+- Cache browser/service worker hanya boleh digunakan untuk aset antarmuka statis yang aman bila diperlukan; cache bukan mode offline dan tidak boleh menyimpan data pribadi atau hasil peserta tanpa kontrol keamanan yang sesuai.
+- Tampilkan status koneksi dan sediakan tindakan coba lagi tanpa menghapus data yang masih tersedia pada sesi aktif. Tangani timeout, server tidak tersedia, koneksi lambat, dan pengiriman ulang agar tidak membuat jawaban atau transaksi duplikat.
+- Uji aplikasi pada koneksi stabil, lambat, terputus, berpindah jaringan, timeout, dan server gagal; verifikasi bahwa jawaban/progres hanya dinyatakan tersimpan setelah konfirmasi backend.
+- Keputusan ini menetapkan kebutuhan konektivitas produk. Implementasi, perilaku cache/service worker, ketahanan sesi, dan pengujian jaringan belum dianggap selesai sampai diverifikasi pada web dan perangkat Android.
