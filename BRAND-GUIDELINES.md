@@ -728,3 +728,18 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Akun administrator harus menggunakan kebijakan sesi lebih ketat daripada peserta, termasuk batas tidak aktif dan masa hidup absolut yang lebih pendek sesuai risiko hak akses.
 - Uji kedaluwarsa karena tidak aktif, masa hidup absolut, logout, refresh token, pencabutan sesi, perpindahan perangkat, dan kondisi jaringan. Pastikan sesi yang kedaluwarsa tidak tetap dapat mengakses data melalui API.
 - Keputusan ini adalah standar produk. Nilai konfigurasi aktual pada penyedia autentikasi, perilaku token, dan penegakan backend harus diverifikasi serta diuji terpisah.
+
+
+
+## Batas Perangkat Login Peserta — Maksimal 2 Perangkat Aktif (Pilihan B)
+- Satu akun peserta dapat memiliki maksimal **dua perangkat/sesi aktif** pada waktu yang sama.
+- Jika peserta mencoba login pada perangkat ketiga, aplikasi harus meminta peserta memilih sesi lama yang akan diakhiri sebelum sesi baru diaktifkan.
+- Jangan mengakhiri sesi lama secara otomatis tanpa pemberitahuan atau pilihan peserta, kecuali ada kebijakan keamanan darurat yang dijelaskan secara terpisah.
+- Sediakan daftar sesi/perangkat aktif yang informatif, misalnya jenis perangkat/browser, waktu login terakhir, dan aktivitas terakhir jika tersedia secara andal. Jangan mengklaim identitas perangkat secara pasti bila hanya perkiraan teknis.
+- Peserta harus dapat mengakhiri sesi lain yang tidak dikenali atau tidak lagi digunakan. Logout dari satu perangkat tidak boleh mengakhiri sesi lain kecuali peserta memilih tindakan **Keluar dari semua perangkat**.
+- Terapkan batas perangkat dan pencabutan sesi di backend. Jangan hanya menghitung perangkat melalui penyimpanan lokal atau antarmuka karena hal itu mudah dilewati.
+- Gunakan identitas sesi/perangkat yang aman dan hindari fingerprinting invasif. Jelaskan data teknis yang dicatat, tujuan, serta masa retensinya dalam kebijakan privasi.
+- Tangani login bersamaan, refresh token, perangkat yang kehilangan koneksi, dan kegagalan pencabutan secara konsisten. Jangan mengaktifkan sesi baru sebelum batas dua sesi ditegakkan.
+- Akun administrator tidak mengikuti batas peserta secara otomatis; gunakan kebijakan terpisah yang lebih ketat berdasarkan risiko dan kebutuhan operasional.
+- Uji skenario login perangkat pertama, kedua, dan ketiga; pemilihan sesi untuk diakhiri; logout satu perangkat; logout semua perangkat; serta upaya memakai token sesi yang telah dicabut.
+- Standar ini belum membuktikan fitur pengelolaan perangkat telah diimplementasikan atau diuji. Penegakan backend dan integrasi penyedia autentikasi harus diverifikasi terpisah.
