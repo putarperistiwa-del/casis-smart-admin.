@@ -993,3 +993,17 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jangan menganggap subtopik selesai hanya karena dibuka atau ditutup. Penyelesaian tetap mengikuti tindakan eksplisit dan konfirmasi penyimpanan backend.
 - Pada perangkat seluler, pastikan judul subtopik tetap mudah dipindai, area sentuh memadai, dan perubahan tinggi konten tidak menyebabkan kontrol tertutup sulit ditemukan.
 - Keputusan ini menetapkan perilaku accordion; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Status Progres Subtopik — Tiga Tingkat dengan Ikon (Pilihan C)
+- Setiap subtopik menampilkan satu dari tiga status yang berbeda:
+  - **Belum dipelajari** — ikon lingkaran kosong.
+  - **Sedang dipelajari** — ikon lingkaran sebagian/progres.
+  - **Selesai** — ikon centang.
+- Setiap ikon harus disertai label teks yang jelas; jangan mengandalkan warna atau bentuk ikon saja.
+- Status **Belum dipelajari** digunakan hanya jika data progres berhasil dimuat dan memang belum ada aktivitas tercatat. Kegagalan memuat data harus ditampilkan sebagai kondisi gagal/tidak tersedia, bukan dianggap belum dipelajari.
+- Status **Sedang dipelajari** ditetapkan berdasarkan aktivitas/progres yang benar-benar tersimpan sesuai aturan progres subtopik; membuka accordion saja tidak cukup.
+- Status **Selesai** hanya diberikan setelah peserta melakukan tindakan penyelesaian yang ditetapkan dan backend mengonfirmasi penyimpanannya.
+- Gunakan ikon, label, ukuran, jarak, dan alignment yang konsisten pada seluruh daftar subtopik. Pastikan kontras dan keterbacaan pada layar ponsel serta dukungan aksesibilitas.
+- Perubahan status harus mengikuti data backend yang terotorisasi untuk peserta yang sedang login; jangan menampilkan progres peserta lain.
+- Keputusan ini menetapkan pedoman tampilan status; definisi teknis ambang progres, implementasi backend, dan pengujian aktual belum terkonfirmasi.
