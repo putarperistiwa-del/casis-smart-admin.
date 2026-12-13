@@ -668,3 +668,12 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Ekspor hanya boleh mengambil data milik akun yang terautentikasi. Validasi otorisasi di backend; jangan mengandalkan penyaringan di antarmuka.
 - Sediakan penanganan jika pembuatan atau unduhan PDF gagal. Jangan menyatakan laporan berhasil dibuat sebelum proses selesai.
 - Dokumentasi standar ini bukan bukti fitur ekspor telah diimplementasikan atau diuji. Implementasi perlu diuji pada perangkat seluler, termasuk kelengkapan data, pemformatan, dan pembatasan akses antar akun.
+
+
+## Distribusi Laporan PDF — Unduh Saja (Pilihan A)
+- Peserta hanya diberi tindakan **Unduh PDF** untuk menyimpan laporan ke perangkat.
+- Jangan menyediakan tombol **Bagikan**, tautan publik, atau pengiriman otomatis ke aplikasi/pihak lain dari halaman laporan.
+- Setelah unduhan berhasil, berikan konfirmasi yang jelas. Jika pembuatan atau unduhan gagal, tampilkan pesan kegagalan dan cara mencoba kembali; jangan mengklaim file telah tersimpan.
+- File laporan harus dihasilkan dari data milik akun peserta yang terautentikasi. Hindari penyimpanan salinan laporan pada lokasi publik atau URL yang dapat diakses tanpa otorisasi.
+- Peserta tetap dapat membagikan file secara manual melalui fitur perangkat setelah file tersimpan; aplikasi tidak memulai atau mengendalikan distribusi tersebut.
+- Standar ini mengatur rancangan fitur, bukan bukti bahwa fungsi unduh telah diimplementasikan atau diuji.
