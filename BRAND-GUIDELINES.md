@@ -982,3 +982,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Daftar subtopik hanya menampilkan konten yang telah diterbitkan dan tersedia bagi peserta. Tangani konten kosong, gagal dimuat, atau tidak lagi tersedia secara jelas.
 - Accordion adalah pola navigasi/penyajian konten, bukan pengganti standar tombol **Tandai Selesai**, progres halaman, bookmark, atau kuis akhir modul yang telah ditetapkan.
 - Keputusan ini menetapkan pedoman desain; implementasi accordion, penyimpanan posisi, integrasi progres, dan pengujian responsif/aksesibilitas belum terkonfirmasi.
+
+
+## Perilaku Accordion Subtopik — Satu Bagian Terbuka (Pilihan A)
+- Dalam satu halaman detail modul, hanya **satu subtopik** yang boleh terbuka pada satu waktu.
+- Ketika peserta membuka subtopik lain, subtopik yang sebelumnya terbuka otomatis ditutup dan isi subtopik baru ditampilkan.
+- Jika peserta menekan kembali subtopik yang sedang terbuka, bagian tersebut dapat ditutup sehingga daftar subtopik kembali ringkas.
+- Status terbuka/tertutup harus terlihat jelas melalui indikator visual dan atribut aksesibilitas yang sesuai; kontrol dapat dioperasikan dengan sentuhan maupun keyboard.
+- Perpindahan antar-subtopik tidak boleh menghapus jawaban kuis, progres, bookmark, atau posisi belajar yang telah berhasil disimpan.
+- Jangan menganggap subtopik selesai hanya karena dibuka atau ditutup. Penyelesaian tetap mengikuti tindakan eksplisit dan konfirmasi penyimpanan backend.
+- Pada perangkat seluler, pastikan judul subtopik tetap mudah dipindai, area sentuh memadai, dan perubahan tinggi konten tidak menyebabkan kontrol tertutup sulit ditemukan.
+- Keputusan ini menetapkan perilaku accordion; implementasi dan pengujian aktual belum terkonfirmasi.
