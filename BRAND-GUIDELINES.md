@@ -158,3 +158,13 @@
 - Panel menampilkan status aktif, sudah dijawab, dan belum dijawab dengan ikon/label atau penanda nonwarna.
 - Pada layar ponsel, grid harus responsif, mudah disentuh, dan tidak menutupi kontrol penting.
 - Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Bentuk Tombol Nomor Soal — Kotak Sudut Membulat (Pilihan A)
+- Gunakan tombol nomor berbentuk kotak dengan sudut sedikit membulat pada grid navigasi soal.
+- Ukuran tombol konsisten dan memiliki area sentuh memadai pada ponsel.
+- Nomor ditampilkan jelas dan terpusat.
+- Status aktif, sudah dijawab, dan belum dijawab harus dibedakan dengan kombinasi bentuk/ikon/label/warna; jangan mengandalkan warna saja.
+- Status aktif tetap terlihat jelas ketika nomor juga sudah dijawab; prioritaskan indikator fokus/aktif yang tidak menghapus informasi status jawaban.
+- Gunakan gaya visual konsisten dengan sistem desain navy–gold BINTARA SMART.
+- Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
