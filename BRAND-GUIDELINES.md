@@ -8,3 +8,14 @@
 - Jika ada percobaan gagal, belum selesai, atau belum dinilai, jangan masukkan ke perhitungan nilai terbaik/terakhir. Urutan terbaru mengikuti waktu percobaan yang tersimpan secara andal.
 - Nilai terbaik dan terakhir hanya merangkum kuis yang sama; jangan mencampur skor dari kuis, kategori, atau skala penilaian yang berbeda.
 - Keputusan ini menetapkan pedoman UI dan definisi metrik; implementasi query, perhitungan, dan pengujian aktual belum terkonfirmasi.
+
+
+## Pengelompokan Riwayat Kuis — Berdasarkan Kategori (Pilihan A)
+- Kelompokkan riwayat percobaan kuis berdasarkan kategori: **Akademik, Psikologi, Jasmani, dan Kesehatan**.
+- Setiap kelompok menampilkan kartu percobaan dari kuis dalam kategori tersebut; urutkan percobaan terbaru lebih dahulu di dalam kelompok.
+- Kartu percobaan tetap memuat tanggal/waktu, urutan percobaan, skor, jumlah benar/salah, dan aksi **Lihat Hasil** jika hasil tersedia.
+- Pertahankan ringkasan **Nilai Terbaik** dan **Nilai Terakhir** pada konteks kuis yang sama; jangan mencampur nilai antar-kuis atau antar-kategori.
+- Kategori tanpa riwayat menampilkan keadaan kosong yang informatif, bukan daftar palsu atau skor nol.
+- Pada layar ponsel, kelompok kategori harus mudah dipindai dan tidak memerlukan tabel horizontal.
+- Data riwayat dan hasil hanya boleh berasal dari percobaan yang tersimpan; pisahkan keadaan kosong, gagal memuat, dan gagal menyimpan.
+- Keputusan ini menetapkan pedoman UI dan perilaku yang diharapkan; implementasi backend, query, dan pengujian aktual belum terkonfirmasi.
