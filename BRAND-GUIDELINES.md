@@ -590,3 +590,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jika belum ada riwayat, tampilkan empty state yang menjelaskan bahwa grafik akan muncul setelah peserta menyelesaikan simulasi pertama; jangan membuat data contoh seolah-olah data nyata.
 - Grafik harus memiliki label dan informasi yang dapat dipahami tanpa mengandalkan warna saja, serta responsif pada layar kecil.
 - Pedoman ini perlu diterapkan dan diuji dengan data peserta yang sebenarnya; dokumentasi bukan bukti implementasi.
+
+
+## Perbandingan Performa Antar Kategori — Grafik Batang Horizontal (Pilihan A)
+- Tampilkan performa Akademik, Psikologi, Jasmani, dan Kesehatan menggunakan grafik batang horizontal pada halaman Statistik.
+- Setiap kategori memiliki label yang jelas, nilai numerik, dan panjang batang yang merepresentasikan nilai pada skala yang sama.
+- Gunakan skala konsisten (misalnya 0–100) hanya jika kategori tersebut memang dinilai dengan skala yang sebanding. Jangan membandingkan metrik berbeda seolah-olah setara.
+- Nilai dihitung dari hasil latihan/simulasi yang relevan dan telah tersimpan. Beri konteks periode atau sumber penilaian jika tersedia.
+- Jika kategori belum memiliki data, tampilkan status **Belum ada data**; jangan tampilkan nol yang dapat disalahartikan sebagai nilai peserta.
+- Jangan menggabungkan data latihan mandiri dan simulasi tes tanpa penjelasan. Sediakan definisi ringkas tentang cara nilai kategori dihitung.
+- Grafik harus tetap terbaca di layar ponsel, menampilkan angka dan label (bukan warna saja), serta tidak menyiratkan ambang kelulusan resmi.
+- Angka pada contoh desain hanya ilustrasi, bukan data peserta.
+- Pedoman ini perlu diimplementasikan dan diuji dengan data aktual; dokumentasi bukan bukti implementasi.
