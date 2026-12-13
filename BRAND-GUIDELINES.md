@@ -1,10 +1,9 @@
-## Ringkasan Modul Selesai — Ringkasan dan Rekomendasi Berikutnya (Pilihan C)
-- Setelah seluruh subtopik dalam modul selesai dan status penyelesaian berhasil dikonfirmasi backend, tampilkan halaman/ringkasan penyelesaian modul.
-- Ringkasan menampilkan judul modul, status **Selesai**, progres **100%** hanya jika seluruh subtopik wajib benar-benar tercatat selesai, serta daftar/ringkasan subtopik dan statusnya.
-- Sertakan rekomendasi modul berikutnya berdasarkan urutan kurikulum atau relasi prasyarat yang ditetapkan admin. Rekomendasi harus merujuk hanya pada modul yang telah diterbitkan dan tersedia bagi jalur peserta.
-- Tampilkan alasan rekomendasi secara singkat, misalnya modul berikutnya dalam urutan materi atau modul yang menjadi prasyarat lanjutan. Jangan menyebut rekomendasi sebagai kewajiban kecuali kurikulum memang menetapkannya.
-- Sediakan tindakan **Mulai Modul Berikutnya** dan akses **Kembali ke Daftar Modul**. Jangan otomatis membuka modul berikutnya; peserta tetap memilih untuk melanjutkan.
-- Jika tidak ada modul berikutnya yang tersedia, jangan membuat rekomendasi fiktif. Tampilkan penyelesaian modul dan tindakan kembali ke daftar materi atau kategori.
-- Jika data progres belum lengkap, gagal dimuat, atau belum dikonfirmasi backend, jangan menampilkan status selesai/100% maupun rekomendasi yang bergantung pada data tersebut. Bedakan keadaan kosong dari kegagalan pemuatan.
-- Ringkasan harus responsif, mudah dibaca di ponsel, konsisten dengan palet navy–gold dan tipografi Poppins, serta tidak memakai klaim kelulusan atau prediksi hasil seleksi.
-- Keputusan ini menetapkan pedoman desain dan alur; implementasi, aturan rekomendasi, integrasi backend, dan pengujian aktual belum terkonfirmasi.
+## Tindakan pada Ringkasan Modul Selesai — Kuis dan Modul Berikutnya Sejajar (Pilihan C)
+- Pada ringkasan modul selesai, tampilkan dua tindakan yang setara dan jelas: **Kerjakan Kuis** dan **Mulai Modul Berikutnya**.
+- Jangan membuat salah satu tindakan tampak wajib atau menghalangi tindakan lainnya. Kuis akhir modul tetap opsional dan bukan syarat membuka modul berikutnya, kecuali kebijakan kurikulum yang eksplisit kelak menetapkan prasyarat.
+- Tampilkan informasi kuis yang benar-benar dikonfigurasi, seperti jumlah soal, durasi, dan aturan umpan balik; jangan mengarang rincian yang belum tersedia.
+- **Kerjakan Kuis** membuka kuis untuk modul yang baru diselesaikan. **Mulai Modul Berikutnya** membuka modul berikutnya yang telah diterbitkan dan tersedia bagi jalur peserta.
+- Jika kuis tidak tersedia, jangan tampilkan tombol aktif atau kuis fiktif; jika modul berikutnya tidak tersedia, tampilkan hanya tindakan yang valid dan akses kembali ke daftar modul.
+- Kedua tindakan harus memiliki bobot visual seimbang, label teks penuh, area sentuh memadai, dan tata letak responsif. Jangan mengandalkan warna atau ikon saja.
+- Menyelesaikan kuis tidak boleh mengubah status penyelesaian materi secara keliru; hasil kuis dicatat terpisah dari progres modul. Pembukaan modul berikutnya juga tidak boleh menghapus hasil atau progres sebelumnya.
+- Keputusan ini menetapkan pedoman tampilan dan alur; implementasi, konfigurasi kuis, navigasi, dan pengujian aktual belum terkonfirmasi.
