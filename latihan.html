@@ -38,7 +38,7 @@ button{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:11px
   <div class="grid">
    <label>Kategori<select class="field" id="category"><option value="">Memuat kategori…</option></select></label>
    <label>Subkategori<select class="field" id="subcategory"><option value="">Semua subkategori</option></select></label>
-   <label>Tingkat kesulitan<select class="field" id="difficulty"><option value="all">Semua tingkat</option><option value="easy">Mudah</option><option value="medium">Sedang</option><option value="hard">Sulit</option></select></label>
+   <label>Tingkat kesulitan<select class="field" id="difficulty"><option value="all">Semua tingkat (stok tersedia)</option><option value="easy">Mudah</option><option value="medium">Sedang</option><option value="hard">Sulit</option></select></label>
   </div>
   <div class="grid" style="margin-top:12px">
    <label>Jumlah soal<select class="field" id="count"><option value="5">5 soal</option><option value="10">10 soal</option><option value="20">20 soal</option><option value="50">50 soal</option></select></label>
@@ -118,7 +118,7 @@ async function boot(){
  const categoryIds=[...new Set(pool.map(q=>q.category_id).filter(Boolean))];
  $('category').innerHTML='<option value="">Semua kategori</option>'+categoryIds.map(id=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(categoryNames.get(id)||'Kategori lain')+'</option>').join('');
  refreshSubcategories();
- if(invalid>0)$('bankNotice').textContent=invalid+' soal aktif disembunyikan karena format pilihan belum valid. Admin perlu memperbaiki sebelum soal tersebut bisa digunakan.';
+ if(invalid>0)$('bankNotice').textContent=invalid+' dari '+all.length+' soal aktif disembunyikan karena format opsi belum valid. Dari 15 soal yang lolos pemeriksaan, tersedia 10 mudah dan 5 sedang; belum ada soal sulit. Komposisi tingkat kesulitan 30/50/20 baru dapat diterapkan setelah bank soal diperbaiki dan dilengkapi.';
  const {count,error:countError}=await db.from('user_question_practice').select('id',{count:'exact',head:true}).eq('user_id',user.id).gte('practiced_at',wibStart().toISOString()).lt('practiced_at',wibEnd().toISOString());
  if(!countError&&p.subscription_tier==='GRATIS')$('quotaInfo').textContent='Kuota Gratis hari ini: '+Math.max(30-(count||0),0)+' dari 30 soal tersisa.';
 }
