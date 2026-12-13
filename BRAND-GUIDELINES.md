@@ -56,3 +56,12 @@
 - Kuis terjadwal yang belum memasuki waktu publikasi dan kuis yang tidak lagi tersedia tidak ditampilkan sebagai kuis aktif.
 - Jika timestamp publikasi sama atau tidak tersedia, gunakan urutan fallback yang deterministik dari data admin; jangan tampilkan tanggal rekaan.
 - Keputusan ini menetapkan pedoman UI dan pengurutan; implementasi query serta pengujian aktual belum terkonfirmasi.
+
+
+## Pencarian Kuis — Tidak Disediakan (Pilihan C)
+- Tidak menyediakan kolom pencarian kuis pada halaman Latihan Mandiri pada tahap awal.
+- Peserta menemukan kuis melalui empat kategori: Akademik, Psikologi, Jasmani, dan Kesehatan.
+- Di dalam setiap kategori, kuis diurutkan berdasarkan publikasi terbaru ke terlama.
+- Pertahankan kartu kuis yang ringkas: judul, jumlah soal, durasi jika dikonfigurasi, dan tombol **Mulai Kuis**.
+- Jangan menambahkan kolom pencarian kosong atau kontrol pencarian yang tidak berfungsi.
+- Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
