@@ -429,3 +429,12 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jangan mengubah progres penyelesaian hanya karena peserta membuka halaman favorit. Progres hanya berubah melalui tindakan penyelesaian yang telah ditetapkan dan berhasil disimpan.
 - Jika halaman favorit tidak lagi tersedia atau peserta tidak lagi memiliki hak akses, ikuti standar **materi favorit yang sudah tidak tersedia**; jangan membuka konten draf atau versi yang tidak diizinkan.
 - Navigasi harus konsisten dengan standar Detail Modul, responsif pada ponsel, dan menyediakan label aksesibel untuk kontrol navigasi.
+
+## Standar posisi bookmark pada halaman Detail Modul
+- Pilihan: **B — Ikon bookmark di pojok kanan atas header**.
+- Tempatkan ikon bookmark di sisi kanan atas area header Detail Modul, sejajar dengan area judul tetapi tidak mengganggu keterbacaan judul maupun indikator halaman.
+- Posisi ikon harus konsisten pada seluruh halaman/subhalaman materi dan tetap mudah dijangkau pada layar ponsel.
+- Gunakan ikon bookmark dengan dua keadaan yang jelas: belum disimpan dan sudah disimpan. Sediakan nama aksesibel yang berubah sesuai tindakan, yaitu **Simpan ke Favorit** dan **Hapus dari Favorit**.
+- Ikon hanya mengelola favorit untuk halaman materi yang sedang aktif; jangan mengubah progres, status penyelesaian, hasil kuis, XP, atau statistik.
+- Perubahan status visual dan notifikasi berhasil hanya dilakukan setelah backend mengonfirmasi penyimpanan/penghapusan. Jika gagal, pertahankan status sebelumnya dan tampilkan pesan kegagalan.
+- Jangan gunakan tombol bookmark mengambang yang menutupi isi materi atau kontrol navigasi. Pada layar sempit, pertahankan ruang aman dan jarak sentuh yang memadai.
