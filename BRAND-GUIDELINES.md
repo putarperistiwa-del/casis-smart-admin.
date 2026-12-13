@@ -902,3 +902,13 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Beri penjelasan ringkas tentang perbedaan Latihan Mandiri dan Simulasi CAT sebelum peserta memulai aktivitas, agar aturan umpan balik tidak mengejutkan.
 - Jangan mencampur materi, latihan mandiri, dan simulasi dalam satu daftar tanpa penanda jenis aktivitas.
 - Keputusan ini menetapkan struktur halaman dan perilaku navigasi; implementasi, pemetaan kategori, serta pengujian alur dan umpan balik harus diverifikasi terpisah.
+
+## Kartu Aktivitas pada Halaman Kategori — Vertikal (Pilihan A)
+- Tampilkan tiga kartu aktivitas dalam satu kolom vertikal: **Materi Belajar**, **Latihan Mandiri**, dan **Simulasi CAT**.
+- Setiap kartu memuat ikon/ilustrasi yang konsisten, judul aktivitas, deskripsi singkat, dan affordance tindakan yang jelas (misalnya tombol atau chevron dengan label akses).
+- Ketiga kartu memiliki lebar, tinggi minimum, padding, radius, dan jarak yang konsisten. Jangan membuat salah satu aktivitas tampak lebih utama hanya karena ukuran atau warna.
+- Gunakan hierarki tipografi yang jelas dan kontras sesuai palet navy–gold–putih. Pastikan deskripsi menjelaskan perbedaan aktivitas, terutama mekanisme umpan balik Latihan Mandiri dan Simulasi CAT.
+- Seluruh kartu dapat diakses dengan area sentuh memadai, navigasi keyboard, indikator fokus, dan label aksesibel. Jangan mengandalkan ikon atau warna saja untuk menyampaikan makna.
+- Pada layar ponsel, susunan tetap satu kolom tanpa scroll horizontal; pada layar lebih lebar, pertahankan keterbacaan dan konsistensi tata letak.
+- Kartu mengarahkan peserta ke aktivitas sesuai kategori yang sedang dibuka.
+- Keputusan ini menetapkan standar visual dan interaksi; implementasi dan pengujian responsif, aksesibilitas, serta ketepatan navigasi harus diverifikasi terpisah.
