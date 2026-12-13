@@ -702,3 +702,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pastikan pembatasan tidak menghalangi alur pemulihan akun yang sah; sediakan proses pemulihan yang terverifikasi.
 - Uji skenario brute force, percobaan terdistribusi, penguncian akun yang disengaja oleh pihak lain, pemulihan, dan pengguna sah yang salah memasukkan kata sandi.
 - Pedoman ini menetapkan rancangan keamanan; konfigurasi autentikasi, rate limit, pemantauan, dan pengujian aktual harus diverifikasi terpisah.
+
+
+
+## Autentikasi Dua Faktor (2FA) — Tidak Diaktifkan pada Tahap Awal (Pilihan A)
+- Pada tahap awal, BINTARA SMART menggunakan autentikasi email dan kata sandi tanpa mewajibkan atau menyediakan 2FA bagi peserta maupun administrator.
+- Perlindungan login tetap wajib mengikuti standar **Perlindungan Login — Pembatasan Otomatis Sementara**: rate limiting sisi server, jeda bertahap, pesan netral, pemulihan akun terverifikasi, dan pencatatan keamanan secara proporsional.
+- Ketiadaan 2FA bukan alasan untuk melonggarkan kontrol lain. Terapkan kata sandi yang memadai, verifikasi email, sesi yang aman, pembatasan hak akses berbasis peran, dan perlindungan backend/RLS.
+- Akun administrator memiliki risiko dampak yang lebih tinggi. Batasi jumlah akun admin, berikan hak akses minimum, tinjau aktivitas admin, lindungi perangkat dan kredensial, serta jangan gunakan akun bersama.
+- Evaluasi kembali keputusan tanpa 2FA sebelum rilis produksi atau ketika aplikasi menyimpan data yang lebih sensitif, jumlah admin bertambah, atau muncul indikasi penyalahgunaan. Pertimbangkan 2FA terlebih dahulu untuk akun dengan hak istimewa.
+- Jangan menyatakan akun atau aplikasi terlindungi sepenuhnya hanya karena kontrol login dasar tersedia.
+- Keputusan ini merupakan standar produk tahap awal; konfigurasi autentikasi dan pengamanan aktual harus diverifikasi serta diuji terpisah.
