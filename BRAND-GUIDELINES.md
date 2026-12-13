@@ -438,3 +438,13 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Ikon hanya mengelola favorit untuk halaman materi yang sedang aktif; jangan mengubah progres, status penyelesaian, hasil kuis, XP, atau statistik.
 - Perubahan status visual dan notifikasi berhasil hanya dilakukan setelah backend mengonfirmasi penyimpanan/penghapusan. Jika gagal, pertahankan status sebelumnya dan tampilkan pesan kegagalan.
 - Jangan gunakan tombol bookmark mengambang yang menutupi isi materi atau kontrol navigasi. Pada layar sempit, pertahankan ruang aman dan jarak sentuh yang memadai.
+
+## Standar header adaptif pada halaman Detail Modul
+- Pilihan: **C — Header adaptif**.
+- Header utama menampilkan navigasi kembali ke Materi Belajar, judul halaman/subtopik, ikon bookmark, indikator posisi halaman (misalnya 2/5), dan progres yang benar-benar tersimpan.
+- Informasi konteks tambahan seperti kategori, bab, dan deskripsi modul dapat ditampilkan melalui detail yang dapat dibuka/tutup; jangan memenuhi area awal layar dengan metadata panjang.
+- Pada ponsel, prioritaskan ruang baca: judul tetap terbaca, kontrol bookmark dan navigasi mudah dijangkau, dan header tidak mengambil tinggi berlebihan.
+- Pada layar lebih lebar, detail tambahan boleh ditampilkan lebih terbuka selama hierarki visual tetap jelas.
+- Indikator progres harus bersumber dari catatan penyelesaian halaman yang berhasil tersimpan. Jangan menghitung kunjungan atau scroll sebagai penyelesaian.
+- Jika data progres belum dimuat atau gagal diperoleh, tampilkan status yang sesuai; jangan mengasumsikan 0% atau 100%.
+- Header harus tetap konsisten dengan posisi bookmark yang telah ditetapkan di pojok kanan atas, serta mendukung pembaca layar dan area sentuh yang memadai.
