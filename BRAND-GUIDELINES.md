@@ -538,3 +538,17 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jika penyimpanan jawaban gagal, jangan mengunci jawaban secara permanen atau menampilkan status tersimpan; berikan pesan kegagalan dan mekanisme mencoba kembali yang aman.
 - Ketentuan ini khusus **latihan mandiri**. Pada **simulasi tes**, jawaban dapat ditinjau dan diubah sebelum sesi diserahkan, sesuai aturan navigasi simulasi; kunci dan pembahasan tetap disembunyikan hingga sesi selesai.
 - Pedoman ini belum membuktikan implementasi atau pengujian fitur. Verifikasi UI, persistensi backend, dan perilaku saat koneksi gagal secara terpisah.
+
+
+## Indikator Status Nomor Soal — Pilihan A
+- Panel navigasi nomor soal menggunakan tiga status visual yang konsisten:
+  - **Sudah dijawab:** latar hijau lembut dengan ikon centang.
+  - **Soal aktif:** latar biru dengan penanda fokus yang jelas.
+  - **Belum dijawab:** latar netral/abu-abu tanpa ikon centang.
+- Status tidak boleh dibedakan melalui warna saja; gunakan ikon atau penanda tambahan dan pastikan kontras serta keterbacaan memadai.
+- Status aktif harus tetap terlihat berbeda dari status sudah dijawab, termasuk ketika soal aktif telah memiliki jawaban.
+- Pada simulasi tes, indikator mengikuti status jawaban yang tersimpan dalam sesi dan diperbarui ketika peserta memilih atau mengubah jawaban.
+- Pada latihan mandiri, setelah jawaban diterima dan dikunci, nomor soal berubah menjadi status sudah dijawab.
+- Jangan menandai soal sebagai sudah dijawab sebelum sistem menerima dan menyimpan jawaban. Jika penyimpanan gagal, pertahankan status yang benar dan tampilkan kegagalan secara jelas.
+- Panel nomor soal harus tetap mudah digunakan pada layar ponsel, mendukung navigasi langsung ke nomor yang dipilih, dan tidak menghilangkan status saat panel digulir.
+- Pedoman visual ini perlu diterapkan dan diuji pada tampilan CAT; pencatatan pedoman bukan bukti implementasi.
