@@ -855,3 +855,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Setelah website stabil, lanjutkan ke tahap Android dengan mengevaluasi PWA terlebih dahulu dan/atau packaging Android yang sesuai. Pilihan teknologi final harus mempertimbangkan kebutuhan akses perangkat, distribusi, pemeliharaan, dan kebijakan Google Play yang berlaku.
 - Jangan menyebut aplikasi Android telah tersedia atau siap diuji sebelum paket Android benar-benar dibangun dan diuji pada perangkat fisik.
 - Keputusan ini menetapkan urutan prioritas pengembangan; bukan bukti bahwa website telah selesai, terpublikasi, atau lulus pengujian.
+
+## Halaman Awal Publik — Landing Page Ringkas (Pilihan C)
+- Saat alamat website dibuka oleh pengunjung yang belum login, tampilkan landing page ringkas sebelum halaman autentikasi.
+- Area utama menampilkan identitas BINTARA SMART, deskripsi singkat sebagai platform persiapan independen Bintara Polri PTU/SPKT, dan tagline **Belajar • Berlatih • Siap Seleksi**.
+- Sediakan dua tindakan utama yang mudah ditemukan: **Daftar** dan **Login**. Keduanya mengarah ke alur autentikasi yang sesuai.
+- Batasi konten landing page pada pengenalan produk yang penting: ringkasan fungsi belajar/latihan, cakupan kategori persiapan, dan penjelasan singkat bahwa layanan ini independen.
+- Jangan membuat landing page panjang, penuh promosi, atau menampilkan statistik/testimoni/angka keberhasilan yang tidak dapat diverifikasi.
+- Jangan menggunakan lambang, logo, atribut, atau klaim afiliasi resmi Polri; jangan menjanjikan atau memprediksi kelulusan.
+- Gunakan desain mobile-first, responsif, ringan, dan konsisten dengan identitas Shield Modern navy–gold serta tipografi Poppins. Tombol Daftar dan Login harus tetap terlihat jelas pada layar ponsel.
+- Jika pengguna sudah memiliki sesi login yang valid, arahkan ke beranda sesuai perannya; otorisasi peserta dan admin tetap ditegakkan di backend.
+- Keputusan ini menetapkan rancangan halaman awal; implementasi routing, autentikasi, dan tampilan aktual harus diuji terpisah.
