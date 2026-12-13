@@ -656,3 +656,15 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Filter hanya bekerja pada riwayat milik akun yang sedang masuk; otorisasi tetap ditegakkan di backend, bukan hanya melalui penyaringan tampilan.
 - Antarmuka filter harus mudah digunakan pada layar ponsel dan tidak menutupi daftar secara permanen.
 - Pedoman ini perlu diimplementasikan dan diuji dengan kombinasi filter, periode kosong, serta akun berbeda; dokumentasi bukan bukti implementasi.
+
+
+## Ekspor Riwayat dan Hasil Belajar — PDF (Pilihan A)
+- Peserta dapat mengekspor laporan riwayat dan hasil belajar dalam format PDF untuk disimpan atau dicetak.
+- Laporan mencakup identitas akun peserta yang relevan, ringkasan aktivitas belajar, riwayat nilai simulasi yang telah selesai dan diproses, performa per kategori jika data tersedia, serta tanggal pembuatan laporan.
+- Setiap nilai harus berasal dari data tersimpan milik peserta yang sedang masuk. Jangan memasukkan sesi yang belum selesai, gagal diproses, atau data contoh.
+- Periode laporan dan cakupan data harus dijelaskan. Jika suatu bagian tidak memiliki data, tampilkan keterangan "Belum ada data" atau hilangkan bagian tersebut secara konsisten; jangan mengubah data kosong menjadi nilai nol.
+- Tata letak PDF harus rapi, mudah dibaca, menggunakan identitas visual BINTARA SMART, dan mencantumkan nomor halaman bila laporan lebih dari satu halaman.
+- Cantumkan penafian yang terlihat: "Laporan ini merupakan catatan latihan pada BINTARA SMART, bukan dokumen resmi Polri, bukan nilai seleksi resmi, dan bukan bukti atau jaminan kelulusan."
+- Ekspor hanya boleh mengambil data milik akun yang terautentikasi. Validasi otorisasi di backend; jangan mengandalkan penyaringan di antarmuka.
+- Sediakan penanganan jika pembuatan atau unduhan PDF gagal. Jangan menyatakan laporan berhasil dibuat sebelum proses selesai.
+- Dokumentasi standar ini bukan bukti fitur ekspor telah diimplementasikan atau diuji. Implementasi perlu diuji pada perangkat seluler, termasuk kelengkapan data, pemformatan, dan pembatasan akses antar akun.
