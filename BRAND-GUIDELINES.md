@@ -622,3 +622,11 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jangan meminta izin notifikasi perangkat untuk tujuan pengingat belajar.
 - Informasi progres dan rekomendasi belajar tetap dapat ditampilkan saat peserta membuka aplikasi, tanpa notifikasi push.
 - Ketentuan ini tidak melarang pemberitahuan penting yang memang diperlukan untuk keamanan akun atau transaksi/aktivitas yang dimulai peserta; pemberitahuan semacam itu harus dibatasi pada kebutuhan fungsional dan dijelaskan terpisah.
+
+
+## Target Belajar Pribadi — Tidak Disediakan (Pilihan C)
+- BINTARA SMART tidak menyediakan fitur untuk menetapkan target belajar pribadi berbasis jumlah soal atau durasi.
+- Jangan menampilkan target mingguan/harian, persentase pencapaian target, atau indikator target yang harus dipenuhi.
+- Aplikasi tetap mencatat progres belajar dan hasil latihan/simulasi yang benar-benar terjadi, lalu menampilkannya sebagai riwayat dan statistik deskriptif.
+- Jangan mengubah statistik aktivitas menjadi penilaian disiplin atau kepatuhan terhadap target yang tidak pernah ditetapkan peserta.
+- Pilihan ini tidak menghapus fitur progres modul, riwayat latihan, atau rekomendasi belajar berbasis data yang telah disepakati.
