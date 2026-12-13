@@ -743,3 +743,17 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Akun administrator tidak mengikuti batas peserta secara otomatis; gunakan kebijakan terpisah yang lebih ketat berdasarkan risiko dan kebutuhan operasional.
 - Uji skenario login perangkat pertama, kedua, dan ketiga; pemilihan sesi untuk diakhiri; logout satu perangkat; logout semua perangkat; serta upaya memakai token sesi yang telah dicabut.
 - Standar ini belum membuktikan fitur pengelolaan perangkat telah diimplementasikan atau diuji. Penegakan backend dan integrasi penyedia autentikasi harus diverifikasi terpisah.
+
+
+
+## Pemberitahuan Login Perangkat Baru — Notifikasi Dalam Aplikasi (Pilihan B)
+- Ketika akun peserta berhasil digunakan untuk login dari perangkat/sesi baru yang belum dikenali, catat peristiwa keamanan dan tampilkan pemberitahuan di dalam aplikasi.
+- Pemberitahuan ditampilkan saat peserta membuka aplikasi atau pada kesempatan aman berikutnya; fitur ini tidak memerlukan izin push notification perangkat.
+- Informasi yang ditampilkan dibatasi pada data yang tersedia secara andal, seperti waktu login, jenis perangkat/browser, dan lokasi perkiraan bila memang tersedia serta layak ditampilkan. Jangan menyebut lokasi atau identitas perangkat sebagai fakta pasti jika hanya hasil perkiraan teknis.
+- Sediakan tindakan yang jelas jika login tidak dikenali, misalnya membuka pengaturan keamanan untuk mencabut sesi terkait, mengakhiri sesi lain, dan mengganti kata sandi melalui alur pemulihan terverifikasi.
+- Jangan menampilkan kata sandi, token, alamat IP lengkap, atau data sensitif yang tidak diperlukan dalam notifikasi.
+- Pemberitahuan harus berasal dari peristiwa autentikasi yang tercatat di backend, bukan sekadar deteksi lokal pada perangkat. Hindari notifikasi palsu atau duplikat; gunakan identitas peristiwa dan status telah dibaca yang konsisten.
+- Jika pemberitahuan gagal dimuat, jangan menganggap tidak ada login baru. Tampilkan status pemuatan/kegagalan secara jelas dan sediakan akses ke riwayat keamanan bila tersedia.
+- Pilihan ini hanya menetapkan notifikasi dalam aplikasi untuk login perangkat baru. Tidak ada email atau push notification otomatis untuk peristiwa tersebut pada tahap awal.
+- Tinjau kembali kanal pemberitahuan sebelum produksi apabila risiko akun meningkat atau pengguna membutuhkan peringatan saat tidak membuka aplikasi.
+- Standar ini belum membuktikan pencatatan peristiwa, pusat notifikasi, atau tindakan pengamanan telah diimplementasikan dan diuji.
