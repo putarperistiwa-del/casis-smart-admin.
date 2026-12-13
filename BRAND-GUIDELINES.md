@@ -891,3 +891,14 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Jangan tampilkan progres, skor, atau statistik pada kartu kategori; informasi performa berada di halaman Statistik.
 - Kartu harus memiliki area sentuh yang memadai, label aksesibel, serta status fokus/aktif yang jelas. Seluruh kartu membuka kategori yang benar dan tidak sekadar menjadi elemen dekoratif.
 - Keputusan ini menetapkan desain visual kartu; implementasi dan pengujian responsif/aksesibilitas harus diverifikasi terpisah.
+
+## Halaman Kategori Tes — Tiga Pilihan Aktivitas (Pilihan A)
+- Setelah peserta membuka salah satu kategori (Akademik, Psikologi, Jasmani, atau Kesehatan), tampilkan tiga pilihan aktivitas utama secara terpisah:
+  1. **Materi Belajar** — membuka daftar materi/modul kategori terkait.
+  2. **Latihan Mandiri** — membuka daftar latihan kategori terkait; jawaban dan penjelasan ditampilkan segera setelah peserta menjawab setiap soal.
+  3. **Simulasi CAT** — membuka daftar simulasi kategori terkait; kunci jawaban dan pembahasan hanya ditampilkan setelah satu sesi/tahap simulasi selesai dan dikirim.
+- Ketiga pilihan menggunakan kartu atau panel tindakan yang konsisten dengan sistem visual BINTARA SMART. Nama aktivitas, deskripsi singkat, dan tindakan harus mudah dibedakan.
+- Konteks kategori yang dipilih harus dipertahankan saat peserta berpindah ke daftar materi, latihan, atau simulasi; jangan menampilkan konten dari kategori lain.
+- Beri penjelasan ringkas tentang perbedaan Latihan Mandiri dan Simulasi CAT sebelum peserta memulai aktivitas, agar aturan umpan balik tidak mengejutkan.
+- Jangan mencampur materi, latihan mandiri, dan simulasi dalam satu daftar tanpa penanda jenis aktivitas.
+- Keputusan ini menetapkan struktur halaman dan perilaku navigasi; implementasi, pemetaan kategori, serta pengujian alur dan umpan balik harus diverifikasi terpisah.
