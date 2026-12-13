@@ -94,3 +94,14 @@
 - Sediakan cara kembali ke daftar kuis tanpa memulai sesi.
 - Pastikan pengaturan jumlah soal, durasi, dan aturan berasal dari konfigurasi kuis yang diterbitkan; jangan menebak nilai yang tidak tersedia.
 - Keputusan ini menetapkan pedoman UI dan perilaku; implementasi timer, sesi, dan pengujian aktual belum terkonfirmasi.
+
+
+## Timer Kuis — Digital di Bagian Atas (Pilihan A)
+- Untuk kuis yang memiliki batas waktu, tampilkan timer digital pada bagian atas layar pengerjaan.
+- Format waktu **MM:SS** ketika durasi di bawah satu jam; untuk durasi satu jam atau lebih gunakan format yang menampilkan jam secara jelas.
+- Timer menampilkan sisa waktu aktual berdasarkan waktu mulai dan batas waktu sesi yang ditetapkan server, bukan sekadar penghitung lokal yang dapat di-reset dengan refresh.
+- Timer mulai setelah peserta menekan konfirmasi **Mulai Kuis** pada halaman pengantar.
+- Untuk kuis tanpa batas waktu, jangan tampilkan timer.
+- Gunakan peringatan visual yang tidak mengganggu saat waktu mendekati batas; jangan mengandalkan warna saja.
+- Saat waktu habis, proses pengakhiran dan penyimpanan jawaban mengikuti aturan sesi; jangan mengklaim jawaban tersimpan sebelum server mengonfirmasi.
+- Keputusan ini menetapkan pedoman UI dan perilaku; sinkronisasi waktu server, auto-submit, dan pengujian aktual belum terkonfirmasi.
