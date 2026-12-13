@@ -677,3 +677,16 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - File laporan harus dihasilkan dari data milik akun peserta yang terautentikasi. Hindari penyimpanan salinan laporan pada lokasi publik atau URL yang dapat diakses tanpa otorisasi.
 - Peserta tetap dapat membagikan file secara manual melalui fitur perangkat setelah file tersimpan; aplikasi tidak memulai atau mengendalikan distribusi tersebut.
 - Standar ini mengatur rancangan fitur, bukan bukti bahwa fungsi unduh telah diimplementasikan atau diuji.
+
+
+## Kendali Privasi Akun Peserta — Nonaktifkan dan Hapus Akun (Pilihan C)
+- Peserta memiliki dua tindakan terpisah: **Nonaktifkan akun sementara** dan **Ajukan penghapusan akun permanen**.
+- **Nonaktifkan sementara:** akun tidak dapat digunakan untuk masuk atau mengakses fitur peserta selama status nonaktif. Data akun dan riwayat dipertahankan sesuai kebijakan retensi yang diinformasikan; pemulihan harus melalui autentikasi/verifikasi yang memadai.
+- **Penghapusan permanen:** sediakan alur pengajuan yang menjelaskan data dan konsekuensi yang terpengaruh, minta autentikasi ulang/konfirmasi eksplisit, dan tampilkan status permintaan. Jangan menyatakan penghapusan selesai sebelum backend mengonfirmasikannya.
+- Penghapusan harus mencakup data pribadi dan data terkait akun sesuai kebijakan yang dipublikasikan, termasuk profil, foto profil, progres, favorit, riwayat latihan, hasil simulasi, dan objek Storage terkait jika berlaku.
+- Jelaskan pengecualian retensi untuk kewajiban hukum, keamanan, pencegahan penyalahgunaan, atau penyelesaian sengketa; batasi retensi, dokumentasikan dasar dan jangka waktunya, serta jangan menjanjikan penghapusan data yang secara sah wajib disimpan.
+- Terapkan otorisasi backend dan proses penghapusan yang aman, dapat ditelusuri, serta memiliki penanganan kegagalan/percobaan ulang agar tidak meninggalkan data yatim. Jangan menghapus data hanya dari antarmuka.
+- Nonaktifkan sementara dan hapus permanen harus dibedakan secara jelas agar peserta tidak salah memilih.
+- Pemberitahuan hasil proses hanya dikirim melalui aplikasi atau kanal yang telah diverifikasi; jangan mengirim informasi sensitif ke alamat yang belum diverifikasi.
+- Kebijakan privasi harus menjelaskan kategori data, tujuan pemrosesan, retensi, pihak pemroses, prosedur pemulihan/nonaktif, prosedur penghapusan, dan pengecualian retensi.
+- Fitur ini perlu ditinjau terhadap ketentuan perlindungan data yang berlaku di Indonesia sebelum rilis. Pedoman ini bukan bukti implementasi atau kepatuhan hukum telah diverifikasi.
