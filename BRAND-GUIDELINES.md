@@ -817,3 +817,17 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pastikan perubahan email tidak memindahkan kepemilikan akun, progres, favorit, riwayat latihan, atau hasil simulasi ke akun lain. Seluruh data tetap terikat pada identitas akun yang sama.
 - Uji email baru valid/tidak valid, email sudah digunakan, tautan berhasil/kedaluwarsa/digunakan ulang, kirim ulang, perubahan dibatalkan, kegagalan jaringan, sesi setelah perubahan, serta pemberitahuan ke email lama.
 - Standar ini belum membuktikan fitur perubahan email telah diimplementasikan atau diuji. Konfigurasi Supabase Auth, template email, redirect URL, dan alur end-to-end harus diverifikasi terpisah.
+
+
+## Penghapusan Akun Permanen — Diproses Setelah Konfirmasi (Pilihan A)
+- Peserta dapat mengajukan penghapusan permanen dari Pengaturan akun tanpa masa tunggu pembatalan yang ditetapkan aplikasi.
+- Sebelum pengajuan dikirim, tampilkan ringkasan konsekuensi secara jelas, termasuk data yang akan dihapus, dampak terhadap akses akun, dan pengecualian retensi yang berlaku.
+- Wajibkan autentikasi ulang yang memadai dan konfirmasi eksplisit yang tidak mudah terpicu secara tidak sengaja. Jangan mengandalkan satu ketukan pada tombol biasa sebagai persetujuan penghapusan.
+- Setelah konfirmasi, cabut akses/sesi akun dan mulai proses penghapusan melalui backend yang terotorisasi. Jangan menunda proses dengan masa tunggu 7 atau 30 hari.
+- Penghapusan mencakup profil, foto profil, progres, favorit, riwayat latihan, hasil simulasi, serta objek Storage terkait sesuai kebijakan retensi. Pertahankan keterikatan dan konsistensi data selama proses berjalan; tangani dependensi dan data yatim.
+- Data yang wajib dipertahankan untuk kewajiban hukum, keamanan, pencegahan penyalahgunaan, atau penyelesaian sengketa dapat dikecualikan secara terbatas. Jelaskan dasar, kategori, dan masa retensinya; jangan menjanjikan penghapusan data yang secara sah harus disimpan.
+- Jika penghapusan membutuhkan proses backend asinkron, tampilkan status **Sedang diproses** dan jangan menyatakan akun telah terhapus sebelum backend mengonfirmasi penyelesaian. Berikan status akhir yang akurat dan penanganan kegagalan/percobaan ulang yang aman.
+- Setelah akses dicabut, akun tidak boleh dapat masuk atau mengakses data peserta. Jangan menyediakan pemulihan akun yang bertentangan dengan keputusan penghapusan permanen; pengguna dapat mendaftar kembali sebagai akun baru jika kebijakan produk mengizinkan.
+- Catat bukti permintaan dan hasil proses secara minimal untuk audit, dengan pembatasan akses dan retensi yang sesuai. Jangan menyimpan kata sandi, token, atau data pribadi berlebihan dalam log.
+- Uji autentikasi ulang, konfirmasi, pembatalan sebelum konfirmasi akhir, pencabutan sesi, penghapusan relasi dan objek Storage, pengecualian retensi, kegagalan sebagian, percobaan ulang, serta pencegahan akses setelah penghapusan.
+- Pilihan ini menetapkan penghapusan tanpa masa tunggu pembatalan, bukan janji bahwa semua data fisik hilang seketika. Implementasi backend, prosedur retensi, dan pengujian end-to-end harus diverifikasi sebelum fitur dinyatakan aktif.
