@@ -1,9 +1,11 @@
-## Percobaan Ulang Kuis Modul — Tanpa Batas dengan Riwayat (Pilihan A)
-- Peserta boleh mengulang kuis modul tanpa batas jumlah percobaan, selama kuis masih diterbitkan dan tersedia bagi peserta.
-- Setiap percobaan harus dicatat sebagai rekaman terpisah; jangan menimpa atau menghapus hasil percobaan sebelumnya.
-- Riwayat percobaan menampilkan informasi yang benar-benar tersimpan, seperti waktu, skor, dan status penyelesaian. Jangan membuat nilai atau waktu fiktif.
-- Tampilkan ringkasan perkembangan secara objektif. Jika menampilkan nilai terbaik, terbaru, atau rata-rata, beri label dan definisi yang jelas; jangan menyamakan hasil kuis berulang dengan skor simulasi seleksi.
-- Kunci jawaban dan pembahasan mengikuti kebijakan umpan balik kuis yang telah dikonfigurasi. Untuk kuis latihan mandiri, umpan balik dapat muncul setelah setiap jawaban; jika kuis ditetapkan sebagai simulasi, pembahasan ditampilkan setelah sesi berakhir.
-- Cegah duplikasi rekaman akibat klik ganda atau pengiriman ulang jaringan dengan identitas sesi/idempotensi di backend. Percobaan hanya dianggap tercatat setelah penyimpanan dikonfirmasi.
-- Pengulangan tidak boleh memberikan XP tanpa batas untuk aktivitas yang sama; aturan XP dan pencegahan eksploitasi mengikuti standar sistem penghargaan.
-- Keputusan ini menetapkan pedoman produk; implementasi backend, tampilan riwayat, perhitungan ringkasan, dan pengujian aktual belum terkonfirmasi.
+## Halaman Hasil Kuis Modul — Skor dan Pembahasan Per Soal (Pilihan A)
+- Setelah kuis selesai dan jawaban berhasil dikirim serta dinilai backend, tampilkan satu halaman hasil yang memuat ringkasan skor dan evaluasi per soal.
+- Bagian ringkasan menampilkan skor, jumlah jawaban benar, salah, dan kosong, serta informasi percobaan yang relevan jika tersedia. Metode perhitungan skor harus sesuai konfigurasi kuis.
+- Di bawah ringkasan, tampilkan daftar pembahasan per soal: nomor soal, pertanyaan atau konteks yang diperlukan, jawaban peserta, kunci jawaban, status benar/salah/kosong, dan penjelasan.
+- Bedakan jawaban peserta dan kunci jawaban secara visual serta dengan label teks; jangan mengandalkan warna saja.
+- Pembahasan harus berasal dari konten yang telah disiapkan dan diverifikasi. Jika kunci atau penjelasan tidak tersedia atau tidak diizinkan, tampilkan status yang jelas; jangan mengarang pembahasan.
+- Sediakan navigasi yang mudah untuk meninjau soal, dan pastikan halaman tetap terbaca pada ponsel. Untuk kuis panjang, gunakan daftar yang dapat dipindai atau navigasi/filter tanpa menghilangkan konteks.
+- Sediakan tindakan yang jelas untuk **Ulangi Kuis** dan kembali ke modul/daftar materi. Pengulangan membuat rekaman percobaan baru dan tidak menimpa hasil lama.
+- Hasil kuis dicatat terpisah dari status penyelesaian materi, skor simulasi CAT, dan XP. Jangan menyajikan hasil kuis sebagai prediksi atau jaminan kelulusan seleksi.
+- Jangan menampilkan hasil sebagai selesai sebelum backend mengonfirmasi pengiriman dan penilaian. Jika proses gagal, pertahankan jawaban sesi dan sediakan pemulihan yang aman tanpa membuat rekaman ganda.
+- Keputusan ini menetapkan pedoman UI dan alur; implementasi, perhitungan skor, sumber pembahasan, dan pengujian aktual belum terkonfirmasi.
