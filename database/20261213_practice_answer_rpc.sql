@@ -34,9 +34,11 @@ begin
     raise exception 'Durasi jawaban tidak valid.';
   end if;
 
+  -- Serialize this user's submissions so concurrent requests cannot bypass the daily quota.
   select u.subscription_tier into v_tier
   from public.users u
-  where u.id = v_user_id and u.is_active = true;
+  where u.id = v_user_id and u.is_active = true
+  for update;
 
   if not found then
     raise exception 'Akun tidak aktif atau tidak ditemukan.';
