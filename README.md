@@ -10,7 +10,7 @@ Platform persiapan seleksi Bintara Polri PTU berkemampuan SPKT. Produk ini merup
 - Materi belajar interaktif: `belajar.html`
 - Acuan ketentuan seleksi: `aturan-seleksi.html`
 - Ruang peserta, autentikasi, profil, catatan fisik dan checklist: `peserta.html`
-- Simulasi peserta: `simulasi.html`
+- Latihan mandiri peserta (jawaban/pembahasan langsung): `latihan.html`\n- Simulasi CAT peserta: `simulasi.html`
 - Panel admin materi dan bank soal: `admin.html`
 - Pengelola simulasi admin: `admin-simulasi.html`
 - Panduan penggunaan admin: `panduan-admin.html`
@@ -40,7 +40,7 @@ Platform persiapan seleksi Bintara Polri PTU berkemampuan SPKT. Produk ini merup
 ## Status konten database Bintara
 - 10 kategori inti Bintara aktif.
 - 11 modul pembelajaran Bintara dipublikasikan, mencakup administrasi, wawasan kebangsaan/pengetahuan umum, verbal-numerik-penalaran, Bahasa Inggris, pengenalan psikologi, kecermatan, kesamaptaan, komputer, mental ideologi, kesehatan, dan PMK. Modul psikologi dan kesamaptaan memuat catatan norma TA2026 yang secara eksplisit tercantum di pengumuman resmi.
-- 55 soal latihan orisinal aktif, masing-masing memiliki kunci privat dan pembahasan.
+- 55 soal Bintara aktif tersimpan dengan kunci privat dan pembahasan. Audit format menemukan 15 soal memiliki struktur pilihan yang valid untuk Latihan Mandiri; 40 soal lainnya disembunyikan dari latihan mandiri sampai opsi diperbaiki Admin. Soal yang tidak lolos validasi tidak dipakai untuk menghitung hasil.
 - 8 simulasi terbit: tes awal 3 soal, akademik 6 dan 16 soal, kognitif 10 soal, komputer 3 dan 13 soal, serta mental ideologi 3 dan 13 soal.
 - 17 checklist persiapan aktif.
 - Panel admin dapat mengelola kategori, materi, bank soal, kunci jawaban, dan simulasi.
@@ -63,7 +63,7 @@ Deployment:
 - Uji alur daftar, konfirmasi email, login, lupa password, pemulihan password dan logout pada perangkat nyata.
 - Pastikan URL GitHub Pages diizinkan pada Supabase Auth URL Configuration (Site URL dan Redirect URLs).
 - Pastikan admin aktif dapat masuk ke panel admin.
-- Audit RLS, penilaian simulasi, backup, dan log secara berkala.
+- RPC `public.submit_practice_answer` memeriksa sesi login, status akun, jalur Bintara, validitas opsi dan kunci privat, mencatat jawaban, serta menerapkan kuota Gratis 30 soal per hari (WIB).\n- Migrasi RPC tersedia di `database/20261213_practice_answer_rpc.sql`; penerapannya perlu diverifikasi di lingkungan database sebelum deployment.\n- Audit RLS, penilaian simulasi, backup, dan log secara berkala.
 - Tambahkan konten soal dengan penelaah substansi; jumlah 15 soal saat ini adalah starter content, belum bank soal penuh.
 - Validasi norma penilaian dan persyaratan hanya setelah dokumen penerimaan resmi tahun berjalan diterbitkan.
 - PWA dapat dipasang melalui browser Android. Paket Play Store / APK native belum dibuat dan memerlukan proses packaging serta pengujian tersendiri.
