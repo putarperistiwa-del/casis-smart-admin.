@@ -934,3 +934,12 @@ SVG adalah master artwork yang dapat diskalakan. Sebelum rilis Play Store, ekspo
 - Pastikan nomor memiliki kontras yang cukup, tidak mendominasi informasi utama, dan tetap terbaca pada layar kecil. Gunakan palet navy–gold dan tipografi Poppins.
 - Jika modul tidak memiliki urutan numerik yang bermakna, gunakan penanda netral yang tidak mengarang urutan.
 - Keputusan ini menetapkan penanda visual kartu modul; implementasi dan pengujian responsif harus diverifikasi terpisah.
+
+
+## Posisi Nomor Modul — Sisi Kiri Kartu (Pilihan A)
+- Letakkan nomor modul berukuran besar di sisi kiri kartu, sementara judul, deskripsi, status/progres, dan tindakan akses berada di sisi kanan.
+- Gunakan tata letak horizontal yang rapi dengan alignment vertikal konsisten; nomor tidak boleh menggeser atau menutupi judul dan informasi.
+- Batasi lebar area nomor agar kolom informasi tetap cukup luas pada layar ponsel. Untuk nomor dua digit atau lebih, sediakan lebar yang stabil agar kartu tidak bergeser antarbaris.
+- Nomor menggunakan gaya tipografi tegas dengan palet navy–gold, tetapi tetap sekunder terhadap judul modul.
+- Pada layar sangat sempit, pertahankan susunan kiri-kanan selama konten tetap terbaca; jika perlu, sesuaikan ukuran nomor, padding, dan jarak tanpa mengubah urutan informasi.
+- Keputusan ini menetapkan posisi nomor pada kartu modul; implementasi dan pengujian responsif harus diverifikasi terpisah.
