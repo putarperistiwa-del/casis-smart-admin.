@@ -83,3 +83,14 @@
 - Status **Sudah Dikerjakan** tidak menghilangkan atau menonaktifkan tombol; kuis tetap dapat diulang.
 - Beri jarak dan area sentuh yang memadai; cegah kartu dan tombol memicu tindakan ganda.
 - Keputusan ini menetapkan pedoman UI; implementasi dan pengujian aktual belum terkonfirmasi.
+
+
+## Pengantar Sebelum Memulai Kuis — Halaman Pengantar (Pilihan A)
+- Setelah peserta menekan tombol **Mulai Kuis** pada kartu, tampilkan halaman pengantar sebelum soal pertama.
+- Halaman pengantar menampilkan judul kuis, jumlah soal, durasi jika dikonfigurasi, aturan pengerjaan yang relevan, dan tombol konfirmasi **Mulai Kuis**.
+- Timer kuis berbatas waktu baru dimulai setelah peserta menekan tombol konfirmasi pada halaman pengantar; membuka halaman pengantar tidak mengurangi waktu pengerjaan.
+- Jika kuis tidak memiliki batas waktu, jangan tampilkan durasi atau timer rekaan.
+- Tampilkan kebijakan umpan balik yang sesuai dengan jenis aktivitas: latihan mandiri menampilkan pembahasan setelah jawaban diterima; simulasi CAT menampilkan pembahasan setelah sesi selesai dan jawaban berhasil dikirim.
+- Sediakan cara kembali ke daftar kuis tanpa memulai sesi.
+- Pastikan pengaturan jumlah soal, durasi, dan aturan berasal dari konfigurasi kuis yang diterbitkan; jangan menebak nilai yang tidak tersedia.
+- Keputusan ini menetapkan pedoman UI dan perilaku; implementasi timer, sesi, dan pengujian aktual belum terkonfirmasi.
