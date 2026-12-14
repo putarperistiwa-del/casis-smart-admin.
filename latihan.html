@@ -118,7 +118,7 @@ async function boot(){
  const categoryIds=[...new Set(pool.map(q=>q.category_id).filter(Boolean))];
  $('category').innerHTML='<option value="">Semua kategori</option>'+categoryIds.map(id=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(categoryNames.get(id)||'Kategori lain')+'</option>').join('');
  refreshSubcategories();
- if(invalid>0)$('bankNotice').textContent=invalid+' dari '+all.length+' soal aktif disembunyikan karena format opsi belum valid. Dari 15 soal yang lolos pemeriksaan, tersedia 10 mudah dan 5 sedang; belum ada soal sulit. Komposisi tingkat kesulitan 30/50/20 baru dapat diterapkan setelah bank soal diperbaiki dan dilengkapi.';
+ const difficultyCounts={easy:pool.filter(q=>q.difficulty==='easy').length,medium:pool.filter(q=>q.difficulty==='medium').length,hard:pool.filter(q=>q.difficulty==='hard').length}; $('bankNotice').textContent=pool.length+' soal valid siap digunakan ('+difficultyCounts.easy+' mudah, '+difficultyCounts.medium+' sedang, '+difficultyCounts.hard+' sulit).'+(invalid>0?' '+invalid+' soal aktif disembunyikan karena format opsi belum valid.':'');
  const {count,error:countError}=await db.from('user_question_practice').select('id',{count:'exact',head:true}).eq('user_id',user.id).gte('practiced_at',wibStart().toISOString()).lt('practiced_at',wibEnd().toISOString());
  if(!countError&&p.subscription_tier==='GRATIS')$('quotaInfo').textContent='Kuota Gratis hari ini: '+Math.max(30-(count||0),0)+' dari 30 soal tersisa.';
 }
