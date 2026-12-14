@@ -1,4 +1,4 @@
-const CACHE_NAME = "bintara-smart-shell-v21";
+const CACHE_NAME = "bintara-smart-shell-v22";
 const CACHE_PREFIX = "bintara-smart-";
 const SHELL = [
   "./",
