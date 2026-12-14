@@ -244,7 +244,17 @@ function updateMissionProgress(tasks){
 async function boot(){
  const {data:{session},error:sessionError}=await db.auth.getSession();
  if(sessionError){showError('Sesi tidak dapat diperiksa: '+sessionError.message);return;}
- if(!session){\n  const card=el('profileName').closest('.profile-card');\n  card.classList.add('profile-guest');\n  el('profileName').textContent='Peserta belum login';\n  el('trackPill').textContent='Bintara PTU/SPKT';\n  el('profileLoginBtn').hidden=false;\n  el('scoreCaption').textContent='Akses nilai dan progres';\n  el('scoreValue').textContent='Login untuk melihat';\n  el('pageMsg').textContent='Login untuk menyimpan latihan dan melihat progres akun.';\n  return;\n }
+ if(!session){
+  const card=el('profileName').closest('.profile-card');
+  card.classList.add('profile-guest');
+  el('profileName').textContent='Peserta belum login';
+  el('trackPill').textContent='Bintara PTU/SPKT';
+  el('profileLoginBtn').hidden=false;
+  el('scoreCaption').textContent='Akses nilai dan progres';
+  el('scoreValue').textContent='Login untuk melihat';
+  el('pageMsg').textContent='Login untuk menyimpan latihan dan melihat progres akun.';
+  return;
+ }
  const user=session.user;
  const wibNow=new Date(Date.now()+7*60*60*1000);const todayStart=new Date(Date.UTC(wibNow.getUTCFullYear(),wibNow.getUTCMonth(),wibNow.getUTCDate())-7*60*60*1000);const tomorrow=new Date(todayStart.getTime()+24*60*60*1000);
  const [profileResult,categoriesResult,modulesResult,questionsResult,checklistResult,progressResult,attemptsResult,fitnessResult,checkProgressResult,dailyPracticeResult]=await Promise.all([
