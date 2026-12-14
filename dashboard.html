@@ -128,6 +128,26 @@ body{background:var(--paper);color:var(--ink);padding-bottom:calc(84px + env(saf
 @media(min-width:700px){.page{margin-top:26px}.profile-card{grid-template-columns:100px minmax(0,1fr) 230px;padding:20px 22px}.avatar-shell{width:94px;height:94px}.profile-score{grid-column:auto;border-top:0;border-left:1px solid #edf0f3;padding:4px 0 4px 18px;display:block}.profile-score-value{font-size:24px}.training-grid{gap:15px}.training-card{min-height:220px;padding:17px}.training-card img{width:82px;height:82px}.training-card h3{font-size:19px}.training-card p{font-size:12px}.card-action{font-size:11px}.daily-card{padding:19px 22px}}
 @media(max-width:430px){.brand{font-size:19px}.brand img{width:43px;height:43px}.page{width:calc(100% - 24px);margin-top:15px}.profile-card{grid-template-columns:78px minmax(0,1fr);gap:10px;padding:12px}.avatar-shell{width:74px;height:74px}.profile-name{font-size:16px}.profile-subtitle{font-size:11px}.track-pill{font-size:9px}.profile-meta{font-size:9px}.daily-banner{font-size:11px;margin:15px 0 19px}.section-title{font-size:15px}.training-grid{gap:9px}.training-card{min-height:181px;padding:11px 8px 9px;border-radius:15px}.training-card img{width:61px;height:61px}.training-card h3{font-size:14px}.training-card p{font-size:9px;min-height:31px}.card-action{font-size:9px;padding:5px 7px}.daily-card{padding:13px 11px}.daily-heading{font-size:15px}.daily-progress-row{grid-template-columns:46px 1fr auto;gap:8px}.progress-ring{width:44px;height:44px}.progress-ring:before{inset:5px}.daily-percent{font-size:17px}.daily-count{font-size:9px}.mission{font-size:9px;padding:4px 7px}.practice-shortcut{gap:8px}.practice-shortcut p{font-size:9px}.practice-shortcut a{font-size:9px;padding:7px 9px}}
 @media(max-width:345px){.profile-card{grid-template-columns:66px minmax(0,1fr);padding:10px;gap:8px}.avatar-shell{width:64px;height:64px}.profile-name{font-size:15px}.training-card{min-height:170px}.training-card img{width:55px;height:55px}.daily-progress-row{grid-template-columns:40px 1fr}.daily-count{grid-column:2;text-align:left}}
+/* Profil tiga kolom pada ponsel agar sama dengan referensi: avatar, identitas, dan skor sejajar */
+@media(max-width:560px){
+ .profile-card{grid-template-columns:74px minmax(0,1.15fr) minmax(108px,.95fr)!important;gap:9px!important;padding:12px!important}
+ .avatar-shell{width:70px!important;height:70px!important;padding:3px!important}
+ .profile-name{font-size:clamp(14px,3.8vw,18px)!important}
+ .profile-subtitle{font-size:10px!important}
+ .track-pill{font-size:9px!important;padding:4px 7px!important}
+ .profile-score{grid-column:auto!important;border-top:0!important;border-left:1px solid #edf0f3!important;padding:3px 0 3px 9px!important;display:block!important;min-width:0}
+ .profile-score-label{font-size:9px!important;line-height:1.25}
+ .profile-score-value{font-size:17px!important;white-space:nowrap}
+ .profile-score-note{font-size:8px!important;line-height:1.25}
+}
+@media(max-width:380px){
+ .profile-card{grid-template-columns:60px minmax(0,1fr) 96px!important;gap:7px!important;padding:10px!important}
+ .avatar-shell{width:58px!important;height:58px!important}
+ .profile-name{font-size:14px!important}
+ .track-pill{font-size:8px!important}
+ .profile-score{padding-left:7px!important}
+ .profile-score-value{font-size:15px!important}
+}
 </style><link rel="stylesheet" href="./app-theme.css"><link rel="stylesheet" href="./bottom-nav.css"></head>
 <body>
 <header class="app-header">
