@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071f3d"><meta name="description" content="Profil peserta BINTARA SMART.">
+<title>BINTARA SMART — Profil</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app-theme.css"><link rel="stylesheet" href="./bottom-nav.css">
+<style>
+:root{--navy:#071f3d;--gold:#d9ae3d;--ink:#172b46;--muted:#68778b;--line:#e3e8ef;--paper:#f1f4f8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(110deg,#061b36,#0b2b50);color:white;border-bottom:2px solid var(--gold);padding:calc(17px + env(safe-area-inset-top)) 16px}
+.header-inner,.wrap{width:min(760px,calc(100% - 28px));margin:auto}.brand{font-size:19px;font-weight:850;color:#f0cb65;letter-spacing:.02em}
+.wrap{padding:18px 0 25px}.profile-hero{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 4px 14px #0d26420d}
+.identity{display:grid;grid-template-columns:76px minmax(0,1fr);gap:13px;align-items:center}
+.avatar{width:72px;height:72px;border:3px solid #d9bd70;border-radius:50%;display:grid;place-items:center;background:#e8edf3;color:#17385d;font-size:22px;font-weight:850;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}.name{font-size:19px;font-weight:850;margin:0 0 4px;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:12px}.pill{display:inline-block;background:#f5e9c6;color:#5d481b;border-radius:30px;padding:4px 9px;font-size:10px;font-weight:800;margin-top:5px}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px;padding-top:14px;border-top:1px solid #edf0f3}
+.metric{background:#f5f7fa;border:1px solid #e7ebf0;border-radius:11px;padding:11px}.metric small{display:block;color:var(--muted);font-size:10px}.metric strong{display:block;font-size:20px;color:var(--navy);margin-top:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;margin-top:13px}.card h2{font-size:15px;margin:0 0 7px}.card p{margin:0;color:var(--muted);font-size:12px}
+.actions{display:grid;gap:9px;margin-top:13px}.action{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:12px;color:#18395d;font-weight:750;font-size:12px;background:#fff}.action span:last-child{font-size:18px;color:#a77e24}
+.primary{display:inline-flex;justify-content:center;align-items:center;background:linear-gradient(105deg,#09264a,#123d69);border:1px solid var(--gold);border-radius:30px;padding:10px 18px;color:white;text-decoration:none;font-size:12px;font-weight:800;margin-top:13px}
+.message{font-size:12px;color:var(--muted);margin-top:12px}.foot{text-align:center;font-size:10px;color:#738096;margin:17px 8px}
+@media(max-width:360px){.identity{grid-template-columns:60px 1fr;gap:10px}.avatar{width:58px;height:58px}.name{font-size:16px}.metric strong{font-size:17px}}
+</style></head>
+<body>
+<header><div class="header-inner"><div class="brand">BINTARA SMART <span style="color:#fff">· PROFIL</span></div></div></header>
+<main class="wrap">
+<section class="profile-hero">
+ <div class="identity"><div class="avatar" id="avatar">BS</div><div><h1 class="name" id="fullName">Memuat profil...</h1><div class="muted" id="email">Memeriksa sesi akun</div><span class="pill">BINTARA PTU/SPKT</span></div></div>
+ <div class="score"><div class="metric"><small>Rata-rata nilai tryout</small><strong id="average">—</strong></div><div class="metric"><small>Materi selesai</small><strong id="modules">—</strong></div></div>
+ <div id="message" class="message">Memuat data akun...</div>
+ <a class="primary" id="login" href="./peserta.html?next=profile.html" hidden>Login Peserta →</a>
+</section>
+<section class="card"><h2>Kelola akun</h2><p>Perbarui identitas, keamanan, dan sesi akun peserta.</p><div class="actions">
+<a class="action" href="./settings.html"><span>Informasi dan pengaturan akun</span><span>›</span></a>
+<a class="action" href="./settings.html"><span>Ubah nama dan nomor telepon</span><span>›</span></a>
+<a class="action" href="./settings.html"><span>Keamanan dan reset password</span><span>›</span></a>
+</div></section>
+<div class="foot">Platform latihan independen. Bukan aplikasi resmi Polri.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co',KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
+const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
+function initials(s){return String(s||'BS').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'BS';}
+async function boot(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error){$('message').textContent='Sesi tidak dapat diperiksa: '+error.message;return;}
+ if(!session){$('fullName').textContent='Peserta belum login';$('email').textContent='Masuk untuk melihat profil dan progres akun.';$('message').textContent='Login diperlukan untuk mengakses informasi profil.';$('login').hidden=false;$('average').textContent='Login';$('modules').textContent='Login';return;}
+ const user=session.user;
+ const [p,attempts,mods,progress]=await Promise.all([
+  db.from('users').select('full_name,avatar_url,role,is_active,subscription_tier').eq('id',user.id).single(),
+  db.from('simulation_attempts').select('total_score,status').eq('user_id',user.id).eq('track_id','BINTARA').eq('status','graded').not('total_score','is',null),
+  db.from('study_modules').select('id').eq('track_id','BINTARA').eq('is_published',true),
+  db.from('user_module_progress').select('module_id,status').eq('user_id',user.id).eq('status','completed')
+ ]);
+ if(p.error||!p.data||p.data.role!=='peserta'||!p.data.is_active){$('message').textContent='Profil peserta tidak aktif atau tidak dapat dimuat.';return;}
+ const name=p.data.full_name||user.email||'Peserta';$('fullName').textContent=name;$('email').textContent=user.email||'Akun peserta';$('avatar').textContent=initials(name);
+ if(typeof p.data.avatar_url==='string'&&p.data.avatar_url.startsWith('https://')){const img=document.createElement('img');img.src=p.data.avatar_url;img.alt='Foto profil';$('avatar').replaceChildren(img);}
+ const scores=(attempts.data||[]).map(x=>Number(x.total_score)).filter(Number.isFinite);$('average').textContent=scores.length?(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):'—';
+ const total=(mods.data||[]).length,done=(progress.data||[]).filter(x=>(mods.data||[]).some(m=>m.id===x.module_id)).length;$('modules').textContent=done+'/'+total;
+ $('message').textContent='Paket akun: '+(p.data.subscription_tier||'GRATIS');
+}
+boot();if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script><script src="./bottom-nav.js"></script></body></html>
