@@ -14,7 +14,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 .hero{background:#fff;color:#1c2938;border-color:#e3e8ef}
 .hero p{color:#64748b}
 </style>
-</head><body><header class="top"><div class="brand">BINTARA <span>SMART</span> · PROFIL</div><div><a href="./dashboard.html">Dashboard</a>　<a href="./aturan-seleksi.html">Bantuan</a></div></header>
+<link rel="stylesheet" href="./bottom-nav.css"></head><body><header class="top"><div class="brand">BINTARA <span>SMART</span> · PROFIL</div><div><a href="./dashboard.html">Dashboard</a>　<a href="./aturan-seleksi.html">Bantuan</a></div></header>
 <main class="wrap"><section class="hero"><div class="avatar" id="avatar">BS</div><div><h1 id="title">Profil peserta</h1><p>Atur informasi profil dan keamanan akun.</p></div></section>
 <section class="card"><h2>Informasi akun</h2><div class="meta"><div><small>Email akun</small><strong id="emailValue">-</strong></div><div><small>Paket akun</small><strong id="tierValue">GRATIS</strong></div></div></section>
 <section class="card"><h2>Profil peserta</h2><label>Nama lengkap<input class="field" id="fullName" maxlength="120" autocomplete="name"></label><label>Nomor telepon (opsional)<input class="field" id="phone" maxlength="30" autocomplete="tel" inputmode="tel"></label><button id="saveProfile">Simpan profil</button><p id="profileMsg" class="notice">Memuat profil...</p></section>
@@ -33,4 +33,4 @@ $('saveProfile').onclick=async()=>{const name=$('fullName').value.trim(),phone=$
 $('resetPassword').onclick=async()=>{$('resetPassword').disabled=true;const redirect=new URL('./peserta.html',location.href).href;const {error}=await db.auth.resetPasswordForEmail(user.email,{redirectTo:redirect});$('resetPassword').disabled=false;if(error){note('resetMsg','Gagal mengirim tautan reset: '+error.message,'bad');return;}note('resetMsg','Jika email terdaftar, tautan reset dikirim. Periksa kotak masuk dan folder spam.','good');};
 $('logout').onclick=async()=>{await db.auth.signOut();location.href='./peserta.html';};
 boot();
-</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script src="./bottom-nav.js"></script></body></html>
