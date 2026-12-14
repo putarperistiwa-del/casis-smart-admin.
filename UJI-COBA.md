@@ -1,103 +1,127 @@
 # Checklist Uji BINTARA SMART
 
-Dokumen ini untuk uji fungsional sebelum aplikasi dipakai oleh peserta umum. Jalankan pada URL HTTPS setelah branch `bintara-minimal-prototype` dipublikasikan ke lingkungan uji. Jangan memakai akun/data produksi sebagai data uji.
+Dokumen ini adalah panduan pemeriksaan akhir untuk build web responsif/PWA BINTARA SMART. Jalankan pengujian manual pada URL HTTPS menggunakan akun uji milik pemilik proyek. Jangan menggunakan akun peserta sebenarnya untuk uji destruktif.
 
-## Kondisi awal yang sudah diverifikasi
+## Status build terakhir
 
-- Supabase project berstatus `ACTIVE_HEALTHY`.
-- Jalur BINTARA memiliki 55 soal aktif. Audit opsi menemukan 15 soal valid dan 40 soal tidak valid; 15 soal valid memiliki kunci A–E yang cocok. Tidak ada soal valid tingkat sulit.
-- Empat simulasi tetap diterbitkan: Tes Awal (3 soal), Akademik CAT (6 soal), Ujian Komputer (3 soal), dan Mental Ideologi (3 soal). Semua soal dan kunci dalam empat simulasi ini lolos pemeriksaan struktur.
-- Empat simulasi yang memuat soal rusak telah dinonaktifkan dari publikasi, bukan dihapus.
-- Latihan Mandiri memakai RPC server untuk memeriksa jawaban dan mencatat kuota Gratis 30 jawaban per hari (reset WIB).
-- Pemeriksaan otomatis GitHub Actions meliputi sintaks JavaScript inline dan referensi file lokal.
+- Frontend telah dipublikasikan melalui GitHub Pages. Pemeriksaan GitHub Actions untuk sintaks JavaScript inline dan tautan lokal telah berhasil.
+- Desain Beranda/dashboard dikunci. Perubahan teknis dan halaman Statistik tidak mengubah desain Beranda.
+- Navigasi bawah menggunakan empat menu tetap: Beranda, Tryout, Statistik, Pengaturan.
+- PWA menggunakan service worker cache v22; aplikasi dapat dipasang dari browser Android yang mendukung instalasi PWA. APK Android native belum dibuat.
+- Supabase project aktif. Seluruh tabel yang diaudit memiliki RLS aktif.
+- Bank soal BINTARA: 25 soal aktif; seluruhnya memiliki format opsi valid, kunci jawaban privat, kategori, dan pembahasan. Sebanyak 40 soal lama yang formatnya rusak dinonaktifkan, bukan dihapus.
+- Komposisi soal aktif: 14 mudah, 9 sedang, 2 sulit. Filter kategori dan subkategori sudah diisi dengan kategori database yang sesuai.
+- Lima simulasi CAT BINTARA diterbitkan. Simulasi baru **Tryout Dasar Bintara PTU/SPKT — 10 Soal** berisi 10 soal, durasi 15 menit, paket Gratis.
+- Latihan Mandiri memakai RPC server untuk memeriksa jawaban dan kuota Gratis 30 jawaban per hari berdasarkan WIB.
+- Halaman Statistik menampilkan ringkasan jumlah soal latihan dan akurasi dari maksimal 1.000 jawaban terakhir, selain progres materi, simulasi, dan catatan fisik.
+- Permintaan lupa password hanya meminta email. Password baru dibuat setelah pengguna membuka tautan reset dari email.
+- Database memiliki trigger perlindungan agar peserta tidak dapat mengubah role, status aktif, atau jenis langganan sendiri.
 
-## Prasyarat uji
+## Pengujian otomatis dan pengujian database yang sudah dilakukan
 
-1. URL web uji harus memakai HTTPS dan terdaftar pada Supabase Auth **Site URL** serta **Redirect URLs**.
-2. Siapkan satu akun peserta aktif dengan role `peserta`, jalur BINTARA, dan paket Gratis.
-3. Siapkan satu akun admin aktif dengan role `super_admin` atau `admin_materi`.
-4. Pastikan email uji dapat menerima email konfirmasi dan reset password.
-5. Gunakan data uji, bukan akun peserta sebenarnya.
+| Pemeriksaan | Hasil |
+|---|---|
+| Validasi sintaks JavaScript dan tautan lokal GitHub Actions | Lulus |
+| Validasi 25 soal aktif, opsi, kunci, kategori, dan pembahasan | Lulus |
+| Uji RPC jawaban latihan dengan akun peserta simulasi | Lulus; transaksi dibatalkan sehingga tidak meninggalkan data uji |
+| Uji penilaian simulasi CAT 10 soal | Lulus; jawaban benar menghasilkan skor 100; transaksi dibatalkan |
+| Uji pencegahan peserta mengubah role menjadi admin | Lulus; perubahan ditolak dan role tetap peserta |
+| Uji browser langsung pada perangkat Android/desktop dengan login email nyata | Belum dilakukan |
+| Uji email konfirmasi dan reset password yang benar-benar terkirim | Belum dilakukan |
+| Uji login dan CRUD panel admin dari browser | Belum dilakukan |
+
+Pemeriksaan SQL/RPC bukan pengganti uji browser dengan sesi pengguna sungguhan. Hasil uji transaksi di atas sengaja di-rollback sehingga tidak menambah riwayat peserta.
+
+## Prasyarat sebelum uji manual
+
+1. Pastikan URL GitHub Pages terbaru dapat dibuka melalui browser perangkat.
+2. Pastikan Supabase Auth Site URL dan Redirect URLs mencakup URL GitHub Pages yang digunakan.
+3. Siapkan satu akun peserta aktif dengan role `peserta`, jalur BINTARA, dan paket Gratis.
+4. Pastikan tersedia satu akun admin aktif dengan role `super_admin` atau `admin_materi`.
+5. Gunakan email uji yang dapat menerima email konfirmasi dan reset password.
+6. Jangan mengirimkan password akun kepada pihak lain. Login dilakukan langsung oleh pemilik akun.
 
 ## A. Landing page dan autentikasi
 
 | ID | Langkah | Hasil yang diharapkan |
 |---|---|---|
-| A01 | Buka halaman utama di Android dan desktop | Halaman tampil, tautan peserta dapat dibuka, tidak ada error pemuatan utama |
-| A02 | Daftar akun peserta baru | Form menolak email/password tidak valid; pendaftaran valid diproses |
-| A03 | Konfirmasi email lalu login | Peserta masuk ke dashboard dengan nama akun |
+| A01 | Buka halaman utama di Android dan desktop | Halaman tampil tanpa error pemuatan utama |
+| A02 | Daftar akun peserta uji | Nama, email, dan password valid diterima; password kurang dari 8 karakter ditolak oleh form |
+| A03 | Konfirmasi email lalu login | Peserta masuk ke dashboard |
 | A04 | Logout lalu login kembali | Sesi berakhir dan login baru berhasil |
 | A05 | Klik Lupa password | Form permintaan reset hanya meminta email |
-| A06 | Kirim reset dan buka tautan email | Tautan kembali ke aplikasi; form berikutnya meminta password baru |
-| A07 | Login dengan password baru | Login berhasil; password lama tidak lagi berlaku |
+| A06 | Kirim reset dan buka tautan email | Aplikasi membuka tahap pembuatan password baru |
+| A07 | Simpan password baru dan login | Login dengan password baru berhasil |
 
-## B. Dashboard, materi, dan progres
+## B. Dashboard, navigasi, materi, dan progres
 
 | ID | Langkah | Hasil yang diharapkan |
 |---|---|---|
-| B01 | Buka dashboard peserta | Data profil dan navigasi tampil |
-| B02 | Buka daftar materi | Hanya modul terbit yang tampil |
-| B03 | Buka satu modul | Konten materi terbaca dan tidak merusak layout |
-| B04 | Tandai materi selesai | Progres tersimpan dan tetap ada setelah halaman dimuat ulang |
-| B05 | Simpan catatan kesamaptaan | Catatan tampil pada riwayat akun yang sama |
-| B06 | Centang checklist | Status tersimpan setelah halaman dimuat ulang |
+| B01 | Buka dashboard peserta | Profil, ringkasan, dan menu tampil |
+| B02 | Pindah halaman melalui navigasi bawah | Empat menu tetap berada di bawah dan konsisten pada halaman utama peserta |
+| B03 | Buka daftar materi | Hanya modul yang diterbitkan tampil |
+| B04 | Buka satu modul | Konten materi terbaca |
+| B05 | Tandai materi selesai | Progres tersimpan dan tetap ada setelah halaman dimuat ulang |
+| B06 | Simpan catatan kesamaptaan | Catatan tampil pada riwayat akun yang sama |
+| B07 | Centang checklist persiapan | Status tersimpan setelah halaman dimuat ulang |
 
 ## C. Latihan Mandiri
 
 | ID | Langkah | Hasil yang diharapkan |
 |---|---|---|
-| C01 | Buka Latihan Mandiri | Hanya soal dengan opsi valid yang dapat dipilih |
-| C02 | Pilih 5 soal dan mulai | Lima soal diacak dan dapat dijawab |
-| C03 | Pilih jawaban | Jawaban benar/salah dan pembahasan tampil setelah server mengonfirmasi |
-| C04 | Periksa riwayat jawaban | Setiap jawaban tersimpan satu kali untuk klik yang berhasil |
-| C05 | Ulangi hingga kuota habis dengan akun Gratis | RPC menolak jawaban berikutnya setelah 30 jawaban pada hari WIB yang sama |
-| C06 | Coba filter tingkat sulit | Aplikasi memberi tahu bahwa stok soal sulit belum tersedia; jangan membuat nilai stok palsu |
+| C01 | Buka Latihan Mandiri | Bank soal menampilkan 25 soal valid dan jumlah per tingkat kesulitan |
+| C02 | Pilih kategori dan subkategori | Jumlah soal menyesuaikan filter |
+| C03 | Pilih 5 soal dan mulai | Soal serta urutan pilihan diacak |
+| C04 | Pilih jawaban | Jawaban benar/salah dan pembahasan tampil setelah server mengonfirmasi |
+| C05 | Selesaikan satu sesi | Nilai, jumlah benar, dan salah tampil |
+| C06 | Buka Statistik | Jumlah soal latihan dan akurasi ikut diperbarui |
+| C07 | Uji kuota akun Gratis | Jawaban berikutnya ditolak setelah 30 jawaban pada hari WIB yang sama |
+| C08 | Pilih tingkat sulit | Tersedia 2 soal; belum cukup untuk memulai sesi 5 soal khusus tingkat sulit |
 
 ## D. Simulasi CAT
 
 | ID | Langkah | Hasil yang diharapkan |
 |---|---|---|
-| D01 | Buka daftar simulasi | Hanya empat paket yang sudah diaudit tampil |
-| D02 | Jalankan Tes Awal | Tiga soal tampil; timer lima menit berjalan |
-| D03 | Jawab sebagian soal lalu kirim | Nilai dihitung server; soal kosong tercatat sebagai tidak dijawab |
+| D01 | Buka menu Tryout | Lima simulasi BINTARA yang diterbitkan tampil |
+| D02 | Pilih Tryout Dasar Bintara PTU/SPKT — 10 Soal | Sepuluh soal tampil dan timer 15 menit berjalan |
+| D03 | Jawab sebagian soal lalu kirim | Nilai dihitung server; soal kosong dihitung tidak dijawab |
 | D04 | Biarkan waktu habis | Sistem mengirim jawaban otomatis saat timer mencapai nol |
-| D05 | Ulangi pada empat paket terbit | Tidak ada paket yang gagal karena format opsi |
+| D05 | Buka riwayat Statistik | Percobaan dan skor yang sudah dinilai tampil |
 
-Catatan: pembatasan satu simulasi Gratis per 24 jam dan navigasi lompat nomor/penanda ragu-ragu belum dinyatakan lulus uji pada build ini.
+Catatan: pembatasan satu simulasi Gratis per 24 jam belum diimplementasikan. Jangan menganggap fitur tersebut aktif.
 
 ## E. Panel Admin
 
 | ID | Langkah | Hasil yang diharapkan |
 |---|---|---|
-| E01 | Login dengan akun admin aktif | Panel admin terbuka |
+| E01 | Login dengan akun admin | Panel admin terbuka |
 | E02 | Buka Bank Soal | Daftar soal BINTARA tampil |
-| E03 | Cari kata pada pertanyaan | Hasil terfilter tanpa menghapus isi pencarian |
-| E04 | Filter status, kategori, dan kesulitan | Hasil sesuai filter |
-| E05 | Edit satu soal valid | Opsi A–E tampil sebagai input terstruktur; kunci dipilih dari dropdown |
-| E06 | Kosongkan salah satu opsi lalu simpan | Penyimpanan ditolak dengan pesan validasi |
-| E07 | Pilih kunci yang tidak tersedia atau kosongkan pembahasan | Penyimpanan ditolak |
-| E08 | Simpan soal uji baru | Soal dan kunci tersimpan; kunci tetap tidak tampil di daftar peserta |
-| E09 | Periksa akun peserta biasa membuka Admin | Akses ditolak |
+| E03 | Cari dan filter soal | Hasil sesuai kata pencarian, status, kategori, dan kesulitan |
+| E04 | Edit soal | Opsi A–E dan kunci jawaban dapat dikelola secara terstruktur |
+| E05 | Simpan soal dengan opsi/kunci tidak valid | Penyimpanan ditolak dengan pesan validasi |
+| E06 | Tambah satu soal uji | Soal dan kunci tersimpan; kunci tidak terlihat oleh peserta |
+| E07 | Login sebagai peserta lalu buka halaman admin | Akses admin ditolak |
 
 ## F. Keamanan dan regresi
 
 - Pastikan frontend hanya menggunakan Supabase publishable key; jangan menaruh secret/service_role key di HTML.
 - Pastikan peserta tidak dapat membaca tabel privat `private.question_answer_keys`.
 - Uji pemanggilan RPC tanpa sesi dan dengan akun nonaktif; keduanya harus ditolak.
-- Pastikan data peserta lain tidak dapat dibaca atau diubah.
+- Pastikan peserta tidak dapat membaca atau mengubah data peserta lain.
 - Uji layout pada lebar layar 360 px, 390 px, tablet, dan desktop.
 - Periksa console browser dan Network untuk error 4xx/5xx yang tidak diharapkan.
+- Pastikan cache PWA diperbarui ke v22 setelah versi baru terpasang.
 
-## Batasan yang diketahui sebelum uji
+## Peringatan dan batasan yang masih berlaku
 
-1. 40 dari 55 soal aktif belum layak digunakan karena struktur opsi rusak. Jangan mengaktifkan kembali sebelum opsi, kunci, dan pembahasan diperiksa manusia.
-2. Belum tersedia soal sulit; distribusi 30% mudah / 50% sedang / 20% sulit belum dapat diterapkan.
-3. Leaked Password Protection Supabase masih nonaktif pada paket Free. Ini adalah peringatan keamanan yang harus dipahami sebelum penggunaan publik.
-4. RPC `submit_practice_answer` memakai `SECURITY DEFINER` agar kunci privat dapat diperiksa di server. Ini disengaja, tetapi perlu audit hak akses sebelum produksi.
-5. Uji end-to-end dengan akun email nyata belum dilakukan. Pemeriksaan sintaks dan tautan otomatis bukan pengganti uji browser.
-6. Build saat ini adalah web responsif/PWA. APK Android native belum dibuat.
-7. Pull Request masih pada branch uji. Situs utama belum diganti oleh branch ini.
+1. Empat puluh soal lama yang formatnya rusak tetap nonaktif. Jangan mengaktifkannya kembali sebelum opsi, kunci, dan pembahasan diperiksa manusia.
+2. Stok soal sulit baru 2; sesi latihan minimal 5 soal sehingga filter sulit saja belum dapat dimulai.
+3. Supabase Free tidak menyediakan fitur Leaked Password Protection. Peringatan ini tidak berarti data proyek bocor; artinya Supabase belum menolak password yang diketahui pernah bocor. Fitur ini tersedia pada paket Pro ke atas. Tetapkan panjang password minimum dan persyaratan karakter yang kuat pada Auth jika pengaturan paket memungkinkan.
+4. Fungsi `submit_practice_answer` memakai `SECURITY DEFINER` secara sengaja agar server dapat memeriksa kunci jawaban privat. Fungsi memvalidasi sesi, status akun, jalur, opsi, kunci, dan kuota; hak eksekusinya dibatasi ke role yang diperlukan. Peringatan linter tetap muncul karena fungsi tersebut dapat dipanggil oleh pengguna terautentikasi.
+5. Uji end-to-end browser dengan akun peserta/admin dan pengiriman email nyata belum dilakukan. Pemilik proyek perlu menyelesaikan skenario A–F sebelum mengundang peserta umum.
+6. Build saat ini adalah web responsif/PWA, bukan APK Android native.
+7. Skor latihan adalah skor internal, bukan nilai resmi, prediksi, atau jaminan kelulusan seleksi Polri.
 
-## Kriteria siap dipakai untuk uji terbatas
+## Kriteria siap untuk uji terbatas
 
-Uji terbatas dapat dimulai setelah prasyarat URL/Auth disetel dan skenario A–E berhasil dengan akun peserta serta admin uji. Jangan membuka pendaftaran publik atau memasarkan sebagai produk siap produksi sebelum skenario keamanan, backup, dan uji perangkat nyata selesai.
+Aplikasi dapat masuk uji terbatas setelah URL/Auth dikonfigurasi, skenario A–F berhasil pada browser Android dan desktop, email konfirmasi/reset terbukti terkirim, serta akses admin dan pemisahan data peserta berhasil diuji. Jangan membuka pendaftaran publik sebelum seluruh uji tersebut selesai.
