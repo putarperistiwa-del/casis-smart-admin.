@@ -6,11 +6,12 @@ Platform belajar independen untuk persiapan seleksi Bintara Polri PTU dengan mat
 
 - Beranda/dashboard peserta: `index.html` (mengarahkan ke `dashboard.html`)
 - Dashboard peserta: `dashboard.html`
-- Profil dan pengaturan akun: `settings.html`
+- Akun (profil peserta): `profile.html`
+- Pengaturan akun dan keamanan: `settings.html` (dibuka dari halaman Akun)
 - Statistik progres: `statistik.html`
 - Materi belajar: `belajar.html`
 - Acuan ketentuan seleksi: `aturan-seleksi.html`
-- Ruang peserta, profil, catatan fisik, dan checklist: `peserta.html`
+- Ruang peserta, login, catatan fisik, dan checklist: `peserta.html`
 - Latihan mandiri: `latihan.html`
 - Simulasi CAT: `simulasi.html`
 - Panel admin: `admin.html`
@@ -20,7 +21,8 @@ Platform belajar independen untuk persiapan seleksi Bintara Polri PTU dengan mat
 
 ## Desain dan teknologi
 
-- Desain mobile-first navy/biru tua dan emas. Beranda telah dikunci sesuai keputusan produk; navigasi bawah tetap: Beranda, Tryout, Statistik, Pengaturan.
+- Desain mobile-first navy/biru tua dan emas. Beranda telah dikunci sesuai keputusan produk.
+- Navigasi bawah konsisten dengan empat menu: **Beranda, Tryout, Statistik, Akun**. Profil dan pengaturan akun digabung dalam tab Akun; halaman pengaturan tetap menjadi subhalaman.
 - HTML, CSS, JavaScript, Supabase Auth, PostgreSQL, RLS, Supabase JS SDK v2.
 - GitHub Actions dan GitHub Pages untuk build/publikasi web.
 - PWA manifest dan service worker. Build saat ini adalah web responsif/PWA; APK Android native belum dibuat.
@@ -32,7 +34,8 @@ Platform belajar independen untuk persiapan seleksi Bintara Polri PTU dengan mat
 - Audit terakhir: 15 tabel pada schema publik yang diperiksa memiliki RLS aktif; role anonim tidak memiliki hak SELECT langsung pada tabel-tabel tersebut.
 - Kunci jawaban disimpan di schema privat. Peserta tidak diberi akses langsung ke tabel kunci.
 - Trigger database mencegah peserta mengubah role, status aktif, dan tier langganan sendiri.
-- RPC `public.submit_practice_answer` memakai `SECURITY DEFINER` secara sengaja untuk memeriksa kunci privat. Fungsi memvalidasi sesi, status akun, jalur, opsi jawaban, kunci, dan kuota; hak eksekusi dibatasi untuk role yang diperlukan.
+- RPC `public.submit_practice_answer` memakai `SECURITY DEFINER` secara sengaja untuk memeriksa kunci privat. Fungsi memvalidasi sesi, status akun, jalur, opsi jawaban, kunci, dan kuota; hak eksekusinya dibatasi untuk role yang diperlukan.
+- Penyimpanan soal admin dan kunci jawaban menggunakan satu RPC transaksional agar keduanya tersimpan atau gagal bersama.
 - Supabase Free belum menyediakan Leaked Password Protection. Ini adalah kontrol tambahan yang belum aktif, bukan bukti bahwa data telah bocor.
 
 ## Status konten database (audit terakhir)
@@ -55,6 +58,7 @@ Sudah dilakukan:
 - Uji RPC latihan dan penilaian simulasi dalam transaksi yang di-rollback.
 - Uji trigger yang menolak peserta mengubah role menjadi admin.
 - Audit RLS dan hak akses tabel yang disebutkan di atas.
+- Validasi otomatis setelah perubahan penyimpanan soal admin atomik.
 
 Belum dilakukan:
 - Uji end-to-end browser dengan akun peserta dan admin nyata.
@@ -84,4 +88,3 @@ Workflow GitHub Actions menerbitkan halaman dari branch `main` setelah pemeriksa
 5. Periksa backup, log, kuota, serta proses moderasi konten.
 6. Tambahkan dan telaah soal oleh penelaah substansi; jangan mengaktifkan kembali 40 soal nonaktif sebelum diperbaiki dan divalidasi.
 7. Jangan membuka pendaftaran umum sebelum seluruh uji kritis berhasil.
-
