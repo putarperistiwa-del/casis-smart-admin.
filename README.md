@@ -1,70 +1,87 @@
 # BINTARA SMART
 
-Platform persiapan seleksi Bintara Polri PTU berkemampuan SPKT. Produk ini merupakan platform belajar independen, bukan aplikasi resmi Polri dan tidak menjamin kelulusan.
+Platform belajar independen untuk persiapan seleksi Bintara Polri PTU dengan materi yang relevan untuk fungsi SPKT. Produk ini bukan aplikasi resmi Polri, bukan kanal penerimaan, dan tidak menjamin kelulusan.
 
 ## Halaman aplikasi
-- Landing page publik: `index.html`
-- Dashboard peserta baru: `dashboard.html`
+
+- Beranda/dashboard peserta: `index.html` (mengarahkan ke `dashboard.html`)
+- Dashboard peserta: `dashboard.html`
 - Profil dan pengaturan akun: `settings.html`
-- Statistik progres peserta: `statistik.html`
-- Materi belajar interaktif: `belajar.html`
+- Statistik progres: `statistik.html`
+- Materi belajar: `belajar.html`
 - Acuan ketentuan seleksi: `aturan-seleksi.html`
-- Ruang peserta, autentikasi, profil, catatan fisik dan checklist: `peserta.html`
-- Latihan mandiri peserta (jawaban/pembahasan langsung): `latihan.html`\n- Simulasi CAT peserta: `simulasi.html`
-- Panel admin materi dan bank soal: `admin.html`
-- Checklist uji fungsional: `UJI-COBA.md`
+- Ruang peserta, profil, catatan fisik, dan checklist: `peserta.html`
+- Latihan mandiri: `latihan.html`
+- Simulasi CAT: `simulasi.html`
+- Panel admin: `admin.html`
 - Pengelola simulasi admin: `admin-simulasi.html`
-- Panduan penggunaan admin: `panduan-admin.html`
+- Panduan admin: `panduan-admin.html`
+- Checklist pengujian: `UJI-COBA.md`
 
-## Desain aplikasi
-- Dashboard mobile-first mengikuti referensi navy/biru tua dan emas: kartu profil, empat menu tes, target harian, dan navigasi bawah.
-- Nama, avatar (jika tersedia), progres materi, jumlah soal, dan aktivitas harian diambil dari data akun Supabase; tidak menggunakan skor atau hitung mundur rekaan.
+## Desain dan teknologi
 
-## Teknologi
-- HTML, CSS, JavaScript
-- Supabase Auth dan PostgreSQL
-- Supabase Row Level Security (RLS)
-- Supabase JavaScript SDK v2
-- GitHub Actions dan GitHub Pages
-- PWA manifest, ikon, dan service worker
-- Validasi sintaks JavaScript inline di GitHub Actions
+- Desain mobile-first navy/biru tua dan emas. Beranda telah dikunci sesuai keputusan produk; navigasi bawah tetap: Beranda, Tryout, Statistik, Pengaturan.
+- HTML, CSS, JavaScript, Supabase Auth, PostgreSQL, RLS, Supabase JS SDK v2.
+- GitHub Actions dan GitHub Pages untuk build/publikasi web.
+- PWA manifest dan service worker. Build saat ini adalah web responsif/PWA; APK Android native belum dibuat.
 
 ## Infrastruktur dan keamanan
-- Supabase Project Ref: `vcbhaxpbzhrqznqzwnsi`
-- Region: `ap-southeast-1`
-- Frontend hanya menggunakan Supabase publishable key.
-- Jangan pernah menaruh `service_role` atau secret key pada frontend, GitHub Pages, APK, atau repositori publik.
-- RLS aktif untuk seluruh tabel publik yang diperiksa.
-- Kunci jawaban berada di schema privat; peserta tidak memiliki akses langsung ke tabel kunci. Akses pengelolaan kunci dibatasi ke admin aktif.
-- Satu peringatan Auth tersisa: leaked-password protection tidak aktif pada paket Free. Supabase menyebut fitur ini tersedia pada Pro dan lebih tinggi. Lihat Security Advisor dan pertimbangkan upgrade bila perlindungan ini diperlukan.
 
-## Status konten database Bintara
-- 10 kategori inti Bintara aktif.
-- 11 modul pembelajaran Bintara dipublikasikan, mencakup administrasi, wawasan kebangsaan/pengetahuan umum, verbal-numerik-penalaran, Bahasa Inggris, pengenalan psikologi, kecermatan, kesamaptaan, komputer, mental ideologi, kesehatan, dan PMK. Modul psikologi dan kesamaptaan memuat catatan norma TA2026 yang secara eksplisit tercantum di pengumuman resmi.
-- 55 soal Bintara aktif tersimpan dengan kunci privat dan pembahasan. Audit terakhir menemukan 15 soal memiliki struktur opsi dan kunci yang valid; 40 soal lainnya tidak digunakan sampai opsi diperbaiki Admin. Belum tersedia soal sulit. Soal yang tidak lolos validasi tidak dipakai untuk menghitung hasil.
-- 4 simulasi diterbitkan setelah audit: tes awal 3 soal, akademik 6 soal, komputer 3 soal, dan mental ideologi 3 soal. Empat paket yang memuat soal dengan opsi rusak ditarik dari publikasi tanpa menghapus data.
-- 17 checklist persiapan aktif.
-- Panel admin dapat mengelola kategori, materi, bank soal, kunci jawaban, dan simulasi. Editor soal memakai input opsi A–E terstruktur serta filter audit berdasarkan teks, status, kategori, dan kesulitan.
-- Konten soal diberi label latihan orisinal. Tidak ada klaim sebagai soal resmi atau bocoran. Soal psikologi kognitif dipisahkan dari asesmen kepribadian; aplikasi tidak memberi skor MS/TMS psikologi resmi.
+- Supabase Project Ref: `vcbhaxpbzhrqznqzwnsi` (region `ap-southeast-1`).
+- Frontend hanya boleh menggunakan Supabase publishable key. Jangan menaruh `service_role` atau secret key di frontend, repositori, atau APK.
+- Audit terakhir: 15 tabel pada schema publik yang diperiksa memiliki RLS aktif; role anonim tidak memiliki hak SELECT langsung pada tabel-tabel tersebut.
+- Kunci jawaban disimpan di schema privat. Peserta tidak diberi akses langsung ke tabel kunci.
+- Trigger database mencegah peserta mengubah role, status aktif, dan tier langganan sendiri.
+- RPC `public.submit_practice_answer` memakai `SECURITY DEFINER` secara sengaja untuk memeriksa kunci privat. Fungsi memvalidasi sesi, status akun, jalur, opsi jawaban, kunci, dan kuota; hak eksekusi dibatasi untuk role yang diperlukan.
+- Supabase Free belum menyediakan Leaked Password Protection. Ini adalah kontrol tambahan yang belum aktif, bukan bukti bahwa data telah bocor.
 
-## Dasar regulasi dan keterkinian
-- Acuan resmi Bintara PTU/SPKT yang diverifikasi: Pengumuman Kapolri Peng/7/III/DIK.2.1./2026 tanggal 6 Maret 2026 dan perubahan Peng/13/III/DIK.2.1./2026 tanggal 12 Maret 2026.
-- Pengumuman TA2026 memuat area akademik: Pengetahuan Umum termasuk UU Kepolisian, Wawasan Kebangsaan, Penalaran Numerik, Bahasa Inggris; ujian komputer Word, Excel, PowerPoint; tes Mental Ideologi; kesehatan, kesamaptaan A/B, renang, antropometri, wawancara psikologi tahap II, PMK, administrasi akhir, supervisi dan sidang akhir.
-- Sampai pemeriksaan 12 Desember 2026, pengumuman umum Bintara TA2027 belum ditemukan pada portal resmi yang diperiksa. Jangan menganggap norma, jadwal, atau persyaratan TA2026 otomatis berlaku untuk TA2027. Perbarui halaman aturan dan metadata database setelah dokumen resmi TA2027 terbit.
+## Status konten database (audit terakhir)
 
-## Publikasi web
-Website: https://putarperistiwa-del.github.io/casis-smart-admin./
+- 10 kategori inti BINTARA aktif.
+- 11 modul pembelajaran BINTARA dipublikasikan.
+- 25 soal aktif dan lolos validasi struktur opsi A–E, kunci privat, kategori, dan pembahasan.
+- Komposisi 25 soal: 14 mudah, 9 sedang, 2 sulit. Stok soal sulit masih terlalu sedikit untuk sesi khusus 5 soal.
+- 40 soal lama dengan struktur opsi/kunci tidak valid telah dinonaktifkan, bukan dihapus.
+- Lima simulasi BINTARA telah diterbitkan. Paket tambahan: **Tryout Dasar Bintara PTU/SPKT — 10 Soal**, durasi 15 menit, tier Gratis.
+- Kuota latihan Gratis: 30 jawaban per hari berdasarkan WIB.
+- Statistik merangkum aktivitas latihan, akurasi, progres materi, simulasi, dan catatan fisik sesuai data yang tersedia.
+- Skor aplikasi adalah skor latihan internal, bukan nilai resmi atau prediksi kelulusan.
 
-Deployment:
-1. GitHub Actions menjalankan workflow `.github/workflows/pages.yml` pada setiap push ke `main`.
-2. Workflow memvalidasi JavaScript inline.
-3. GitHub Pages menerbitkan website setelah workflow sukses.
+## Pengujian yang sudah dan belum dilakukan
 
-## Catatan sebelum penggunaan komersial / produksi
-- Uji alur daftar, konfirmasi email, login, lupa password, pemulihan password dan logout pada perangkat nyata. Gunakan `UJI-COBA.md` sebagai daftar uji.
-- Pastikan URL GitHub Pages diizinkan pada Supabase Auth URL Configuration (Site URL dan Redirect URLs).
-- Pastikan admin aktif dapat masuk ke panel admin.
-- RPC `public.submit_practice_answer` memeriksa sesi login, status akun, jalur Bintara, validitas opsi dan kunci privat, mencatat jawaban, serta menerapkan kuota Gratis 30 soal per hari (WIB).\n- Migrasi RPC tersedia di `database/20261213_practice_answer_rpc.sql` dan telah diterapkan pada proyek Supabase yang terhubung. Uji transaksi benar/salah dilakukan dalam transaksi yang di-rollback; belum ada uji end-to-end melalui browser dengan sesi pengguna nyata.\n- Audit RLS, penilaian simulasi, backup, dan log secara berkala.
-- Tambahkan konten soal dengan penelaah substansi; 15 soal valid saat ini belum merupakan bank soal penuh. Distribusi kesulitan 30/50/20 belum dapat diterapkan karena belum ada soal sulit.
-- Validasi norma penilaian dan persyaratan hanya setelah dokumen penerimaan resmi tahun berjalan diterbitkan.
-- PWA dapat dipasang melalui browser Android. Paket Play Store / APK native belum dibuat dan memerlukan proses packaging serta pengujian tersendiri.
+Sudah dilakukan:
+- Validasi otomatis sintaks JavaScript dan tautan lokal melalui GitHub Actions.
+- Validasi 25 soal aktif beserta opsi, kunci, kategori, dan pembahasan.
+- Uji RPC latihan dan penilaian simulasi dalam transaksi yang di-rollback.
+- Uji trigger yang menolak peserta mengubah role menjadi admin.
+- Audit RLS dan hak akses tabel yang disebutkan di atas.
+
+Belum dilakukan:
+- Uji end-to-end browser dengan akun peserta dan admin nyata.
+- Pembuktian email konfirmasi dan reset password benar-benar terkirim.
+- Uji CRUD admin melalui browser.
+- Uji instalasi dan perilaku PWA pada perangkat Android nyata.
+- Uji penuh pada berbagai ukuran layar dan pemeriksaan console/network.
+
+Lihat `UJI-COBA.md` untuk prosedur dan kriteria UAT. Pengujian SQL/RPC bukan pengganti pengujian browser menggunakan sesi pengguna sungguhan.
+
+## Ketentuan dan keterkinian
+
+Ketentuan seleksi dapat berubah setiap tahun. Materi dan aturan harus diperbarui setelah dokumen resmi penerimaan tahun berjalan diterbitkan. Jangan menganggap persyaratan atau norma tahun sebelumnya otomatis berlaku untuk tahun berikutnya. Verifikasi melalui kanal resmi Polri sebelum digunakan sebagai acuan.
+
+## Publikasi
+
+Website GitHub Pages: https://putarperistiwa-del.github.io/casis-smart-admin./
+
+Workflow GitHub Actions menerbitkan halaman dari branch `main` setelah pemeriksaan build berhasil. Repositori saat ini berstatus publik; jangan menyimpan rahasia, kredensial, data pribadi peserta, atau secret Supabase di dalamnya.
+
+## Sebelum uji terbatas atau penggunaan produksi
+
+1. Selesaikan skenario A–F dalam `UJI-COBA.md` pada Android dan desktop.
+2. Verifikasi Supabase Auth Site URL dan Redirect URLs.
+3. Uji pemisahan data antar-peserta dan penolakan akses admin untuk role peserta.
+4. Uji email konfirmasi, reset password, logout, dan pemulihan sesi.
+5. Periksa backup, log, kuota, serta proses moderasi konten.
+6. Tambahkan dan telaah soal oleh penelaah substansi; jangan mengaktifkan kembali 40 soal nonaktif sebelum diperbaiki dan divalidasi.
+7. Jangan membuka pendaftaran umum sebelum seluruh uji kritis berhasil.
+
