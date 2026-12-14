@@ -148,6 +148,12 @@ body{background:var(--paper);color:var(--ink);padding-bottom:calc(84px + env(saf
  .profile-score{padding-left:7px!important}
  .profile-score-value{font-size:15px!important}
 }
+
+.profile-login-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:9px;padding:7px 15px;border:1px solid #d4ad45;border-radius:999px;background:linear-gradient(105deg,#09264a,#123d69);color:#fff;font-size:11px;font-weight:800;line-height:1.2;box-shadow:0 2px 6px #0b29451c}
+.profile-login-btn:focus-visible{outline:3px solid #e8c75c;outline-offset:2px}
+.profile-card.profile-guest .verified{display:none}
+.profile-card.profile-guest .profile-score-value{font-size:12px;white-space:normal;line-height:1.35}
+@media(max-width:380px){.profile-login-btn{padding:6px 10px;font-size:10px;margin-top:7px}}
 </style><link rel="stylesheet" href="./app-theme.css"><link rel="stylesheet" href="./bottom-nav.css">
 <style>
 .daily-progress-row .progress-ring,.daily-count,.daily-foot{display:none!important}.daily-progress-row{display:block!important}.daily-percent{font-size:16px!important}.daily-card{padding:13px 14px!important;margin-top:14px!important}.daily-heading{margin-bottom:8px!important}.daily-bar{margin:8px 0 10px!important}.mission-list{gap:6px!important}.mission{font-size:10px!important}.practice-shortcut{min-height:44px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;margin:13px 0 0;text-align:left}.practice-shortcut h3{font-size:13px;margin:0}.practice-shortcut>span{font-size:20px;line-height:1}.profile-subtitle,.profile-score-note{display:none!important}
@@ -170,7 +176,7 @@ body{background:var(--paper);color:var(--ink);padding-bottom:calc(84px + env(saf
   <div class="avatar-shell"><div class="avatar" id="avatar">BS</div><span class="avatar-status"></span></div>
   <div>
    <div class="profile-name-row"><h1 class="profile-name" id="profileName">Memuat profil...</h1><span class="verified" title="Profil aktif">✓</span></div>
-   <span class="track-pill" id="trackPill">Bintara PTU/SPKT</span>
+   <span class="track-pill" id="trackPill">Bintara PTU/SPKT</span>\n   <a class="profile-login-btn" id="profileLoginBtn" href="./peserta.html?next=dashboard.html" hidden>Login Peserta <span aria-hidden="true">→</span></a>
    <div class="profile-progress"><span id="profileProgress"></span></div>
    <p class="profile-meta" id="profileMeta">Memuat progres belajar...</p>
   </div>
@@ -238,7 +244,7 @@ function updateMissionProgress(tasks){
 async function boot(){
  const {data:{session},error:sessionError}=await db.auth.getSession();
  if(sessionError){showError('Sesi tidak dapat diperiksa: '+sessionError.message);return;}
- if(!session){location.replace('./peserta.html?next=dashboard.html');return;}
+ if(!session){\n  const card=el('profileName').closest('.profile-card');\n  card.classList.add('profile-guest');\n  el('profileName').textContent='Peserta belum login';\n  el('trackPill').textContent='Bintara PTU/SPKT';\n  el('profileLoginBtn').hidden=false;\n  el('scoreCaption').textContent='Akses nilai dan progres';\n  el('scoreValue').textContent='Login untuk melihat';\n  el('pageMsg').textContent='Login untuk menyimpan latihan dan melihat progres akun.';\n  return;\n }
  const user=session.user;
  const wibNow=new Date(Date.now()+7*60*60*1000);const todayStart=new Date(Date.UTC(wibNow.getUTCFullYear(),wibNow.getUTCMonth(),wibNow.getUTCDate())-7*60*60*1000);const tomorrow=new Date(todayStart.getTime()+24*60*60*1000);
  const [profileResult,categoriesResult,modulesResult,questionsResult,checklistResult,progressResult,attemptsResult,fitnessResult,checkProgressResult,dailyPracticeResult]=await Promise.all([
