@@ -2,7 +2,7 @@
   "name": "BINTARA SMART",
   "short_name": "BINTARA",
   "description": "Belajar • Berlatih • Siap Seleksi. Bimbingan belajar independen untuk persiapan seleksi Bintara Polri PTU/SPKT.",
-  "start_url": "./index.html",
+  "start_url": "./dashboard.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
