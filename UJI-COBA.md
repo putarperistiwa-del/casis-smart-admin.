@@ -7,7 +7,7 @@ Dokumen ini adalah panduan pemeriksaan akhir untuk build web responsif/PWA BINTA
 - Frontend telah dipublikasikan melalui GitHub Pages. Pemeriksaan GitHub Actions untuk sintaks JavaScript inline dan tautan lokal telah berhasil.
 - Desain Beranda/dashboard dikunci. Perubahan teknis dan halaman Statistik tidak mengubah desain Beranda.
 - Navigasi bawah menggunakan empat menu tetap: Beranda, Tryout, Statistik, Pengaturan.
-- PWA menggunakan service worker cache v22; aplikasi dapat dipasang dari browser Android yang mendukung instalasi PWA. APK Android native belum dibuat.
+- PWA menggunakan service worker cache v23; aplikasi dapat dipasang dari browser Android yang mendukung instalasi PWA. APK Android native belum dibuat.
 - Supabase project aktif. Seluruh tabel yang diaudit memiliki RLS aktif.
 - Bank soal BINTARA: 25 soal aktif; seluruhnya memiliki format opsi valid, kunci jawaban privat, kategori, dan pembahasan. Sebanyak 40 soal lama yang formatnya rusak dinonaktifkan, bukan dihapus.
 - Komposisi soal aktif: 14 mudah, 9 sedang, 2 sulit. Filter kategori dan subkategori sudah diisi dengan kategori database yang sesuai.
@@ -110,7 +110,7 @@ Catatan: pembatasan satu simulasi Gratis per 24 jam belum diimplementasikan. Jan
 - Pastikan peserta tidak dapat membaca atau mengubah data peserta lain.
 - Uji layout pada lebar layar 360 px, 390 px, tablet, dan desktop.
 - Periksa console browser dan Network untuk error 4xx/5xx yang tidak diharapkan.
-- Pastikan cache PWA diperbarui ke v22 setelah versi baru terpasang.
+- Pastikan cache PWA diperbarui ke v23 setelah versi baru terpasang.
 
 ## Peringatan dan batasan yang masih berlaku
 
