@@ -1,0 +1,72 @@
+/* Sistem visual bersama BINTARA SMART — diterapkan pada empat halaman utama */
+:root{
+ --bs-navy:#071f3d;--bs-navy-2:#10345b;--bs-gold:#d9ae3d;--bs-gold-2:#f0cb65;
+ --bs-paper:#f1f4f8;--bs-ink:#172b46;--bs-muted:#68778b;--bs-line:#e3e8ef;
+ --bs-shadow:0 4px 14px rgba(13,38,66,.10)
+}
+*{box-sizing:border-box}
+html{background:var(--bs-paper)}
+body{background:var(--bs-paper)!important;color:var(--bs-ink)!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+.app-header,.top{
+ background:linear-gradient(110deg,#061b36,#0b2b50)!important;color:#fff!important;
+ border:0!important;border-bottom:0!important;
+ padding:calc(13px + env(safe-area-inset-top)) max(16px,calc((100% - 850px)/2)) 16px!important;
+ min-height:78px
+}
+.app-header{padding-left:0!important;padding-right:0!important}
+.app-header .header-inner{width:min(940px,calc(100% - 30px));margin:auto}
+.app-header .brand,.top .brand{color:var(--bs-gold-2)!important;font-weight:850!important;letter-spacing:.01em}
+.app-header .brand{font-size:22px!important}
+.app-header .brand img{width:48px!important;height:48px!important}
+.top .brand{font-size:21px!important}
+.top .brand img{width:42px;height:42px;object-fit:contain}
+.top h1{color:#fff!important;font-size:21px!important;font-weight:850!important;margin:12px 0 3px!important}
+.top p{color:#d1dbea!important;margin:0!important;font-size:12px!important}
+.top a{color:#f0cb65!important}
+.app-header .icon-btn{color:var(--bs-gold-2)!important}
+.page,.wrap{width:min(850px,calc(100% - 28px))!important;max-width:850px!important;margin:18px auto 28px!important}
+.card,.metric,.hero{
+ background:#fff!important;color:var(--bs-ink)!important;border:1px solid var(--bs-line)!important;
+ border-radius:16px!important;box-shadow:var(--bs-shadow)!important
+}
+.metric{padding:15px!important}
+.metric small,.metric span,.muted,.top .muted{color:var(--bs-muted)!important}
+.metric strong{color:var(--bs-navy)!important}
+.heading,.card h2{color:#183453!important;font-weight:850!important}
+.bar{background:#e5e9ef!important}
+.bar span{background:linear-gradient(90deg,#d9ae3d,#f0cb65)!important}
+.empty{background:#f7f9fc!important;border-color:#d7e0ea!important;color:var(--bs-muted)!important}
+.item{border-color:#edf0f4!important}
+.score{color:#183d62!important}
+.tag{background:#fbf6e9!important;border-color:#eadcb8!important;color:#765d22!important}
+.toplinks a,button:not(.icon-btn){border-radius:10px!important}
+.toplinks a{background:var(--bs-navy-2)!important;color:white!important}
+button:not(.icon-btn){background:var(--bs-navy-2);color:white}
+button.secondary{background:#eef2f7!important;color:#17395d!important;border:1px solid var(--bs-line)!important}
+.field,select{border:1px solid #d4dce6!important;border-radius:10px!important;background:#fff!important;color:var(--bs-ink)!important}
+.hero{padding:17px!important}
+.hero h1{color:var(--bs-ink)!important}
+.hero p{color:var(--bs-muted)!important}
+.meta div{background:#f7f9fc!important;border:1px solid #edf0f4}
+.notice{border-radius:10px}
+#simList .card{
+ background:linear-gradient(145deg,#123e6b,#082447)!important;color:#fff!important;
+ border:1px solid #365d82!important;border-radius:16px!important;box-shadow:0 4px 10px #0b29451c!important
+}
+#simList .card h2,#simList .card h3,#simList .card strong{color:#fff!important}
+#simList .card .muted,#simList .card small{color:#dbe6f2!important}
+#simList .card button{background:#d9ae3d!important;color:#172b46!important}
+#test .card,#result .card{background:#fff!important;color:var(--bs-ink)!important}
+#test .question{border-color:#e5eaf0!important}
+#test .option{background:#f7f9fc!important;color:var(--bs-ink)!important;border:1px solid #dbe3ec!important}
+#test .option:has(input:checked){background:#edf3f9!important;border-color:#173f70!important}
+#test .timer{color:#173f70!important}
+#login .card{background:#fff!important}
+@media(max-width:560px){
+ .top{padding:calc(12px + env(safe-area-inset-top)) 14px 14px!important;min-height:70px}
+ .top .brand{font-size:19px!important}
+ .page,.wrap{width:calc(100% - 24px)!important;margin-top:14px!important}
+ .metric{padding:12px!important}
+ .metric strong{font-size:23px!important}
+ .hero{padding:14px!important}
+}
