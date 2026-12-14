@@ -45,7 +45,7 @@ Platform belajar independen untuk persiapan seleksi Bintara Polri PTU dengan mat
 - 25 soal aktif dan lolos validasi struktur opsi A–E, kunci privat, kategori, dan pembahasan.
 - Komposisi 25 soal: 14 mudah, 9 sedang, 2 sulit. Stok soal sulit masih terlalu sedikit untuk sesi khusus 5 soal.
 - 40 soal lama dengan struktur opsi/kunci tidak valid telah dinonaktifkan, bukan dihapus.
-- Lima simulasi BINTARA telah diterbitkan. Paket tambahan: **Tryout Dasar Bintara PTU/SPKT — 10 Soal**, durasi 15 menit, tier Gratis.
+- Lima simulasi BINTARA telah diterbitkan: **Tes Awal Bintara PTU/SPKT — 3 Soal** (5 menit), **Tryout Dasar Bintara PTU/SPKT — 10 Soal** (15 menit), Latihan Ujian Komputer (3 soal), Latihan Mental Ideologi (3 soal), dan Latihan Akademik CAT (6 soal). Seluruh paket yang tercantum berstatus Gratis. Tiga soal pada Tes Awal dapat dikelola admin melalui Bank Soal; perubahan soal harus tetap melalui validasi opsi, kunci privat, kategori, dan pembahasan.
 - Kuota latihan Gratis: 30 jawaban per hari berdasarkan WIB.
 - Statistik merangkum aktivitas latihan, akurasi, progres materi, simulasi, dan catatan fisik sesuai data yang tersedia.
 - Skor aplikasi adalah skor latihan internal, bukan nilai resmi atau prediksi kelulusan.
