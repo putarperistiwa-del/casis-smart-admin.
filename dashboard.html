@@ -166,55 +166,50 @@ body{background:var(--paper);color:var(--ink);padding-bottom:calc(84px + env(saf
   <div class="avatar-shell"><div class="avatar" id="avatar">BS</div><span class="avatar-status"></span></div>
   <div>
    <div class="profile-name-row"><h1 class="profile-name" id="profileName">Memuat profil...</h1><span class="verified" title="Profil aktif">✓</span></div>
-   <p class="profile-subtitle">Persiapan Seleksi Polri</p>
-   <span class="track-pill" id="trackPill">Calon Bintara · PTU/SPKT</span>
+   <span class="track-pill" id="trackPill">Bintara PTU/SPKT</span>
    <div class="profile-progress"><span id="profileProgress"></span></div>
    <p class="profile-meta" id="profileMeta">Memuat progres belajar...</p>
   </div>
-  <div class="profile-score"><div><div class="profile-score-label" id="scoreCaption">Rata-rata nilai tryout</div><div class="profile-score-value" id="scoreValue">—</div><div class="profile-score-note">Berdasarkan simulasi yang telah dinilai</div></div></div>
+  <div class="profile-score"><div><div class="profile-score-label" id="scoreCaption">Rata-rata nilai tryout</div><div class="profile-score-value" id="scoreValue">—</div></div></div>
  </section>
 
- <section class="daily-banner" aria-label="Latihan harian"><span class="clock" aria-hidden="true">⌛</span><a href="./latihan.html">LATIHAN HARIAN&nbsp; · &nbsp;TINGKATKAN DIRI SETIAP HARI&nbsp; →</a></section>
-
- <h2 class="section-title">MENU LATIHAN UTAMA</h2>
+ <h2 class="section-title">Pilih latihan</h2>
  <section class="training-grid" aria-label="Menu latihan utama">
   <a class="training-card" href="./simulasi.html?area=akademik">
    <img src="./assets/icon-academic.svg" alt="">
-   <h3>Tes Akademik</h3><p>Wawasan Kebangsaan, PU, Numerik, Bahasa Inggris, Komputer</p>
+   <h3>Tes Akademik</h3><p>Pengetahuan dan kemampuan dasar</p>
    <span class="card-action"><span id="academicMeta">Memuat soal...</span><b>→</b></span>
   </a>
   <a class="training-card" href="./simulasi.html?area=psikologi">
    <img src="./assets/icon-psychology.svg" alt="">
-   <h3>Tes Psikologi</h3><p>Penalaran Kognitif, Kecermatan, Pengenalan Psikologi</p>
+   <h3>Tes Psikologi</h3><p>Kognitif dan kecermatan</p>
    <span class="card-action"><span id="psychMeta">Memuat latihan...</span><b>→</b></span>
   </a>
   <a class="training-card" href="./peserta.html#fitnessDate">
    <img src="./assets/icon-physical.svg" alt="">
-   <h3>Tes Jasmani</h3><p>Kesamaptaan A &amp; B, lari, kekuatan, kelincahan</p>
+   <h3>Tes Jasmani</h3><p>Lari dan kesamaptaan</p>
    <span class="card-action"><span id="physicalMeta">Memuat panduan...</span><b>→</b></span>
   </a>
   <a class="training-card" href="./belajar.html?area=kesehatan">
    <img src="./assets/icon-health.svg" alt="">
-   <h3>Tes Kesehatan</h3><p>Rikkes I &amp; II, edukasi pemeriksaan, checklist</p>
+   <h3>Tes Kesehatan</h3><p>Rikkes dan checklist</p>
    <span class="card-action"><span id="healthMeta">Memuat checklist...</span><b>→</b></span>
   </a>
  </section>
 
- <section class="practice-shortcut" aria-label="Latihan mandiri"><div><h3>Latihan Mandiri</h3><p>Kerjakan soal per kategori dan lihat pembahasan setelah menjawab.</p></div><a href="./latihan.html">Mulai Latihan →</a></section>
+ <a class="practice-shortcut" href="./latihan.html" aria-label="Mulai latihan soal"><h3>Latihan soal</h3><span aria-hidden="true">→</span></a>
 
  <section class="daily-card" aria-label="Target harian">
- <h2 class="daily-heading"><span aria-hidden="true">◎</span> TARGET HARIAN</h2>
+ <h2 class="daily-heading"><span aria-hidden="true">◎</span> Target hari ini</h2>
  <div class="daily-progress-row"><div class="progress-ring" id="dailyRing"><span id="dailyRingText">0/4</span></div><div><div class="daily-percent" id="dailyPercent">0% Selesai</div><div class="daily-count" id="dailyCount">0 dari 4 Misi Hari Ini</div></div></div>
  <div class="daily-bar"><span id="dailyBar"></span></div>
  <div class="mission-list" id="missionList"></div>
  <div class="daily-foot" id="dailyStatus">Selesaikan misi harian secara bertahap.</div>
 </section>
-<section class="streak-card" aria-label="Konsistensi latihan">
- <div class="streak-icon" aria-hidden="true">↗</div><div><span class="eyebrow">KONSISTENSI</span><h2>Latihan Berkelanjutan</h2><p>Progres misi diperbarui dari aktivitas yang tersimpan di akun.</p></div>
-</section>
+
 
  
- <div id="pageMsg" class="disclaimer">BINTARA SMART adalah platform persiapan independen, bukan aplikasi resmi Polri. Soal latihan merupakan konten orisinal.</div>
+ <div id="pageMsg" class="disclaimer">Platform latihan independen. Bukan aplikasi resmi Polri.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -274,7 +269,7 @@ async function boot(){
  el('scoreCaption').textContent=average?'Skor tryout rata-rata':'Belum ada nilai tryout';
  el('avatar').textContent=initials(name);
  if(safeImage(p.avatar_url)){const photo=document.createElement('img');photo.src=p.avatar_url;photo.alt='Foto profil';el('avatar').replaceChildren(photo);}
- el('trackPill').textContent='Paket '+String(p.subscription_tier||'GRATIS').toUpperCase();
+ el('trackPill').textContent='Bintara PTU/SPKT';
  el('profileProgress').style.width=completion+'%';
  el('profileMeta').textContent=average?'Rata-rata skor simulasi: '+average+' · '+completedModules+' dari '+modules.length+' materi selesai':completedModules+' dari '+modules.length+' materi selesai · Belum ada skor simulasi';
 
@@ -309,3 +304,6 @@ el('notificationBtn').addEventListener('click',()=>{const panel=el('notification
 boot();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script><script src="./bottom-nav.js"></script></body></html>
+<style>
+.daily-progress-row .progress-ring,.daily-count,.daily-foot{display:none!important}.daily-progress-row{display:block!important}.daily-percent{font-size:16px!important}.daily-card{padding:13px 14px!important;margin-top:14px!important}.daily-heading{margin-bottom:8px!important}.daily-bar{margin:8px 0 10px!important}.mission-list{gap:6px!important}.mission{font-size:10px!important}.practice-shortcut{min-height:44px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;margin:13px 0 0;text-align:left}.practice-shortcut h3{font-size:13px;margin:0}.practice-shortcut>span{font-size:20px;line-height:1}.profile-subtitle,.profile-score-note{display:none!important}
+</style>
