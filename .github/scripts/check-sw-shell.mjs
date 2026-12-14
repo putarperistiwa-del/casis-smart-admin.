@@ -3,14 +3,17 @@ import { resolve } from "node:path";
 
 const root = process.cwd();
 const source = await readFile(resolve(root, "sw.js"), "utf8");
-const match = source.match(/const\\s+SHELL\\s*=\\s*\\[([\\s\\S]*?)\\];/);
-if (!match) {
+const start = source.indexOf("const SHELL = [");
+const end = start < 0 ? -1 : source.indexOf("];", start);
+if (start < 0 || end < 0) {
   console.error("Could not find the static SHELL asset list in sw.js.");
   process.exit(1);
 }
 
-const assets = [...match[1].matchAll(/["'](\\.\\/[^"']+)["']/g)]
-  .map(([, path]) => path);
+const shellText = source.slice(start, end);
+const assets = [...shellText.matchAll(/["']([^"']+)["']/g)]
+  .map(([, path]) => path)
+  .filter(path => path.startsWith("./") && path !== "./");
 if (!assets.length) {
   console.error("The service-worker SHELL list is empty or unreadable.");
   process.exit(1);
@@ -18,9 +21,8 @@ if (!assets.length) {
 
 const missing = [];
 for (const asset of new Set(assets)) {
-  const localPath = asset.replace(/^\\.\\//, "");
   try {
-    await access(resolve(root, localPath));
+    await access(resolve(root, asset.slice(2)));
   } catch {
     missing.push(asset);
   }
