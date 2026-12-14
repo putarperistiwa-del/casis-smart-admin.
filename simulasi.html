@@ -39,7 +39,7 @@ const URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
 const KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
 const db=window.supabase.createClient(URL,KEY);
 const $=id=>document.getElementById(id);
-let user=null,profile=null,tracks=[],simulations=[],activeAttempt=null,activeQuestions=[],answers={},questionStarted={},timerHandle=null,deadline=null;
+let user=null,profile=null,tracks=[],simulations=[],activeAttempt=null,activeQuestions=[],answers={},questionStarted={},timerHandle=null,deadline=null,submittingAttempt=false;
 function show(id){['loading','login','home','test','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
 function msg(id,text,cls='notice'){$(id).textContent=text;$(id).className=cls;}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -74,7 +74,7 @@ async function startSimulation(id){
  if(malformed.length){msg('homeMsg','Simulasi belum dapat dimulai: '+malformed.length+' soal memiliki format opsi yang perlu diperbaiki Admin.');return;}
  const {data:attempt,error:ae}=await db.from('simulation_attempts').insert({simulation_id:id,track_id:sim.track_id}).select('id').single();
  if(ae){msg('homeMsg','Tidak dapat memulai: '+ae.message);return;}
- activeAttempt=attempt.id;answers={};questionStarted={};activeQuestions.forEach(q=>questionStarted[q.id]=Date.now());
+ activeAttempt=attempt.id;submittingAttempt=false;$('cancelBtn').disabled=false;answers={};questionStarted={};activeQuestions.forEach(q=>questionStarted[q.id]=Date.now());
  $('testTitle').textContent=sim.title;$('testDesc').textContent=sim.description||'Kerjakan seluruh soal sebelum waktu habis.';
  $('questions').innerHTML=activeQuestions.map((q,i)=>renderQuestion(q,i)).join('');
  $('testMsg').textContent='';show('test');
@@ -120,17 +120,17 @@ $('questions').onchange=e=>{
  }
 };
 async function submitAttempt(auto=false){
- if(!activeAttempt)return;
- $('submitBtn').disabled=true;msg('testMsg',auto?'Waktu habis. Mengirim jawaban...':'Mengirim jawaban...');
+ if(!activeAttempt||submittingAttempt)return;
+ submittingAttempt=true;$('submitBtn').disabled=true;$('cancelBtn').disabled=true;msg('testMsg',auto?'Waktu habis. Mengirim jawaban...':'Mengirim jawaban...');
  clearInterval(timerHandle);
- for(const q of activeQuestions){if(!(q.id in answers))continue;const elapsed=Math.max(0,Date.now()-(questionStarted[q.id]||Date.now()));const {error}=await db.from('simulation_answers').upsert({attempt_id:activeAttempt,question_id:q.id,answer_payload:answers[q.id],response_time_ms:elapsed},{onConflict:'attempt_id,question_id'});if(error){msg('testMsg','Gagal menyimpan jawaban: '+error.message,'bad');$('submitBtn').disabled=false;return;}}
+ for(const q of activeQuestions){if(!(q.id in answers))continue;const elapsed=Math.max(0,Date.now()-(questionStarted[q.id]||Date.now()));const {error}=await db.from('simulation_answers').upsert({attempt_id:activeAttempt,question_id:q.id,answer_payload:answers[q.id],response_time_ms:elapsed},{onConflict:'attempt_id,question_id'});if(error){msg('testMsg','Gagal menyimpan jawaban: '+error.message,'bad');submittingAttempt=false;$('submitBtn').disabled=false;$('cancelBtn').disabled=false;return;}}
  const {data,error}=await db.rpc('submit_simulation_attempt',{p_attempt_id:activeAttempt});
- if(error){msg('testMsg','Gagal menilai simulasi: '+error.message,'bad');$('submitBtn').disabled=false;return;}
+ if(error){msg('testMsg','Gagal menilai simulasi: '+error.message,'bad');submittingAttempt=false;$('submitBtn').disabled=false;$('cancelBtn').disabled=false;return;}
  $('resultBody').innerHTML='<p class="timer">Nilai: '+esc(data.score)+'</p><div class="grid"><div class="tile"><b>'+esc(data.correct)+'</b><p class="muted">Benar</p></div><div class="tile"><b>'+esc(data.incorrect)+'</b><p class="muted">Salah</p></div><div class="tile"><b>'+esc(data.unanswered)+'</b><p class="muted">Tidak dijawab</p></div><div class="tile"><b>'+esc(data.total_questions)+'</b><p class="muted">Total soal</p></div></div><p class="muted">Nilai dihitung dari jumlah jawaban benar dibandingkan jumlah soal. Ini merupakan penilaian latihan BINTARA SMART, bukan nilai resmi seleksi Polri.</p>';
- $('submitBtn').disabled=false;activeAttempt=null;show('result');
+ $('submitBtn').disabled=false;$('cancelBtn').disabled=false;activeAttempt=null;submittingAttempt=false;show('result');
 }
 $('submitBtn').onclick=()=>submitAttempt(false);
-$('cancelBtn').onclick=()=>{if(confirm('Keluar dari tampilan tes? Percobaan ini tidak dinilai dan tetap tercatat sebagai belum selesai.')){clearInterval(timerHandle);activeAttempt=null;show('home');}};
+$('cancelBtn').onclick=()=>{if(submittingAttempt)return;if(confirm('Keluar dari tampilan tes? Percobaan ini tidak dinilai dan tetap tercatat sebagai belum selesai.')){clearInterval(timerHandle);activeAttempt=null;show('home');}};
 $('backBtn').onclick=()=>{show('home');};
 $('loginBtn').onclick=async()=>{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg('loginMsg',error.message,'bad');return;}user=data.user;await loadHome();};
 $('logout').onclick=async()=>{await db.auth.signOut();user=null;show('login');};
