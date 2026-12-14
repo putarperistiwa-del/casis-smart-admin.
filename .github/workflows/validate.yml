@@ -23,3 +23,5 @@ jobs:
         run: node .github/scripts/check-inline-js.mjs
       - name: Validate local page references
         run: node .github/scripts/check-local-links.mjs
+      - name: Validate PWA service-worker shell assets
+        run: node .github/scripts/check-sw-shell.mjs
