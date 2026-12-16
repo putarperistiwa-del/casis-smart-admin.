@@ -262,7 +262,7 @@ $('prevQuestionBtn')?.addEventListener('click',()=>goToQuestion(currentQuestionI
 $('nextQuestionBtn')?.addEventListener('click',()=>goToQuestion(currentQuestionIndex+1));
 $('cancelBtn').onclick=()=>{if(submittingAttempt)return;if(confirm('Keluar dari tampilan tes? Jawaban tersimpan tetap dipertahankan dan simulasi dapat dilanjutkan nanti.')){clearInterval(timerHandle);activeAttempt=null;activeQuestions=[];answers={};show('home');loadHome();}};
 $('backBtn').onclick=()=>{show('home');loadHome();};
-$('logout').onclick=async()=>{if(!confirm('Apakah kamu yakin ingin keluar dari akun?'))return;await db.auth.signOut();user=null;location.replace('./dashboard.html');};
+$('logout').onclick=async()=>{if(!confirm('Apakah kamu yakin ingin keluar dari akun?'))return;await db.auth.signOut();localStorage.removeItem('bintara-session-seen');user=null;location.replace('./dashboard.html');};
 window.addEventListener('online',async()=>{if(activeAttempt){try{await syncAnswers();if(deadline&&Date.now()>=deadline)await submitAttempt(true);}catch(error){msg('testMsg','Koneksi kembali, tetapi sinkronisasi belum berhasil: '+error.message,'bad');}}});
 window.addEventListener('offline',()=>{if(activeAttempt)msg('testMsg','Koneksi terputus. Simpanan lokal aktif; tes akan dikirim setelah koneksi kembali.','bad');});
 window.addEventListener('beforeunload',e=>{if(activeAttempt&&!submittingAttempt){e.preventDefault();e.returnValue='';}});
