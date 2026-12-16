@@ -159,6 +159,7 @@ async function boot(){
  const {data:{session},error}=await db.auth.getSession();
  if(error){show('auth');setMsg('authMsg','Sesi tidak dapat diperiksa: '+error.message);return;}
  if(recoveryMode&&!errorCode){show('recovery');return;}
+ if(query.get('flow')==='recovery'&&!errorCode){recoveryMode=true;show('recovery');return;}
  if(errorCode&&query.get('flow')==='recovery'){
   show('auth');$('loginFields').classList.add('hidden');$('signupFields').classList.add('hidden');$('resetFields').classList.remove('hidden');
   $('resetEmail').value=query.get('email')||'';setMsg('resetMsg','Tautan reset password kedaluwarsa atau tidak valid. Minta tautan reset baru.',false);return;
@@ -171,7 +172,6 @@ async function boot(){
   setMsg('confirmationMsg',expired?'Tautan konfirmasi kedaluwarsa atau sudah digunakan. Jika akun belum aktif, minta tautan baru. Jika sudah aktif, kembali ke Login.':'Tautan konfirmasi tidak valid. Kamu dapat meminta tautan baru atau kembali ke Login.',false);
   return;
  }
- if(query.get('flow')==='recovery'){show('recovery');return;}
  show('auth');
  if(query.get('expired')==='1')setMsg('authMsg','Sesi kamu telah berakhir. Silakan login kembali.');
  if(query.get('type')==='signup'||query.get('flow')==='confirmed')setMsg('authMsg','Email berhasil diverifikasi. Silakan login untuk melanjutkan.',true);
