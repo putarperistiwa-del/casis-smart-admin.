@@ -94,7 +94,8 @@ async function boot(){
  const allPractice=practiceRes.data||[],allAttempts=attemptRes.data||[];
  const anyActivity=allPractice.length>0||allAttempts.length>0;
  if(!anyActivity){$('statsContent').innerHTML='';return;}
- const completedPractice=allPractice.filter(s=>s.status==='completed'&&s.session_kind==='regular'&&s.completed_at);
+ const completedPracticeAll=allPractice.filter(s=>s.status==='completed'&&s.completed_at);
+ const completedPractice=completedPracticeAll.filter(s=>s.session_kind==='regular');
  const completedCat=allAttempts.filter(a=>a.status==='graded'&&a.graded_at);
  const activePractice=allPractice.some(s=>s.status==='in_progress');
  const activeCat=allAttempts.some(a=>a.status==='in_progress');
@@ -148,15 +149,15 @@ async function boot(){
   $(target).innerHTML=metricRows(summarize(latest));
  }
 
- const completedAny=completedPractice.length>0||completedCat.length>0;
+ const completedAny=completedPracticeAll.length>0||completedCat.length>0;
  if(completedAny){
   const uniqueMaterials=new Set([
    ...completedPractice.map(s=>'practice|'+s.material_key),
    ...completedCat.map(a=>'cat|'+a.simulation_id)
   ]);
-  const has90=completedPractice.some(s=>Number(s.score)>=90)||completedCat.some(a=>Number(a.total_score)>=90);
+  const has90=completedPracticeAll.some(s=>Number(s.score)>=90)||completedCat.some(a=>Number(a.total_score)>=90);
   const dates=[
-   ...completedPractice.map(s=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(s.completed_at))),
+   ...completedPracticeAll.map(s=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(s.completed_at))),
    ...completedCat.map(a=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(a.graded_at)))
   ];
   const streak=longestStreak(dates);
