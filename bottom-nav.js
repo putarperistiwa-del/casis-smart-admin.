@@ -7,7 +7,8 @@
   {id:"account",label:"Akun",href:"./profile.html",icon:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'}
  ];
  const path=location.pathname.toLowerCase();
- const active=path.endsWith("/simulasi.html")?"tryout":path.endsWith("/statistik.html")?"stats":(path.endsWith("/settings.html")||path.endsWith("/profile.html"))?"account":"home";
+ const next=new URLSearchParams(location.search).get("next")||"";
+ const active=path.endsWith("/simulasi.html")|| (path.endsWith("/peserta.html")&&next.includes("simulasi.html"))?"tryout":path.endsWith("/statistik.html")||(path.endsWith("/peserta.html")&&next.includes("statistik.html"))?"stats":(path.endsWith("/settings.html")||path.endsWith("/profile.html")||(path.endsWith("/peserta.html")&&(next.includes("profile.html")||next.includes("settings.html"))))?"account":"home";
  const nav=document.createElement("nav");nav.className="bs-bottom-nav";nav.setAttribute("aria-label","Navigasi utama");
  nav.innerHTML=items.map(x=>'<a href="'+x.href+'"'+(x.id===active?' aria-current="page" class="active"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+x.icon+'</svg><span>'+x.label+'</span></a>').join("");
  document.body.appendChild(nav);

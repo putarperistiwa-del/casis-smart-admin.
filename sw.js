@@ -1,4 +1,4 @@
-const CACHE_NAME = "bintara-smart-shell-v30";
+const CACHE_NAME = "bintara-smart-shell-v31";
 const CACHE_PREFIX = "bintara-smart-";
 const SHELL = [
   "./",
@@ -11,6 +11,8 @@ const SHELL = [
   "./aturan-seleksi.html",
   "./panduan-admin.html",
   "./settings.html",
+  "./kebijakan-privasi.html",
+  "./ketentuan-penggunaan.html",
   "./profile.html",
   "./statistik.html",
   "./peserta.html",
