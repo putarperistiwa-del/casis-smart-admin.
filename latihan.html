@@ -176,7 +176,9 @@ async function boot(){
  await loadSessions();
 }
 async function syncOfflineDrafts(){
- if(!navigator.onLine||!user)return;
+ if(!navigator.onLine||!user||syncingOffline)return;
+ syncingOffline=true;
+ try{
  const drafts=readDrafts();
  for(const original of drafts){
   let draft=findDraft(original.local_id)||original;
@@ -242,6 +244,7 @@ async function syncOfflineDrafts(){
    answerResults=new Map(Object.entries(draft.answers||{}));
   }
  }
+ }finally{syncingOffline=false;}
 }
 async function loadSessions(){
  if(navigator.onLine&&readDrafts().some(d=>d.pending_sync||d.pending_delete||d.status==='completed'))await syncOfflineDrafts();
