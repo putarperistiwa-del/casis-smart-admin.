@@ -402,10 +402,14 @@ function updateQuestionNav(){
 }
 function goToQuestion(i){if(i<0||i>=sessionQuestions.length)return;index=i;renderQuestion();}
 function renderFeedback(data){
+ const f=$('feedback');
+ if(data.offline||!data.correct_answer){
+  f.className='feedback';f.innerHTML='<strong>Jawaban tersimpan di perangkat</strong><p>Pembahasan akan tersedia setelah koneksi internet kembali dan jawaban berhasil disinkronkan.</p>';return;
+ }
  const q=sessionQuestions[index],rightOption=q.displayOptions.find(o=>o.value===data.correct_answer);
  const rightIndex=q.displayOptions.findIndex(o=>o.value===data.correct_answer);
  const rightLabel=rightIndex>=0?letters[rightIndex]:data.correct_answer;
- const f=$('feedback');f.className='feedback '+(data.is_correct?'good':'bad');
+ f.className='feedback '+(data.is_correct?'good':'bad');
  f.innerHTML='<strong>'+(data.is_correct?'Jawaban benar':'Jawaban belum tepat')+'</strong><div>Jawaban benar: <b>'+escapeHtml(rightLabel)+'. '+escapeHtml(rightOption?.label||'')+'</b></div><p>'+escapeHtml(data.explanation||'Pembahasan belum tersedia.')+'</p><small>Jawaban dapat diubah sebelum latihan diselesaikan.</small>';
 }
 function renderQuestion(){
@@ -420,25 +424,49 @@ function renderQuestion(){
 }
 async function submitAnswer(btn){
  if(savingAnswer)return;
+ if(navigator.onLine&&isOfflineSession){
+  await syncOfflineDrafts();
+  if(isOfflineSession){setError('Sinkronisasi belum berhasil. Jawaban tetap dapat disimpan di perangkat.');}
+ }
  const q=sessionQuestions[index],selected=btn.dataset.value;
- savingAnswer=true;$('saveState').textContent='Menyimpan...';$('choices').querySelectorAll('button').forEach(b=>b.disabled=true);
- btn.classList.add('selected');
  const seconds=Math.max(0,Math.round((Date.now()-questionStarted)/1000));
+ if(!navigator.onLine||isOfflineSession){
+  const draft=findDraft(currentSessionId)||currentSessionRow;
+  if(!draft){setError('Draf latihan offline tidak ditemukan.');return;}
+  const answer={selected_answer:selected,offline:true,pending:true,duration_seconds:seconds};
+  const updated={...draft,answers:{...(draft.answers||{}),[q.id]:answer},pending_sync:true,last_activity_at:new Date().toISOString()};
+  upsertDraft(updated);currentSessionRow=updated;answerResults.set(q.id,answer);
+  $('choices').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.value===selected));
+  $('saveState').textContent='Offline — Menunggu koneksi';
+  renderFeedback(answer);updateQuestionNav();return;
+ }
+ savingAnswer=true;$('saveState').textContent='Menyimpan...';$('choices').querySelectorAll('button').forEach(b=>b.disabled=true);
  const {data,error}=await db.rpc('submit_practice_session_answer',{
   p_session_id:currentSessionId,p_question_id:q.id,p_selected_answer:selected,p_duration_seconds:seconds
  });
- savingAnswer=false;
- $('choices').querySelectorAll('button').forEach(b=>b.disabled=false);
+ savingAnswer=false;$('choices').querySelectorAll('button').forEach(b=>b.disabled=false);
  if(error){
+  if(/fetch|network|failed to fetch|load failed/i.test(error.message||'')){
+   const draft=findDraft(currentSessionId)||currentSessionRow;
+   if(draft){
+    const answer={selected_answer:selected,offline:true,pending:true,duration_seconds:seconds};
+    const updated={...draft,answers:{...(draft.answers||{}),[q.id]:answer},pending_sync:true,last_activity_at:new Date().toISOString()};
+    upsertDraft(updated);currentSessionRow=updated;answerResults.set(q.id,answer);isOfflineSession=true;
+    $('saveState').textContent='Offline — Menunggu koneksi';renderFeedback(answer);updateQuestionNav();return;
+   }
+  }
   $('saveState').textContent='Gagal menyimpan: '+error.message;
-  btn.classList.remove('selected');
-  const f=$('feedback');f.className='feedback bad';f.innerHTML='<strong>Jawaban belum tersimpan</strong><p>'+escapeHtml(error.message||'Terjadi kesalahan.')+'</p>';
-  return;
+  const f=$('feedback');f.className='feedback bad';f.innerHTML='<strong>Jawaban belum tersimpan</strong><p>'+escapeHtml(error.message||'Terjadi kesalahan.')+'</p>';return;
  }
  $('saveState').textContent='Tersimpan';
  answerResults.set(q.id,data);
- correct=[...answerResults.values()].filter(a=>a.is_correct).length;
- wrong=[...answerResults.values()].filter(a=>!a.is_correct).length;
+ const draft=findDraft(currentSessionId);
+ if(draft){
+  const updated={...draft,answers:{...(draft.answers||{}),[q.id]:data},last_activity_at:new Date().toISOString(),pending_sync:Object.values({...draft.answers,[q.id]:data}).some(a=>a?.pending)};
+  upsertDraft(updated);currentSessionRow=updated;
+ }
+ correct=[...answerResults.values()].filter(a=>a.is_correct===true).length;
+ wrong=[...answerResults.values()].filter(a=>a.is_correct===false).length;
  $('choices').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.value===selected));
  renderFeedback(data);updateQuestionNav();
  $('remainingInfo').textContent=data.daily_remaining===null?'Kuota Premium: tanpa batas.':'Sisa kuota hari ini: '+data.daily_remaining+' soal.';
