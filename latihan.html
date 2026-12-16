@@ -294,6 +294,7 @@ async function loadSessions(){
 async function deleteSession(id){
  if(!confirm('Hapus latihan ini? Progres yang belum selesai akan dihapus dan tidak dapat dipulihkan.'))return;
  const draft=findDraft(id);
+ if(navigator.onLine&&draft&&!draft.remote_session_id){removeDraft(id);await loadSessions();return;}
  if(!navigator.onLine){
   if(draft?.remote_session_id){upsertDraft({...draft,pending_delete:true,pending_sync:true,status:'delete_pending'});}
   else removeDraft(id);
@@ -430,7 +431,7 @@ async function submitAnswer(btn){
  }
  const q=sessionQuestions[index],selected=btn.dataset.value;
  const seconds=Math.max(0,Math.round((Date.now()-questionStarted)/1000));
- if(!navigator.onLine||isOfflineSession){
+ if(!navigator.onLine){
   const draft=findDraft(currentSessionId)||currentSessionRow;
   if(!draft){setError('Draf latihan offline tidak ditemukan.');return;}
   const answer={selected_answer:selected,offline:true,pending:true,duration_seconds:seconds};
@@ -494,9 +495,8 @@ async function finishSession(){
   $('reviewList').innerHTML='<p class="muted">Jawaban disimpan di perangkat. Nilai dan pembahasan akan dihitung setelah koneksi kembali.</p>';
   $('repeatWrongBtn').classList.add('hidden');await loadSessions();return;
  }
- if(isOfflineSession){
-  await syncOfflineDrafts();
- }
+ if(isOfflineSession){await syncOfflineDrafts();if(isOfflineSession){setError('Koneksi pulih, tetapi sinkronisasi belum selesai. Progres tetap tersimpan di perangkat.');return;}}
+ const pendingDraft=findDraft(currentSessionId);if(pendingDraft?.pending_sync)await syncOfflineDrafts();
  const {data,error}=await db.rpc('complete_practice_session',{p_session_id:currentSessionId});
  if(error){setError('Hasil latihan belum dapat disimpan: '+error.message);return;}
  const {data:review,error:reviewError}=await db.rpc('get_practice_session_review',{p_session_id:currentSessionId});
