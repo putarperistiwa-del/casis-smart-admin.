@@ -76,12 +76,12 @@ $('avatarFile').addEventListener('change',async()=>{
   if(!blob)throw new Error('Foto tidak dapat diproses.');
   if(blob.size>2*1024*1024)throw new Error('Hasil optimasi foto melebihi 2 MB.');
   selectedBlob=blob;removeAvatar=false;
-  if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(blob);
+  if(previewUrl)window.URL.revokeObjectURL(previewUrl);previewUrl=window.URL.createObjectURL(blob);
   const img=document.createElement('img');img.src=previewUrl;img.alt='Pratinjau foto profil';$('avatarPreview').replaceChildren(img);
   note('photoMsg','Foto siap disimpan.','good');updateSaveState();
  }catch(error){note('photoMsg',error.message,'bad');$('avatarFile').value='';selectedBlob=null;updateSaveState();}
 });
-$('removePhoto').onclick=()=>{selectedBlob=null;removeAvatar=true;$('avatarFile').value='';if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}setAvatar(null,$('fullName').value);note('photoMsg','Foto akan dihapus setelah perubahan disimpan.');updateSaveState();};
+$('removePhoto').onclick=()=>{selectedBlob=null;removeAvatar=true;$('avatarFile').value='';if(previewUrl){window.URL.revokeObjectURL(previewUrl);previewUrl=null;}setAvatar(null,$('fullName').value);note('photoMsg','Foto akan dihapus setelah perubahan disimpan.');updateSaveState();};
 $('cancelEdit').onclick=()=>location.replace('./profile.html');
 $('saveProfile').onclick=async()=>{
  const name=$('fullName').value.trim();
