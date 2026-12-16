@@ -7,6 +7,13 @@
 <style>
 :root{--bg:#0b1426;--panel:#14213a;--panel2:#101d33;--line:#263650;--gold:#d8b45a;--muted:#a9b4c7;--white:#f5f7fb;--green:#9de0b0;--red:#ff9b9b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,sans-serif}.wrap{max-width:980px;margin:auto;padding:18px}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:22px;font-weight:900}.brand span{color:var(--gold)}.muted,small{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px}.field,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#0d192d;color:white;margin:7px 0 12px;font:inherit}button{border:0;border-radius:9px;padding:11px 15px;background:var(--gold);color:#171717;font-weight:800;cursor:pointer}button.secondary{background:#263650;color:white}button:disabled{opacity:.5;cursor:wait}.hidden{display:none!important}.notice{white-space:pre-wrap;color:#ffd27a;margin:10px 0}.ok{color:var(--green)}.bad{color:var(--red)}.pill{border:1px solid var(--line);border-radius:20px;padding:4px 9px;color:var(--gold);font-size:12px}.question{padding:16px 0;border-bottom:1px solid var(--line)}.option{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);padding:11px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer}.option input{margin-top:4px}.timer{font-size:22px;font-weight:850;color:var(--gold);font-variant-numeric:tabular-nums}.actions{display:flex;gap:9px;flex-wrap:wrap}
+.question-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:7px;margin:14px 0}
+.question-nav button{padding:8px 4px;background:#eef2f6;color:#334155;border:1px solid #d7dee8;font-weight:700}
+.question-nav button.answered{background:#e7f5ec;border-color:#8bc8a1;color:#17633b}
+.question-nav button.current{background:#173f70;border-color:#173f70;color:#fff}
+.question-nav button:disabled{opacity:1;cursor:pointer}
+.question[hidden]{display:none!important}
+@media(max-width:520px){.question-nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><style>
 /* BINTARA SMART — tampilan CBT terang */
 :root{--bg:#f5f7fa;--panel:#fff;--panel2:#f7f9fc;--line:#e1e7ef;--gold:#d9b45b;--muted:#64748b;--white:#1c2938;--green:#18794e;--red:#b42318}
@@ -31,126 +38,231 @@ button.secondary{background:#f0f3f7;color:#173f70;border:1px solid var(--line)}
 <header class="top"><div class="brand">BINTARA <span>SMART</span> · Tryout</div></header>
 <section id="loading" class="card">Memeriksa sesi peserta...</section>
 <section id="login" class="card hidden"><h2 id="authHeading">Masuk untuk simulasi</h2><p class="muted">Masuk untuk melanjutkan tes, atau buat akun peserta jika belum terdaftar.</p><div id="loginFields"><label>Email<input id="email" class="field" type="email" autocomplete="username"></label><label>Password<input id="password" class="field" type="password" autocomplete="current-password"></label><button id="loginBtn">Masuk</button><button id="showSignup" class="secondary">Belum punya akun? Daftar</button></div><div id="signupFields" class="hidden"><label>Nama lengkap<input id="fullName" class="field" autocomplete="name"></label><label>Email<input id="newEmail" class="field" type="email" autocomplete="email"></label><label>Password<input id="newPassword" class="field" type="password" minlength="8" autocomplete="new-password"></label><button id="signupBtn">Buat akun peserta</button><button id="showLogin" class="secondary">Sudah punya akun? Masuk</button></div><p id="loginMsg" class="notice" role="status" aria-live="polite"></p></section>
-<section id="home" class="hidden"><div class="card"><div class="row"><div><h2 id="simHeading">Daftar simulasi</h2><p id="welcome" class="muted"></p></div><button class="secondary" id="logout">Keluar</button></div><label>Jalur seleksi<select id="track" class="field"></select></label><p id="homeMsg" class="notice"></p></div><div id="simList" class="grid"></div></section>
-<section id="test" class="hidden"><div class="card"><div class="row"><div><h2 id="testTitle"></h2><p id="testDesc" class="muted"></p></div><div class="timer" id="timer">--:--</div></div><p class="muted">Pilih satu jawaban untuk setiap soal. Jawaban dinilai setelah tombol kirim ditekan.</p><div id="questions"></div><div class="actions"><button id="submitBtn">Kirim jawaban dan lihat nilai</button><button class="secondary" id="cancelBtn">Batalkan tampilan</button></div><p id="testMsg" class="notice"></p></div></section>
+<section id="home" class="hidden"><div class="card"><div class="row"><div><h2 id="simHeading">Daftar simulasi</h2><p id="welcome" class="muted"></p></div><button class="secondary" id="logout">Keluar</button></div><label>Jalur seleksi<select id="track" class="field"></select></label><p id="homeMsg" class="notice"></p></div><div id="resumeBox" class="card hidden"><h3>Simulasi belum selesai</h3><p id="resumeText" class="muted"></p><button id="resumeBtn">Lanjutkan Simulasi</button></div><div id="simList" class="grid"></div></section>
+<section id="test" class="hidden"><div class="card"><div class="row"><div><h2 id="testTitle"></h2><p id="testDesc" class="muted"></p></div><div class="timer" id="timer">--:--</div></div><p class="muted">Pilih satu jawaban untuk setiap soal. Jawaban dinilai setelah tombol kirim ditekan.</p><div class="row"><span id="saveStatus" class="muted">Jawaban tersimpan otomatis</span><span id="questionCounter" class="muted"></span></div><div id="questionNav" class="question-nav" aria-label="Navigasi nomor soal"></div><div id="questions"></div><div class="actions"><button id="submitBtn">Kirim jawaban dan lihat nilai</button><button class="secondary" id="cancelBtn">Batalkan tampilan</button></div><p id="testMsg" class="notice"></p></div></section>
 <section id="result" class="hidden"><div class="card"><h2>Hasil simulasi</h2><div id="resultBody"></div><button id="backBtn">Kembali ke daftar simulasi</button></div></section>
 </main><script>
 const URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
 const KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
 const db=window.supabase.createClient(URL,KEY);
 const $=id=>document.getElementById(id);
-let user=null,profile=null,tracks=[],simulations=[],activeAttempt=null,activeQuestions=[],answers={},questionStarted={},timerHandle=null,deadline=null,submittingAttempt=false;
+let user=null,profile=null,tracks=[],simulations=[],activeAttempt=null,activeQuestions=[],activeSim=null;
+let answers={},questionStarted={},timerHandle=null,deadline=null,submittingAttempt=false,currentQuestionIndex=0;
+let pendingSaves=Promise.resolve(),attemptStartedAt=null;
+const storageKey=()=> 'bintara-cat-active-'+(user?.id||'guest');
 function show(id){['loading','login','home','test','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
 function msg(id,text,cls='notice'){$(id).textContent=text;$(id).className=cls;}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fmt(sec){sec=Math.max(0,sec|0);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+function readAnswer(raw){try{return typeof raw==='string'?JSON.parse(raw):raw;}catch{return raw;}}
+function answerLabel(value){if(value===undefined||value===null||value==='')return 'Belum dijawab';if(Array.isArray(value))return value.join(', ');return String(value);}
 async function boot(){
- const loadingTimer=setTimeout(()=>{show('login');msg('loginMsg','Pemeriksaan sesi terlalu lama. Silakan masuk kembali menggunakan akun peserta.','bad');},12000);
+ const loadingTimer=setTimeout(()=>{show('login');msg('loginMsg','Pemeriksaan sesi terlalu lama. Periksa koneksi lalu coba kembali.','bad');},12000);
  try{
-  const result=await db.auth.getSession();
-  clearTimeout(loadingTimer);
+  const result=await db.auth.getSession();clearTimeout(loadingTimer);
   if(result.error)throw result.error;
   const session=result?.data?.session;
-  if(!session){show('login');return;}
-  user=session.user;
-  await loadHome();
- }catch(error){
-  clearTimeout(loadingTimer);
-  show('login');
-  msg('loginMsg','Sesi tidak dapat diperiksa: '+(error?.message||'terjadi kesalahan jaringan')+'. Silakan masuk kembali.','bad');
- }
+  if(!session){location.replace('./peserta.html?next=simulasi.html');return;}
+  user=session.user;await loadHome();
+ }catch(error){clearTimeout(loadingTimer);show('login');msg('loginMsg','Sesi tidak dapat diperiksa: '+(error?.message||'kesalahan jaringan'),'bad');}
 }
 async function loadHome(){
  const {data:p,error}=await db.from('users').select('full_name,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single();
  if(error||!p||p.role!=='peserta'||!p.is_active){show('login');msg('loginMsg','Akun ini tidak memiliki akses peserta aktif.','bad');return;}
- profile=p;const [t,s]=await Promise.all([db.from('selection_tracks').select('id,name').eq('id','BINTARA').eq('is_active',true).order('name'),db.from('chained_simulations').select('id,track_id,title,description,simulation_type,access_tier,duration_seconds,norm_year,norm_version').eq('track_id','BINTARA').eq('is_published',true).order('created_at',{ascending:false})]);
+ profile=p;
+ const [t,s,openAttempt]=await Promise.all([
+  db.from('selection_tracks').select('id,name').eq('id','BINTARA').eq('is_active',true).order('name'),
+  db.from('chained_simulations').select('id,track_id,title,description,simulation_type,access_tier,duration_seconds,norm_year,norm_version').eq('track_id','BINTARA').eq('is_published',true).order('created_at',{ascending:false}),
+  db.from('simulation_attempts').select('id,simulation_id,started_at').eq('user_id',user.id).eq('track_id','BINTARA').eq('status','in_progress').order('started_at',{ascending:false}).limit(1).maybeSingle()
+ ]);
  if(t.error||s.error){show('home');msg('homeMsg','Gagal memuat data: '+(t.error||s.error).message);return;}
- tracks=t.data||[];simulations=s.data||[];$('track').innerHTML=tracks.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
+ tracks=t.data||[];simulations=s.data||[];
+ $('track').innerHTML=tracks.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
  if(p.selected_track_id&&tracks.some(x=>x.id===p.selected_track_id))$('track').value=p.selected_track_id;
  $('welcome').textContent=(p.full_name||user.email)+' · Paket '+p.subscription_tier;
  $('track').onchange=async()=>{await db.from('users').update({selected_track_id:$('track').value}).eq('id',user.id);renderSimulations();};
+ if(openAttempt.data){
+  const sim=simulations.find(x=>x.id===openAttempt.data.simulation_id);
+  $('resumeText').textContent=(sim?.title||'Simulasi sebelumnya')+' · Dimulai '+new Date(openAttempt.data.started_at).toLocaleString('id-ID')+'. Jawaban yang sudah tersimpan akan dipulihkan.';
+  $('resumeBox').classList.remove('hidden');$('resumeBtn').onclick=()=>resumeAttempt(openAttempt.data.id);
+ }else{$('resumeBox').classList.add('hidden');}
  renderSimulations();show('home');
 }
-function renderSimulations(){const track=$('track').value;const area=new URLSearchParams(location.search).get('area')||'semua';const patterns={akademik:/akademik/i,psikologi:/kognitif|psikologi/i,jasmani:/jasmani|kesamaptaan|fisik/i,kesehatan:/kesehatan|rikkes/i};const areaLabels={akademik:'Tes Akademik',psikologi:'Tes Psikologi',jasmani:'Tes Jasmani',kesehatan:'Tes Kesehatan'};const list=simulations.filter(s=>s.track_id===track&&(!patterns[area]||patterns[area].test(s.title+' '+(s.description||''))));$('simHeading').textContent=areaLabels[area]||'Daftar simulasi';$('simList').innerHTML=list.length?list.map(s=>'<article class="tile"><span class="pill">'+esc(s.simulation_type)+' · '+esc(s.access_tier)+'</span><h3>'+esc(s.title)+'</h3><p class="muted">'+esc(s.description||'Simulasi latihan BINTARA SMART')+'</p><small>'+esc(s.duration_seconds?Math.ceil(s.duration_seconds/60)+' menit':'Tanpa batas waktu')+' · Norma '+esc(s.norm_year)+' / '+esc(s.norm_version)+'</small><p><button data-start="'+s.id+'">Mulai simulasi</button></p></article>').join(''):'<div class="card">Belum ada simulasi '+(areaLabels[area]||'untuk jalur ini')+' yang diterbitkan. Buka materi persiapan sebagai alternatif. <p><a href="./belajar.html?area='+encodeURIComponent(area==='semua'?'akademik':area==='jasmani'?'fisik':area)+'" style="color:var(--gold)">Buka materi belajar →</a></p></div>';}
-$('simList').onclick=async e=>{const b=e.target.closest('[data-start]');if(!b)return;await startSimulation(b.dataset.start);};
-async function startSimulation(id){
- msg('homeMsg','Menyiapkan simulasi...');
- const sim=simulations.find(x=>x.id===id);if(!sim)return;
- const {data:steps,error:se}=await db.from('chained_simulation_steps').select('id,step_order,title,question_ids,duration_seconds').eq('simulation_id',id).order('step_order');
- if(se){msg('homeMsg','Gagal memuat tahapan: '+se.message);return;}
+function renderSimulations(){
+ const track=$('track').value,area=new URLSearchParams(location.search).get('area')||'semua';
+ const patterns={akademik:/akademik/i,psikologi:/kognitif|psikologi/i,jasmani:/jasmani|kesamaptaan|fisik/i,kesehatan:/kesehatan|rikkes/i};
+ const areaLabels={akademik:'Tes Akademik',psikologi:'Tes Psikologi',jasmani:'Tes Jasmani',kesehatan:'Tes Kesehatan'};
+ const list=simulations.filter(s=>s.track_id===track&&(!patterns[area]||patterns[area].test(s.title+' '+(s.description||''))));
+ $('simHeading').textContent=areaLabels[area]||'Daftar simulasi';
+ $('simList').innerHTML=list.length?list.map(s=>'<article class="tile"><span class="pill">'+esc(s.simulation_type)+' · '+esc(s.access_tier)+'</span><h3>'+esc(s.title)+'</h3><p class="muted">'+esc(s.description||'Simulasi latihan BINTARA SMART')+'</p><small>'+esc(s.duration_seconds?Math.ceil(s.duration_seconds/60)+' menit':'Tanpa batas waktu')+' · Norma '+esc(s.norm_year)+' / '+esc(s.norm_version)+'</small><p><button data-start="'+s.id+'">Mulai simulasi</button></p></article>').join(''):'<div class="card">Belum ada simulasi '+(areaLabels[area]||'untuk jalur ini')+' yang diterbitkan.</div>';
+}
+$('simList').onclick=async e=>{const b=e.target.closest('[data-start]');if(b)await startSimulation(b.dataset.start);};
+async function loadAttemptContent(attemptId,sim,startedAt){
+ const {data:steps,error:se}=await db.from('chained_simulation_steps').select('id,step_order,title,question_ids,duration_seconds').eq('simulation_id',sim.id).order('step_order');
+ if(se)throw se;
  const ids=[...new Set((steps||[]).flatMap(s=>s.question_ids||[]))];
- if(!ids.length){msg('homeMsg','Simulasi belum memiliki soal.');return;}
- const {data:qs,error:qe}=await db.from('questions').select('id,prompt,options,question_type').in('id',ids).eq('is_active',true);
- if(qe){msg('homeMsg','Gagal memuat soal: '+qe.message);return;}
+ if(!ids.length)throw new Error('Simulasi belum memiliki soal.');
+ const [{data:qs,error:qe},{data:saved,error:ae}]=await Promise.all([
+  db.from('questions').select('id,prompt,options,question_type').in('id',ids).eq('is_active',true),
+  db.from('simulation_answers').select('question_id,answer_payload').eq('attempt_id',attemptId)
+ ]);
+ if(qe)throw qe;if(ae)throw ae;
  const byId=new Map((qs||[]).map(q=>[q.id,q]));
  activeQuestions=ids.map(id=>byId.get(id)).filter(Boolean);
- if(!activeQuestions.length){msg('homeMsg','Tidak ada soal aktif pada simulasi ini.');return;}
+ if(!activeQuestions.length)throw new Error('Tidak ada soal aktif pada simulasi ini.');
  const malformed=activeQuestions.filter(q=>!Array.isArray(q.options)||q.options.length<4||q.options.length>5||new Set(q.options.map(o=>String(o?.value||''))).size!==q.options.length||q.options.some(o=>!['A','B','C','D','E'].includes(String(o?.value||''))||!String(o?.label||'').trim()||String(o.label).trim().toUpperCase()===String(o.value).trim().toUpperCase()));
- if(malformed.length){msg('homeMsg','Simulasi belum dapat dimulai: '+malformed.length+' soal memiliki format opsi yang perlu diperbaiki Admin.');return;}
- const {data:attempt,error:ae}=await db.from('simulation_attempts').insert({simulation_id:id,track_id:sim.track_id}).select('id').single();
- if(ae){msg('homeMsg','Tidak dapat memulai: '+ae.message);return;}
- activeAttempt=attempt.id;submittingAttempt=false;$('cancelBtn').disabled=false;answers={};questionStarted={};activeQuestions.forEach(q=>questionStarted[q.id]=Date.now());
+ if(malformed.length)throw new Error(malformed.length+' soal memiliki format opsi yang perlu diperbaiki Admin.');
+ answers={};(saved||[]).forEach(a=>answers[a.question_id]=a.answer_payload);
+ questionStarted={};activeQuestions.forEach(q=>questionStarted[q.id]=Date.now());
+ activeAttempt=attemptId;activeSim=sim;attemptStartedAt=new Date(startedAt).getTime();
+ deadline=sim.duration_seconds?attemptStartedAt+sim.duration_seconds*1000:null;
+ currentQuestionIndex=0;
  $('testTitle').textContent=sim.title;$('testDesc').textContent=sim.description||'Kerjakan seluruh soal sebelum waktu habis.';
  $('questions').innerHTML=activeQuestions.map((q,i)=>renderQuestion(q,i)).join('');
- $('testMsg').textContent='';show('test');
- const seconds=sim.duration_seconds||0;deadline=seconds?Date.now()+seconds*1000:null;
- clearInterval(timerHandle);$('timer').textContent=seconds?fmt(seconds):'∞';
- if(seconds)timerHandle=setInterval(()=>{const left=Math.ceil((deadline-Date.now())/1000);$('timer').textContent=fmt(left);if(left<=0){clearInterval(timerHandle);submitAttempt(true);}},500);
+ renderQuestionNav();show('test');$('testMsg').textContent='';
+ $('cancelBtn').disabled=false;$('submitBtn').disabled=false;submittingAttempt=false;
+ localStorage.setItem(storageKey(),JSON.stringify({attemptId,simulationId:sim.id}));
+ clearInterval(timerHandle);
+ if(deadline){
+  timerHandle=setInterval(()=>{const left=Math.ceil((deadline-Date.now())/1000);$('timer').textContent=fmt(left);if(left<=0){clearInterval(timerHandle);submitAttempt(true);}},500);
+  $('timer').textContent=fmt(Math.ceil((deadline-Date.now())/1000));
+ }else{$('timer').textContent='∞';}
+ renderCurrentQuestion();
 }
 function renderQuestion(q,i){
  const opts=Array.isArray(q.options)?q.options:[];
- const type=q.question_type||'multiple_choice';
+ const type=q.question_type||'multiple_choice',saved=answers[q.id];
  const choices=opts.map((o,j)=>{
   const val=o&&typeof o==='object'?(o.value??o.id??j):o;
   const label=o&&typeof o==='object'?(o.label??o.text??o.value??'Pilihan '+(j+1)):o;
   const encoded=esc(JSON.stringify(val));
-  if(type==='multi_select')return '<label class="option"><input type="checkbox" data-multi-question="'+q.id+'" value="'+encoded+'"><span>'+esc(String(label))+'</span></label>';
-  return '<label class="option"><input type="radio" name="q_'+q.id+'" value="'+encoded+'"><span>'+esc(String(label))+'</span></label>';
+  if(type==='multi_select')return '<label class="option"><input type="checkbox" data-multi-question="'+q.id+'" value="'+encoded+'" '+(Array.isArray(saved)&&saved.includes(val)?'checked':'')+'><span>'+esc(String(label))+'</span></label>';
+  return '<label class="option"><input type="radio" name="q_'+q.id+'" value="'+encoded+'" '+(saved===val?'checked':'')+'><span>'+esc(String(label))+'</span></label>';
  }).join('');
  let control=choices;
  if(type==='numeric'||type==='text'){
   const inputType=type==='numeric'?'number':'text';
-  control='<label class="answer-field"><span>'+(type==='numeric'?'Masukkan angka':'Masukkan jawaban')+'</span><input class="field" type="'+inputType+'" '+(type==='numeric'?'step="any"':'maxlength="500"')+' data-scalar-question="'+q.id+'" autocomplete="off"></label>';
+  control='<label class="answer-field"><span>'+(type==='numeric'?'Masukkan angka':'Masukkan jawaban')+'</span><input class="field" type="'+inputType+'" '+(type==='numeric'?'step="any"':'maxlength="500"')+' data-scalar-question="'+q.id+'" value="'+esc(saved??'')+'" autocomplete="off"></label>';
  }
- return '<div class="question" data-question="'+q.id+'"><h3>'+(i+1)+'. '+esc(q.prompt)+'</h3>'+control+'</div>';
+ return '<div class="question" data-question="'+q.id+'" hidden><h3>'+(i+1)+'. '+esc(q.prompt)+'</h3>'+control+'</div>';
 }
-$('questions').onchange=e=>{
- const input=e.target;
- if(input.type==='radio'&&input.name.startsWith('q_')){
-  const id=input.name.slice(2);
-  try{answers[id]=JSON.parse(input.value);}catch{answers[id]=input.value;}
-  return;
+function renderQuestionNav(){
+ $('questionNav').innerHTML=activeQuestions.map((q,i)=>'<button type="button" data-question-index="'+i+'">'+(i+1)+'</button>').join('');
+ $('questionNav').onclick=e=>{const b=e.target.closest('[data-question-index]');if(b)goToQuestion(Number(b.dataset.questionIndex));};
+ updateQuestionNav();
+}
+function updateQuestionNav(){
+ [...$('questionNav').querySelectorAll('button')].forEach((b,i)=>{
+  const q=activeQuestions[i];b.className=(i===currentQuestionIndex?'current ':'')+(Object.prototype.hasOwnProperty.call(answers,q.id)?'answered':'');
+ });
+ $('questionCounter').textContent='Soal '+(currentQuestionIndex+1)+' dari '+activeQuestions.length;
+}
+function renderCurrentQuestion(){
+ [...$('questions').children].forEach((el,i)=>el.hidden=i!==currentQuestionIndex);
+ $('prevQuestionBtn')?.toggleAttribute('disabled',currentQuestionIndex===0);
+ $('nextQuestionBtn')?.classList.toggle('hidden',currentQuestionIndex===activeQuestions.length-1);
+ updateQuestionNav();
+}
+function goToQuestion(i){if(i<0||i>=activeQuestions.length)return;currentQuestionIndex=i;renderCurrentQuestion();}
+function saveAnswerFromInput(input){
+ let id,value;
+ if(input.type==='radio'&&input.name.startsWith('q_')){id=input.name.slice(2);value=readAnswer(input.value);}
+ else if(input.dataset.multiQuestion){id=input.dataset.multiQuestion;value=[...input.closest('.question').querySelectorAll('input[data-multi-question]:checked')].map(x=>readAnswer(x.value));}
+ else if(input.dataset.scalarQuestion){id=input.dataset.scalarQuestion;value=input.value.trim()===''?null:(input.type==='number'?Number(input.value):input.value.trim());}
+ else return;
+ if(value===null||(Array.isArray(value)&&!value.length))delete answers[id];else answers[id]=value;
+ updateQuestionNav();persistCurrentAnswer(id);
+}
+async function persistCurrentAnswer(questionId){
+ if(!activeAttempt||!(questionId in answers))return;
+ const payload={attempt_id:activeAttempt,question_id:questionId,answer_payload:answers[questionId],response_time_ms:Math.max(0,Date.now()-(questionStarted[questionId]||Date.now()))};
+ if(!navigator.onLine){localStorage.setItem(storageKey()+'-pending',JSON.stringify(answers));msg('saveStatus','Offline — jawaban menunggu koneksi');return;}
+ msg('saveStatus','Menyimpan jawaban...');
+ pendingSaves=pendingSaves.then(async()=>{
+  const {error}=await db.from('simulation_answers').upsert(payload,{onConflict:'attempt_id,question_id'});
+  if(error)throw error;
+ }).then(()=>{msg('saveStatus','Tersimpan');localStorage.removeItem(storageKey()+'-pending');}).catch(error=>{localStorage.setItem(storageKey()+'-pending',JSON.stringify(answers));msg('saveStatus','Gagal menyimpan: '+error.message,'bad');});
+ await pendingSaves;
+}
+$('questions').onchange=e=>saveAnswerFromInput(e.target);
+$('questions').oninput=e=>{if(e.target.dataset.scalarQuestion)saveAnswerFromInput(e.target);};
+async function syncAnswers(){
+ if(!navigator.onLine)throw new Error('Koneksi internet terputus. Jawaban belum dapat dikirim.');
+ await pendingSaves;
+ for(const q of activeQuestions){
+  if(!(q.id in answers))continue;
+  const {error}=await db.from('simulation_answers').upsert({attempt_id:activeAttempt,question_id:q.id,answer_payload:answers[q.id],response_time_ms:Math.max(0,Date.now()-(questionStarted[q.id]||Date.now()))},{onConflict:'attempt_id,question_id'});
+  if(error)throw error;
  }
- if(input.dataset.multiQuestion){
-  const id=input.dataset.multiQuestion;
-  const selected=[...input.closest('.question').querySelectorAll('input[data-multi-question]:checked')];
-  answers[id]=selected.map(x=>{try{return JSON.parse(x.value);}catch{return x.value;}});
-  if(!answers[id].length)delete answers[id];
-  return;
- }
- if(input.dataset.scalarQuestion){
-  const id=input.dataset.scalarQuestion;
-  if(input.value.trim()===''){delete answers[id];return;}
-  answers[id]=input.type==='number'?Number(input.value):input.value.trim();
- }
-};
+ localStorage.removeItem(storageKey()+'-pending');
+ msg('saveStatus','Semua jawaban tersimpan');
+}
+async function resumeAttempt(id){
+ try{
+  msg('homeMsg','Memulihkan simulasi...');
+  const {data:a,error}=await db.from('simulation_attempts').select('id,simulation_id,started_at').eq('id',id).eq('user_id',user.id).eq('status','in_progress').single();
+  if(error)throw error;
+  const sim=simulations.find(x=>x.id===a.simulation_id);if(!sim)throw new Error('Paket simulasi tidak lagi tersedia.');
+  await loadAttemptContent(id,sim,a.started_at);
+  if(deadline&&Date.now()>=deadline){if(navigator.onLine)await submitAttempt(true);else msg('testMsg','Waktu tes telah habis. Hubungkan internet untuk mengirim jawaban yang tersimpan.','bad');}
+ }catch(error){msg('homeMsg','Simulasi tidak dapat dipulihkan: '+error.message,'bad');}
+}
+async function startSimulation(id){
+ if(!navigator.onLine){msg('homeMsg','Koneksi internet diperlukan untuk memulai Simulasi CAT.');return;}
+ const sim=simulations.find(x=>x.id===id);if(!sim)return;
+ if(!confirm('Mulai '+sim.title+'? Waktu mulai berjalan setelah tes dibuka. Jawaban tersimpan otomatis. Hasil dan pembahasan muncul setelah tes dikirim atau waktu habis.'))return;
+ msg('homeMsg','Menyiapkan simulasi...');
+ try{
+  const {data:steps,error:se}=await db.from('chained_simulation_steps').select('id,step_order,title,question_ids,duration_seconds').eq('simulation_id',id).order('step_order');
+  if(se)throw se;
+  const ids=[...new Set((steps||[]).flatMap(s=>s.question_ids||[]))];if(!ids.length)throw new Error('Simulasi belum memiliki soal.');
+  const {data:qs,error:qe}=await db.from('questions').select('id,prompt,options,question_type').in('id',ids).eq('is_active',true);
+  if(qe)throw qe;
+  const byId=new Map((qs||[]).map(q=>[q.id,q]));const valid=ids.map(x=>byId.get(x)).filter(Boolean);
+  if(!valid.length)throw new Error('Tidak ada soal aktif pada simulasi ini.');
+  const malformed=valid.filter(q=>!Array.isArray(q.options)||q.options.length<4||q.options.length>5||new Set(q.options.map(o=>String(o?.value||''))).size!==q.options.length||q.options.some(o=>!['A','B','C','D','E'].includes(String(o?.value||''))||!String(o?.label||'').trim()||String(o.label).trim().toUpperCase()===String(o.value).trim().toUpperCase()));
+  if(malformed.length)throw new Error(malformed.length+' soal memiliki format opsi yang perlu diperbaiki Admin.');
+  const {data:attempt,error:ae}=await db.from('simulation_attempts').insert({simulation_id:id,track_id:sim.track_id}).select('id,started_at').single();
+  if(ae)throw ae;
+  await loadAttemptContent(attempt.id,sim,attempt.started_at);
+ }catch(error){msg('homeMsg','Tidak dapat memulai simulasi: '+error.message,'bad');}
+}
+function renderReview(items){
+ if(!items?.length)return '<p class="muted">Pembahasan belum tersedia untuk percobaan ini.</p>';
+ return '<h3>Pembahasan soal</h3>'+items.map((q,i)=>{
+  const opts=Array.isArray(q.options)?q.options:[];
+  const correct=String(q.correct_answer??'');
+  const selected=answerLabel(q.selected_answer);
+  const correctLabel=opts.find(o=>String(o?.value)===correct)?.label||correct||'Tidak tersedia';
+  return '<article class="tile" style="margin:12px 0"><b>Soal '+(i+1)+'</b><p>'+esc(q.prompt)+'</p><p>Jawaban kamu: <b>'+esc(selected)+'</b></p><p>Jawaban benar: <b>'+esc(correctLabel)+'</b></p><p class="'+(q.is_correct?'ok':'bad')+'">'+(q.is_correct?'Benar':'Salah / tidak dijawab')+'</p><p class="muted">'+esc(q.explanation||'Pembahasan belum ditambahkan.')+'</p></article>';
+ }).join('');
+}
 async function submitAttempt(auto=false){
  if(!activeAttempt||submittingAttempt)return;
+ if(!navigator.onLine){msg('testMsg','Koneksi internet terputus. Jawaban tersimpan lokal sementara; tes akan dikirim setelah koneksi kembali.','bad');return;}
+ const answered=activeQuestions.filter(q=>q.id in answers).length,unanswered=activeQuestions.length-answered;
+ if(!auto&&!confirm('Selesaikan simulasi sekarang?\\nTerjawab: '+answered+'\\nBelum dijawab: '+unanswered+'\\nSoal kosong dihitung tidak benar.'))return;
  submittingAttempt=true;$('submitBtn').disabled=true;$('cancelBtn').disabled=true;msg('testMsg',auto?'Waktu habis. Mengirim jawaban...':'Mengirim jawaban...');
  clearInterval(timerHandle);
- for(const q of activeQuestions){if(!(q.id in answers))continue;const elapsed=Math.max(0,Date.now()-(questionStarted[q.id]||Date.now()));const {error}=await db.from('simulation_answers').upsert({attempt_id:activeAttempt,question_id:q.id,answer_payload:answers[q.id],response_time_ms:elapsed},{onConflict:'attempt_id,question_id'});if(error){msg('testMsg','Gagal menyimpan jawaban: '+error.message,'bad');submittingAttempt=false;$('submitBtn').disabled=false;$('cancelBtn').disabled=false;return;}}
- const {data,error}=await db.rpc('submit_simulation_attempt',{p_attempt_id:activeAttempt});
- if(error){msg('testMsg','Gagal menilai simulasi: '+error.message,'bad');submittingAttempt=false;$('submitBtn').disabled=false;$('cancelBtn').disabled=false;return;}
- $('resultBody').innerHTML='<p class="timer">Nilai: '+esc(data.score)+'</p><div class="grid"><div class="tile"><b>'+esc(data.correct)+'</b><p class="muted">Benar</p></div><div class="tile"><b>'+esc(data.incorrect)+'</b><p class="muted">Salah</p></div><div class="tile"><b>'+esc(data.unanswered)+'</b><p class="muted">Tidak dijawab</p></div><div class="tile"><b>'+esc(data.total_questions)+'</b><p class="muted">Total soal</p></div></div><p class="muted">Nilai dihitung dari jumlah jawaban benar dibandingkan jumlah soal. Ini merupakan penilaian latihan BINTARA SMART, bukan nilai resmi seleksi Polri.</p>';
- $('submitBtn').disabled=false;$('cancelBtn').disabled=false;activeAttempt=null;submittingAttempt=false;show('result');
+ try{
+  await syncAnswers();
+  const {data,error}=await db.rpc('submit_simulation_attempt',{p_attempt_id:activeAttempt});if(error)throw error;
+  const completedId=activeAttempt;
+  const review=await db.rpc('get_simulation_attempt_review',{p_attempt_id:completedId});
+  const reviewItems=review.error?[]:(review.data?.questions||[]);
+  $('resultBody').innerHTML='<p class="timer">Nilai: '+esc(data.score)+'</p><div class="grid"><div class="tile"><b>'+esc(data.correct)+'</b><p class="muted">Benar</p></div><div class="tile"><b>'+esc(data.incorrect)+'</b><p class="muted">Salah</p></div><div class="tile"><b>'+esc(data.unanswered)+'</b><p class="muted">Tidak dijawab</p></div><div class="tile"><b>'+esc(data.total_questions)+'</b><p class="muted">Total soal</p></div></div><p class="muted">Nilai latihan BINTARA SMART, bukan nilai resmi seleksi Polri.</p>'+renderReview(reviewItems);
+  localStorage.removeItem(storageKey());localStorage.removeItem(storageKey()+'-pending');
+  activeAttempt=null;activeQuestions=[];answers={};activeSim=null;submittingAttempt=false;
+  $('submitBtn').disabled=false;$('cancelBtn').disabled=false;show('result');
+ }catch(error){msg('testMsg','Gagal mengirim simulasi: '+error.message+'. Jawaban tetap dipertahankan untuk dicoba kembali.','bad');submittingAttempt=false;$('submitBtn').disabled=false;$('cancelBtn').disabled=false;}
 }
 $('submitBtn').onclick=()=>submitAttempt(false);
-$('cancelBtn').onclick=()=>{if(submittingAttempt)return;if(confirm('Keluar dari tampilan tes? Percobaan ini tidak dinilai dan tetap tercatat sebagai belum selesai.')){clearInterval(timerHandle);activeAttempt=null;show('home');}};
-$('backBtn').onclick=()=>{show('home');};
-$('showSignup').onclick=()=>{$('loginFields').classList.add('hidden');$('signupFields').classList.remove('hidden');$('authHeading').textContent='Daftar akun peserta';msg('loginMsg','');};
-$('showLogin').onclick=()=>{$('signupFields').classList.add('hidden');$('loginFields').classList.remove('hidden');$('authHeading').textContent='Masuk untuk simulasi';msg('loginMsg','');};
-$('signupBtn').onclick=async()=>{const name=$('fullName').value.trim(),email=$('newEmail').value.trim(),password=$('newPassword').value;if(!name||!email||password.length<8){msg('loginMsg','Isi nama, email, dan password minimal 8 karakter.','bad');return;}$('signupBtn').disabled=true;msg('loginMsg','Mendaftarkan akun...');const confirmationUrl=new URL('./peserta.html?next=dashboard.html',window.location.href).href;const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:confirmationUrl}});$('signupBtn').disabled=false;if(error){msg('loginMsg',error.message,'bad');return;}if(data.session){window.location.replace('./peserta.html?next=dashboard.html');return;}msg('loginMsg','Pendaftaran berhasil. Silakan buka email dan klik tautan konfirmasi akun. Setelah konfirmasi, Anda akan diarahkan ke Beranda BINTARA SMART.','ok');};
-$('loginBtn').onclick=async()=>{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg('loginMsg',error.message,'bad');return;}user=data.user;await loadHome();};
-$('logout').onclick=async()=>{await db.auth.signOut();user=null;show('login');};
-boot();
-</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script src="./bottom-nav.js"></script></body></html>
+$('prevQuestionBtn')?.addEventListener('click',()=>goToQuestion(currentQuestionIndex-1));
+$('nextQuestionBtn')?.addEventListener('click',()=>goToQuestion(currentQuestionIndex+1));
+$('cancelBtn').onclick=()=>{if(submittingAttempt)return;if(confirm('Keluar dari tampilan tes? Jawaban tersimpan tetap dipertahankan dan simulasi dapat dilanjutkan nanti.')){clearInterval(timerHandle);activeAttempt=null;activeQuestions=[];answers={};show('home');loadHome();}};
+$('backBtn').onclick=()=>{show('home');loadHome();};
+$('logout').onclick=async()=>{if(!confirm('Apakah kamu yakin ingin keluar dari akun?'))return;await db.auth.signOut();user=null;location.replace('./dashboard.html');};
+window.addEventListener('online',async()=>{if(activeAttempt){try{await syncAnswers();if(deadline&&Date.now()>=deadline)await submitAttempt(true);}catch(error){msg('testMsg','Koneksi kembali, tetapi sinkronisasi belum berhasil: '+error.message,'bad');}}});
+window.addEventListener('offline',()=>{if(activeAttempt)msg('testMsg','Koneksi terputus. Simpanan lokal aktif; tes akan dikirim setelah koneksi kembali.','bad');});
+window.addEventListener('beforeunload',e=>{if(activeAttempt&&!submittingAttempt){e.preventDefault();e.returnValue='';}});
+boot();</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script src="./bottom-nav.js"></script></body></html>
