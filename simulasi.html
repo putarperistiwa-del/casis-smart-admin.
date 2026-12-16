@@ -82,7 +82,7 @@ async function loadHome(){
  profile=p;
  const [t,s,openAttempt]=await Promise.all([
   db.from('selection_tracks').select('id,name').eq('id','BINTARA').eq('is_active',true).order('name'),
-  db.from('chained_simulations').select('id,track_id,title,description,simulation_type,access_tier,duration_seconds,norm_year,norm_version').eq('track_id','BINTARA').eq('is_published',true).order('created_at',{ascending:false}),
+  db.from('chained_simulations').select('id,track_id,title,description,simulation_type,access_tier,duration_seconds,norm_year,norm_version,configuration').eq('track_id','BINTARA').eq('is_published',true).order('created_at',{ascending:false}),
   db.from('simulation_attempts').select('id,simulation_id,started_at').eq('user_id',user.id).eq('track_id','BINTARA').eq('status','in_progress').order('started_at',{ascending:false}).limit(1).maybeSingle()
  ]);
  if(t.error||s.error||openAttempt.error){show('home');msg('homeMsg','Gagal memuat data: '+(t.error||s.error||openAttempt.error).message);$('retryHomeBtn').classList.remove('hidden');return;}
@@ -103,9 +103,9 @@ function renderSimulations(){
  const track=$('track').value,area=new URLSearchParams(location.search).get('area')||'semua';
  const patterns={akademik:/akademik/i,psikologi:/kognitif|psikologi/i,jasmani:/jasmani|kesamaptaan|fisik/i,kesehatan:/kesehatan|rikkes/i};
  const areaLabels={akademik:'Tes Akademik',psikologi:'Tes Psikologi',jasmani:'Tes Jasmani',kesehatan:'Tes Kesehatan'};
- const list=simulations.filter(s=>s.track_id===track&&(!patterns[area]||patterns[area].test(s.title+' '+(s.description||''))));
+ const list=simulations.filter(s=>s.track_id===track&&(!patterns[area]||patterns[area].test(s.title+' '+(s.description||''))||s.simulation_type==='FULL'));
  $('simHeading').textContent=areaLabels[area]||'Daftar simulasi';
- $('simList').innerHTML=list.length?list.map(s=>'<article class="tile"><span class="pill">'+esc(s.simulation_type)+' · '+esc(s.access_tier)+'</span><h3>'+esc(s.title)+'</h3><p class="muted">'+esc(s.description||'Simulasi latihan BINTARA SMART')+'</p><small>'+esc(s.duration_seconds?Math.ceil(s.duration_seconds/60)+' menit':'Tanpa batas waktu')+' · Norma '+esc(s.norm_year)+' / '+esc(s.norm_version)+'</small><p><button data-start="'+s.id+'" '+(pendingAttemptId?'disabled':'')+'>Mulai simulasi</button></p></article>').join(''):'<div class="card">Belum ada simulasi '+(areaLabels[area]||'untuk jalur ini')+' yang diterbitkan.</div>';
+ $('simList').innerHTML=list.length?list.map(s=>'<article class="tile"><span class="pill">'+esc(s.simulation_type)+' · '+esc(s.access_tier)+'</span><h3>'+esc(s.title)+'</h3><p class="muted">'+esc(s.description||'Simulasi latihan BINTARA SMART')+'</p><small>'+esc(s.duration_seconds?Math.ceil(s.duration_seconds/60)+' menit':'Tanpa batas waktu')+(s.configuration?.question_count?' · '+s.configuration.question_count+' soal':'')+((s.norm_year||s.norm_version)?' · Norma '+esc(s.norm_year||'—')+' / '+esc(s.norm_version||'—'):'')+'</small><p><button data-start="'+s.id+'" '+(pendingAttemptId?'disabled':'')+'>Mulai simulasi</button></p></article>').join(''):'<div class="card">Belum ada simulasi '+(areaLabels[area]||'untuk jalur ini')+' yang diterbitkan.</div>';
 }
 $('simList').onclick=async e=>{const b=e.target.closest('[data-start]');if(b)await startSimulation(b.dataset.start);};
 async function loadAttemptContent(attemptId,sim,startedAt){
