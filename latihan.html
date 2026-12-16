@@ -106,32 +106,73 @@ function categoryGroupLabel(categoryId){
  if(name.includes('kesehatan'))return 'Tes Kesehatan';
  return 'Tes Akademik';
 }
+function draftsKey(){return 'bintara-practice-drafts-'+user.id;}
+function bankKey(){return 'bintara-practice-bank-'+user.id;}
+function readDrafts(){try{return JSON.parse(localStorage.getItem(draftsKey())||'[]');}catch{return [];}}
+function writeDrafts(items){localStorage.setItem(draftsKey(),JSON.stringify(items));}
+function upsertDraft(draft){
+ const items=readDrafts(),i=items.findIndex(x=>x.local_id===draft.local_id);
+ if(i>=0)items[i]=draft;else items.push(draft);
+ writeDrafts(items);
+}
+function findDraft(id){return readDrafts().find(x=>x.local_id===id||x.remote_session_id===id)||null;}
+function removeDraft(id){writeDrafts(readDrafts().filter(x=>x.local_id!==id&&x.remote_session_id!==id));}
+function makeDraft(id,remoteId,questions,meta){
+ return {local_id:id,remote_session_id:remoteId,category_id:meta.category_id||null,subcategory:meta.subcategory||null,difficulty:meta.difficulty||'all',
+  material_key:meta.material_key||((meta.category_id||'all')+'|'+(meta.subcategory||'all')),
+  material_title:meta.material_title||'Latihan Mandiri',question_ids:questions,session_kind:meta.session_kind||'regular',
+  source_session_id:meta.source_session_id||null,status:'in_progress',answers:meta.answers||{},started_at:meta.started_at||new Date().toISOString(),
+  last_activity_at:new Date().toISOString(),completed_at:null,pending_complete:false,pending_sync:!remoteId};
+}
+function cacheBankData(questions,categories,p){
+ try{localStorage.setItem(bankKey(),JSON.stringify({questions,categories,profile:p,cached_at:new Date().toISOString()}));}catch(e){$('bankNotice').textContent='Bank soal tidak dapat disimpan untuk mode offline pada perangkat ini.';}
+}
+function readBankCache(){try{return JSON.parse(localStorage.getItem(bankKey())||'null');}catch{return null;}}
 function wibStart(){const now=new Date(),wib=new Date(now.getTime()+7*3600000);return new Date(Date.UTC(wib.getUTCFullYear(),wib.getUTCMonth(),wib.getUTCDate())-7*3600000);}
 function wibEnd(){return new Date(wibStart().getTime()+24*3600000);}
 async function boot(){
  const {data:{session},error}=await db.auth.getSession();
  if(error||!session){const expired=localStorage.getItem('bintara-session-seen')==='1'?'&expired=1':'';location.replace('./peserta.html?next=latihan.html'+expired);return;}
  user=session.user;
- const {data:p,error:pe}=await db.from('users').select('id,full_name,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single();
- if(pe||!p||!p.is_active){location.href='./peserta.html?next=latihan.html';return;}
+ let p=null,all=[],categories=[];
+ if(navigator.onLine){
+  const profileResult=await db.from('users').select('id,full_name,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single();
+  if(!profileResult.error&&profileResult.data){p=profileResult.data;try{localStorage.setItem('bintara-practice-profile-'+user.id,JSON.stringify(p));}catch{}}
+  const [qResult,cResult]=await Promise.all([
+   db.from('questions').select('id,category_id,subcategory,prompt,options,difficulty').eq('track_id','BINTARA').eq('is_active',true),
+   db.from('learning_categories').select('id,name').eq('track_id','BINTARA').eq('is_active',true)
+  ]);
+  if(!qResult.error&&!cResult.error){
+   all=qResult.data||[];categories=cResult.data||[];
+   const valid=all.filter(q=>validOptions(q.options));
+   cacheBankData(valid,categories,p);
+  }else{
+   const cache=readBankCache();if(cache){all=cache.questions||[];categories=cache.categories||[];p=p||cache.profile;}
+   else{setError('Bank soal belum tersedia. Hubungkan perangkat ke internet sekali untuk menyiapkan mode offline.');return;}
+  }
+ }else{
+  const cache=readBankCache();
+  if(!cache){setError('Belum ada bank soal tersimpan di perangkat. Hubungkan ke internet untuk memuat materi terlebih dahulu.');return;}
+  all=cache.questions||[];categories=cache.categories||[];p=cache.profile||null;
+ }
+ if(!p){try{p=JSON.parse(localStorage.getItem('bintara-practice-profile-'+user.id)||'null');}catch{}}
+ if(!p||!p.is_active){location.href='./peserta.html?next=latihan.html';return;}
  profile=p;
  if(p.selected_track_id&&p.selected_track_id!=='BINTARA'){location.href='./dashboard.html';return;}
  $('planBadge').textContent=p.subscription_tier==='GRATIS'?'GRATIS':'PREMIUM';
- const [qResult,cResult]=await Promise.all([
-  db.from('questions').select('id,category_id,subcategory,prompt,options,difficulty').eq('track_id','BINTARA').eq('is_active',true),
-  db.from('learning_categories').select('id,name').eq('track_id','BINTARA').eq('is_active',true)
- ]);
- if(qResult.error){setError('Bank soal tidak dapat dimuat: '+qResult.error.message);return;}
- const all=qResult.data||[];pool=all.filter(q=>validOptions(q.options));
- const invalid=all.length-pool.length;
- categoryNameById=new Map((cResult.data||[]).map(c=>[c.id,c.name]));
+ pool=(all||[]).filter(q=>validOptions(q.options));
+ const invalid=(all||[]).length-pool.length;
+ categoryNameById=new Map((categories||[]).map(c=>[c.id,c.name]));
  const categoryIds=[...new Set(pool.map(q=>q.category_id).filter(Boolean))];
  $('category').innerHTML='<option value="">Semua kategori</option>'+categoryIds.map(id=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(categoryNameById.get(id)||'Kategori lain')+'</option>').join('');
  refreshSubcategories();
  const difficultyCounts={easy:pool.filter(q=>q.difficulty==='easy').length,medium:pool.filter(q=>q.difficulty==='medium').length,hard:pool.filter(q=>q.difficulty==='hard').length};
- $('bankNotice').textContent=pool.length+' soal valid siap digunakan ('+difficultyCounts.easy+' mudah, '+difficultyCounts.medium+' sedang, '+difficultyCounts.hard+' sulit).'+(invalid>0?' '+invalid+' soal aktif disembunyikan karena format opsi belum valid.':'');
- const {count,error:countError}=await db.from('user_question_practice').select('id',{count:'exact',head:true}).eq('user_id',user.id).gte('practiced_at',wibStart().toISOString()).lt('practiced_at',wibEnd().toISOString());
- if(!countError&&p.subscription_tier==='GRATIS')$('quotaInfo').textContent='Kuota Gratis hari ini: '+Math.max(30-(count||0),0)+' dari 30 soal tersisa.';
+ $('bankNotice').textContent=pool.length+' soal valid siap digunakan ('+difficultyCounts.easy+' mudah, '+difficultyCounts.medium+' sedang, '+difficultyCounts.hard+' sulit).'+(invalid>0?' '+invalid+' soal aktif disembunyikan karena format opsi belum valid.':'')+(navigator.onLine?'':' Mode offline: pembahasan tersedia setelah koneksi pulih.');
+ if(navigator.onLine){
+  const {count,error:countError}=await db.from('user_question_practice').select('id',{count:'exact',head:true}).eq('user_id',user.id).gte('practiced_at',wibStart().toISOString()).lt('practiced_at',wibEnd().toISOString());
+  if(!countError&&p.subscription_tier==='GRATIS')$('quotaInfo').textContent='Kuota Gratis hari ini: '+Math.max(30-(count||0),0)+' dari 30 soal tersisa.';
+  await syncOfflineDrafts();
+ }
  await loadSessions();
 }
 async function loadSessions(){
