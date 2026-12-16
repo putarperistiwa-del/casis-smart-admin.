@@ -1,0 +1,4 @@
+-- Supabase migration: 20261216051630_add_practice_session_workflow
+-- Persistent practice sessions support progress, history, wrong-answer repeats, and statistics.
+-- The implementation is applied in Supabase through the matching migration record.
+-- See the migration's database function definitions in the Supabase project for the full SQL.
