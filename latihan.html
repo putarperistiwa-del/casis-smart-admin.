@@ -231,6 +231,7 @@ async function syncOfflineDrafts(){
  }
 }
 async function loadSessions(){
+ if(navigator.onLine&&readDrafts().some(d=>d.pending_sync||d.pending_delete||d.status==='completed'))await syncOfflineDrafts();
  let remoteActive=[],remoteHistory=[],remoteAnswers=[],remoteOk=false;
  if(navigator.onLine){
   const [active,history]=await Promise.all([
@@ -362,6 +363,8 @@ async function resumeSession(id){
   correct=[...answerResults.values()].filter(a=>a.is_correct===true).length;
   wrong=[...answerResults.values()].filter(a=>a.is_correct===false).length;
  }else{
+  if(draft?.pending_sync){await syncOfflineDrafts();draft=findDraft(id);}
+  if(draft?.pending_sync){setError('Sebagian jawaban masih menunggu sinkronisasi. Periksa koneksi lalu coba lagi.');return;}
   if(draft&&!draft.remote_session_id){await syncOfflineDrafts();draft=findDraft(id);}
   const remoteId=draft?.remote_session_id||id;
   const {data,error}=await db.from('practice_sessions').select('*').eq('id',remoteId).eq('status','in_progress').single();
