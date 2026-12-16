@@ -16,7 +16,9 @@ Dokumen ini menjadi acuan uji terbatas web responsif/PWA BINTARA SMART. Lakukan 
 - Trigger `guard_user_privileged_fields` melindungi role, status aktif, dan tingkat langganan. Hak INSERT/UPDATE kolom tabel `users` juga diperketat: peserta hanya dapat membuat profil dengan id/nama dan memperbarui kolom profil yang diizinkan.
 - Dua foreign key `practice_sessions` yang dilaporkan advisor telah diberi indeks.
 - Service worker menggunakan cache shell v36. Seluruh 46 aset precache yang dirujuk (di luar root `./`) ditemukan di repository.
-- GitHub Actions: validasi terakhir pada commit `71fa2d0` berhasil (sintaks JavaScript inline, tautan lokal, dan aset precache).
+- GitHub Actions: validasi dan deployment terbaru yang sudah selesai berhasil pada commit `969622e`; setelah dokumentasi izin CAT ditambahkan, workflow commit berikutnya berjalan otomatis.
+- Perbaikan 16 Desember: akses INSERT untuk `simulation_attempts` serta INSERT/UPDATE kolom jawaban untuk `simulation_answers` telah diberikan kepada `authenticated`, tetap dibatasi oleh RLS kepemilikan sesi. Sebelumnya halaman CAT gagal membuat percobaan dan menyimpan jawaban karena grant tabel tidak lengkap.
+- Halaman simulasi kini juga menampilkan paket bertipe `FULL` pada filter kategori, sehingga Tryout Komprehensif tidak tersembunyi saat peserta masuk melalui kartu Tes Akademik/Psikologi/Jasmani/Kesehatan. Label norma kosong tidak lagi ditampilkan.
 - Produk saat ini adalah web responsif/PWA, bukan APK Android native.
 
 ## Hasil pemeriksaan otomatis dan database
@@ -35,6 +37,8 @@ Dokumen ini menjadi acuan uji terbatas web responsif/PWA BINTARA SMART. Lakukan 
 | RLS pada tabel schema public yang diaudit | Aktif seluruhnya |
 | SELECT peserta pada tabel kunci privat | Ditolak oleh privilege |
 | Hak update peserta pada role/tier/status akun | Tidak diberikan |
+| Izin INSERT percobaan CAT dan INSERT/UPDATE jawaban | Sudah diperbaiki dan privilege diverifikasi |
+| Paket FULL muncul pada filter kategori | Sudah diperbaiki di frontend |
 | Uji browser end-to-end dengan akun email nyata | Belum dilakukan |
 
 ## Catatan dan batasan yang harus diketahui
@@ -136,6 +140,6 @@ Dokumen ini menjadi acuan uji terbatas web responsif/PWA BINTARA SMART. Lakukan 
 
 ## Kriteria selesai uji terbatas
 
-Uji terbatas dinyatakan lulus setelah skenario A–F yang relevan berhasil pada browser Android dan desktop, terutama pendaftaran/konfirmasi email, login, latihan, penilaian tryout 55 soal, penyimpanan progres, pembahasan, serta pembatasan akses peserta/admin.
+Uji terbatas dinyatakan lulus setelah skenario A–F yang relevan berhasil pada browser Android dan desktop, terutama pendaftaran/konfirmasi email, login, latihan, penilaian tryout 55 soal, penyimpanan progres, pembahasan, serta pembatasan akses peserta/admin. Perbaikan izin CAT telah diterapkan, tetapi harus dikonfirmasi dengan menjalankan satu sesi CAT nyata pada akun peserta.
 
 Sebelum seluruh skenario manual tersebut lulus, status proyek adalah **siap untuk uji terbatas**, bukan siap untuk peluncuran umum atau produksi.
