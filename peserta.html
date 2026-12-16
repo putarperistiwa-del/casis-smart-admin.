@@ -47,7 +47,7 @@ button.secondary{background:#f0f3f7;color:#173f70;border:1px solid var(--line)}
 .success{color:#18794e}
 .empty{color:var(--muted)}
 </style>
-</head>
+<link rel="stylesheet" href="./bottom-nav.css"></head>
 <body><main class="wrap">
 <header class="top"><div class="brand">BINTARA <span>SMART</span></div><div class="actions"><a href="./dashboard.html" style="color:var(--gold);margin-right:12px">Dashboard peserta</a><a href="./simulasi.html" style="color:var(--gold);margin-right:12px">Simulasi tes</a><a href="./aturan-seleksi.html" style="color:var(--gold);margin-right:12px">Aturan seleksi</a><a href="./" style="color:var(--gold);margin-right:12px">Beranda</a></div><div id="userbar" class="hidden"><span id="userlabel" class="muted"></span> <button id="logout" class="secondary">Keluar</button></div></header>
 <section id="config" class="card auth hidden"><h2>Hubungkan BINTARA SMART</h2><p class="muted">Masukkan Project URL dan Publishable Key Supabase. Jangan gunakan Secret key atau service_role key.</p><label>Project URL<input id="projectUrl" class="field" placeholder="https://project-ref.supabase.co"></label><label>Publishable Key<input id="publishableKey" class="field" placeholder="sb_publishable_..."></label><button id="saveConfig" class="full">Simpan koneksi di perangkat ini</button><div id="configMsg" class="notice"></div></section>
@@ -176,4 +176,4 @@ async function boot(){
  if(query.get('type')==='signup'||query.get('flow')==='confirmed')setMsg('authMsg','Email berhasil diverifikasi. Silakan login untuk melanjutkan.',true);
 }
 boot();
-</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script src="./bottom-nav.js"></script></body></html>
