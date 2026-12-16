@@ -186,6 +186,19 @@ async function syncOfflineDrafts(){
   }
   if(!draft.pending_sync&&draft.status!=='completed')continue;
   let remoteId=draft.remote_session_id;
+  if(remoteId&&draft.status==='completed'){
+   const {data:existingSession}=await db.from('practice_sessions').select('status,score,correct_count,wrong_count,unanswered_count').eq('id',remoteId).single();
+   if(existingSession?.status==='completed'){
+    const {data:review,error:reviewError}=await db.rpc('get_practice_session_review',{p_session_id:remoteId});
+    if(!reviewError){
+     if(currentSessionId===draft.local_id||currentSessionId===remoteId){
+      currentSessionId=remoteId;currentSessionRow={...draft,...existingSession};
+      showCompletedResult({score:existingSession.score,correct:existingSession.correct_count,wrong:existingSession.wrong_count,unanswered:existingSession.unanswered_count,total:draft.question_ids.length},review);
+     }
+     removeDraft(draft.local_id);continue;
+    }
+   }
+  }
   if(!remoteId){
    const {data,error}=await db.rpc('create_practice_session',{
     p_question_ids:draft.question_ids,p_category_id:draft.category_id,
