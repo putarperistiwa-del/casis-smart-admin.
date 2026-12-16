@@ -579,6 +579,15 @@ $('againBtn').addEventListener('click',()=>{
  $('questionCard').classList.add('hidden');refreshPool();
 });
 window.addEventListener('beforeunload',e=>{if(currentSessionId&&!$('questionCard').classList.contains('hidden')){e.preventDefault();e.returnValue='';}});
+window.addEventListener('offline',()=>{
+ if(currentSessionId&&!$('questionCard').classList.contains('hidden'))$('saveState').textContent='Offline — jawaban berikutnya disimpan di perangkat';
+});
+window.addEventListener('online',async()=>{
+ if(!user)return;
+ $('saveState').textContent='Koneksi pulih — menyinkronkan jawaban...';
+ await syncOfflineDrafts();await loadSessions();
+ if(currentSessionId&&!$('questionCard').classList.contains('hidden'))renderQuestion();
+});
 boot();</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
