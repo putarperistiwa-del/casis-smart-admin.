@@ -364,7 +364,15 @@ async function resumeSession(id){
   wrong=[...answerResults.values()].filter(a=>a.is_correct===false).length;
  }else{
   if(draft?.pending_sync){await syncOfflineDrafts();draft=findDraft(id);}
-  if(draft?.pending_sync){setError('Sebagian jawaban masih menunggu sinkronisasi. Periksa koneksi lalu coba lagi.');return;}
+  if(draft?.pending_sync){
+   const byId=new Map(pool.map(q=>[q.id,q]));const chosen=draft.question_ids.map(qid=>byId.get(qid)).filter(Boolean);
+   if(!chosen.length){setError('Bank soal untuk latihan ini tidak tersedia.');return;}
+   currentSessionId=draft.local_id;currentSessionRow=draft;isOfflineSession=true;currentReview=null;
+   sessionQuestions=chosen.map(q=>({...q,displayOptions:shuffle(q.options)}));answerResults=new Map(Object.entries(draft.answers||{}));
+   correct=[...answerResults.values()].filter(a=>a.is_correct===true).length;wrong=[...answerResults.values()].filter(a=>a.is_correct===false).length;
+   index=sessionQuestions.findIndex(q=>!answerResults.has(q.id));if(index<0)index=sessionQuestions.length-1;
+   $('sessionsCard').classList.add('hidden');$('setupCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('questionCard').classList.remove('hidden');renderQuestionNav();renderQuestion();return;
+  }
   if(draft&&!draft.remote_session_id){await syncOfflineDrafts();draft=findDraft(id);}
   const remoteId=draft?.remote_session_id||id;
   const {data,error}=await db.from('practice_sessions').select('*').eq('id',remoteId).eq('status','in_progress').single();
