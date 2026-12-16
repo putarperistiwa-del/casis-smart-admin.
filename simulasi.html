@@ -39,7 +39,7 @@ button.secondary{background:#f0f3f7;color:#173f70;border:1px solid var(--line)}
 <section id="loading" class="card">Memeriksa sesi peserta...</section>
 <section id="login" class="card hidden"><h2 id="authHeading">Masuk untuk simulasi</h2><p class="muted">Masuk untuk melanjutkan tes, atau buat akun peserta jika belum terdaftar.</p><div id="loginFields"><label>Email<input id="email" class="field" type="email" autocomplete="username"></label><label>Password<input id="password" class="field" type="password" autocomplete="current-password"></label><button id="loginBtn">Masuk</button><button id="showSignup" class="secondary">Belum punya akun? Daftar</button></div><div id="signupFields" class="hidden"><label>Nama lengkap<input id="fullName" class="field" autocomplete="name"></label><label>Email<input id="newEmail" class="field" type="email" autocomplete="email"></label><label>Password<input id="newPassword" class="field" type="password" minlength="8" autocomplete="new-password"></label><button id="signupBtn">Buat akun peserta</button><button id="showLogin" class="secondary">Sudah punya akun? Masuk</button></div><p id="loginMsg" class="notice" role="status" aria-live="polite"></p></section>
 <section id="home" class="hidden"><div class="card"><div class="row"><div><h2 id="simHeading">Daftar simulasi</h2><p id="welcome" class="muted"></p></div><button class="secondary" id="logout">Keluar</button></div><label>Jalur seleksi<select id="track" class="field"></select></label><p id="homeMsg" class="notice"></p></div><div id="resumeBox" class="card hidden"><h3>Simulasi belum selesai</h3><p id="resumeText" class="muted"></p><button id="resumeBtn">Lanjutkan Simulasi</button></div><div id="simList" class="grid"></div></section>
-<section id="test" class="hidden"><div class="card"><div class="row"><div><h2 id="testTitle"></h2><p id="testDesc" class="muted"></p></div><div class="timer" id="timer">--:--</div></div><p class="muted">Pilih satu jawaban untuk setiap soal. Jawaban dinilai setelah tombol kirim ditekan.</p><div class="row"><span id="saveStatus" class="muted">Jawaban tersimpan otomatis</span><span id="questionCounter" class="muted"></span></div><div id="questionNav" class="question-nav" aria-label="Navigasi nomor soal"></div><div id="questions"></div><div class="actions"><button id="submitBtn">Kirim jawaban dan lihat nilai</button><button class="secondary" id="cancelBtn">Batalkan tampilan</button></div><p id="testMsg" class="notice"></p></div></section>
+<section id="test" class="hidden"><div class="card"><div class="row"><div><h2 id="testTitle"></h2><p id="testDesc" class="muted"></p></div><div class="timer" id="timer">--:--</div></div><p class="muted">Pilih satu jawaban untuk setiap soal. Jawaban dinilai setelah tombol kirim ditekan.</p><div class="row"><span id="saveStatus" class="muted">Jawaban tersimpan otomatis</span><span id="questionCounter" class="muted"></span></div><div id="questionNav" class="question-nav" aria-label="Navigasi nomor soal"></div><div id="questions"></div><div class="actions"><button type="button" class="secondary" id="prevQuestionBtn">Sebelumnya</button><button type="button" class="secondary" id="nextQuestionBtn">Selanjutnya</button><button id="submitBtn">Selesaikan simulasi</button><button class="secondary" id="cancelBtn">Keluar dari tes</button></div><p id="testMsg" class="notice"></p></div></section>
 <section id="result" class="hidden"><div class="card"><h2>Hasil simulasi</h2><div id="resultBody"></div><button id="backBtn">Kembali ke daftar simulasi</button></div></section>
 </main><script>
 const URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
@@ -112,7 +112,7 @@ async function loadAttemptContent(attemptId,sim,startedAt){
  if(!activeQuestions.length)throw new Error('Tidak ada soal aktif pada simulasi ini.');
  const malformed=activeQuestions.filter(q=>!Array.isArray(q.options)||q.options.length<4||q.options.length>5||new Set(q.options.map(o=>String(o?.value||''))).size!==q.options.length||q.options.some(o=>!['A','B','C','D','E'].includes(String(o?.value||''))||!String(o?.label||'').trim()||String(o.label).trim().toUpperCase()===String(o.value).trim().toUpperCase()));
  if(malformed.length)throw new Error(malformed.length+' soal memiliki format opsi yang perlu diperbaiki Admin.');
- answers={};(saved||[]).forEach(a=>answers[a.question_id]=a.answer_payload);
+ answers={};(saved||[]).forEach(a=>{if(a.answer_payload!==null)answers[a.question_id]=a.answer_payload;});try{const pending=JSON.parse(localStorage.getItem(storageKey()+'-pending')||'{}');Object.assign(answers,pending);}catch{}
  questionStarted={};activeQuestions.forEach(q=>questionStarted[q.id]=Date.now());
  activeAttempt=attemptId;activeSim=sim;attemptStartedAt=new Date(startedAt).getTime();
  deadline=sim.duration_seconds?attemptStartedAt+sim.duration_seconds*1000:null;
@@ -174,8 +174,8 @@ function saveAnswerFromInput(input){
  updateQuestionNav();persistCurrentAnswer(id);
 }
 async function persistCurrentAnswer(questionId){
- if(!activeAttempt||!(questionId in answers))return;
- const payload={attempt_id:activeAttempt,question_id:questionId,answer_payload:answers[questionId],response_time_ms:Math.max(0,Date.now()-(questionStarted[questionId]||Date.now()))};
+ if(!activeAttempt)return;
+ const payload={attempt_id:activeAttempt,question_id:questionId,answer_payload:(questionId in answers)?answers[questionId]:null,response_time_ms:Math.max(0,Date.now()-(questionStarted[questionId]||Date.now()))};
  if(!navigator.onLine){localStorage.setItem(storageKey()+'-pending',JSON.stringify(answers));msg('saveStatus','Offline — jawaban menunggu koneksi');return;}
  msg('saveStatus','Menyimpan jawaban...');
  pendingSaves=pendingSaves.then(async()=>{
@@ -190,8 +190,7 @@ async function syncAnswers(){
  if(!navigator.onLine)throw new Error('Koneksi internet terputus. Jawaban belum dapat dikirim.');
  await pendingSaves;
  for(const q of activeQuestions){
-  if(!(q.id in answers))continue;
-  const {error}=await db.from('simulation_answers').upsert({attempt_id:activeAttempt,question_id:q.id,answer_payload:answers[q.id],response_time_ms:Math.max(0,Date.now()-(questionStarted[q.id]||Date.now()))},{onConflict:'attempt_id,question_id'});
+  const {error}=await db.from('simulation_answers').upsert({attempt_id:activeAttempt,question_id:q.id,answer_payload:(q.id in answers)?answers[q.id]:null,response_time_ms:Math.max(0,Date.now()-(questionStarted[q.id]||Date.now()))},{onConflict:'attempt_id,question_id'});
   if(error)throw error;
  }
  localStorage.removeItem(storageKey()+'-pending');
