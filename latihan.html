@@ -130,7 +130,7 @@ async function boot(){
 async function loadSessions(){
  const [active,history]=await Promise.all([
   db.from('practice_sessions').select('id,category_id,subcategory,material_title,material_key,question_ids,session_kind,status,score,correct_count,wrong_count,unanswered_count,started_at,completed_at,last_activity_at,created_at').eq('user_id',user.id).eq('status','in_progress').order('last_activity_at',{ascending:false}),
-  db.from('practice_sessions').select('id,category_id,subcategory,material_title,material_key,question_ids,session_kind,status,score,correct_count,wrong_count,unanswered_count,started_at,completed_at,last_activity_at,created_at').eq('user_id',user.id).eq('status','completed').order('completed_at',{ascending:false}).limit(50)
+  db.from('practice_sessions').select('id,category_id,subcategory,material_title,material_key,question_ids,session_kind,status,score,correct_count,wrong_count,unanswered_count,started_at,completed_at,last_activity_at,created_at').eq('user_id',user.id).eq('status','completed').order('completed_at',{ascending:false})
  ]);
  if(active.error||history.error){$('activeSessionsList').innerHTML='<div class="empty">Data latihan belum dapat dimuat.</div>';return;}
  activeSessionsCache=active.data||[];
@@ -151,7 +151,7 @@ async function loadSessions(){
    }).join('')+'</div>';
   }).join('');
  }
- $('historyList').innerHTML=(history.data||[]).length?(history.data||[]).map(s=>'<article class="item"><div><b>'+escapeHtml(s.material_title)+(s.session_kind==='wrong_repeat'?' · Ulang Soal Salah':'')+'</b><small>'+escapeHtml(new Date(s.completed_at).toLocaleString('id-ID'))+' · '+s.correct_count+' benar · '+s.wrong_count+' salah · '+s.unanswered_count+' kosong</small></div><div><b class="score">'+Number(s.score||0).toFixed(0)+'</b><button type="button" class="secondary" data-review="'+s.id+'">Lihat Hasil</button></div></article>').join(''):'<div class="empty">Belum ada latihan yang selesai.</div>';
+ $('historyList').innerHTML=(history.data||[]).length?(history.data||[]).map(s=>'<article class="item"><div><b>'+escapeHtml(s.material_title)+(s.session_kind==='wrong_repeat'?' · Ulang Soal Salah':'')+'</b><small>'+escapeHtml(new Date(s.completed_at).toLocaleString('id-ID'))+' · '+Math.max(0,Math.round((new Date(s.completed_at)-new Date(s.started_at))/60000))+' menit · '+s.correct_count+' benar · '+s.wrong_count+' salah · '+s.unanswered_count+' kosong</small></div><div><b class="score">'+Number(s.score||0).toFixed(0)+'</b><button type="button" class="secondary" data-review="'+s.id+'">Lihat Hasil</button></div></article>').join(''):'<div class="empty">Belum ada latihan yang selesai.</div>';
  refreshPool();
 }
 $('activeSessionsList').addEventListener('click',async e=>{
@@ -327,6 +327,13 @@ $('finishBtn').addEventListener('click',async()=>{
 });
 $('repeatWrongBtn').addEventListener('click',repeatWrongQuestions);
 $('againBtn').addEventListener('click',()=>{
+ if(currentSessionRow){
+  $('category').value=currentSessionRow.category_id||'';refreshSubcategories();
+  $('subcategory').value=currentSessionRow.subcategory||'';
+  $('difficulty').value=currentSessionRow.difficulty||'all';
+  const n=currentSessionRow.question_ids.length;
+  $('count').value=n<=10?'10':(n<=20?'20':'30');
+ }
  $('resultCard').classList.add('hidden');$('sessionsCard').classList.remove('hidden');$('setupCard').classList.remove('hidden');
  $('questionCard').classList.add('hidden');refreshPool();
 });
