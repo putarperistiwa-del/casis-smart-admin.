@@ -129,8 +129,24 @@ Aplikasi dapat masuk uji terbatas setelah URL/Auth dikonfigurasi, skenario A–F
 
 ## Alur akses awal dan konfirmasi akun (pembaruan)
 - Membuka URL utama mengarahkan pengguna ke dashboard/beranda.
-- Halaman simulasi menyediakan login dan pendaftaran untuk pengguna yang belum masuk.
+- Halaman simulasi memeriksa sesi dan mengarahkan pengguna tanpa sesi ke peserta.html; login dan pendaftaran dikelola pada halaman peserta.
 - Pendaftaran menampilkan pesan keberhasilan dan instruksi membuka email untuk konfirmasi; pesan tidak langsung ditutup oleh perpindahan form.
 - Tautan konfirmasi diarahkan ke peserta.html?next=dashboard.html. Halaman peserta memastikan profil dibuat, lalu mengarahkan ke dashboard.
 - Setelah login, halaman simulasi memuat daftar paket sesuai area yang dipilih.
-- Service worker shell cache diperbarui ke v27 agar file baru tidak tertahan cache lama.
+- Service worker shell cache diperbarui ke v28 agar file baru tidak tertahan cache lama.
+
+
+## UAT — Simulasi CAT (autosave dan pembahasan)
+
+1. Login sebagai peserta aktif dan buka menu Tryout.
+2. Mulai paket CAT saat perangkat online; pastikan sistem menampilkan konfirmasi sebelum timer berjalan.
+3. Jawab beberapa soal dan berpindah menggunakan tombol Sebelumnya, Selanjutnya, serta nomor soal.
+4. Pastikan nomor soal yang dijawab berstatus hijau, soal aktif biru, dan soal kosong abu-abu.
+5. Muat ulang halaman saat tes berjalan. Buka kembali Tryout dan pilih Lanjutkan Simulasi; jawaban yang sudah tersimpan harus pulih dan timer tetap mengacu pada waktu mulai awal.
+6. Ubah jawaban, lalu pastikan status penyimpanan berubah dari Menyimpan menjadi Tersimpan.
+7. Putuskan koneksi ketika tes berjalan. Pastikan status offline terlihat; pulihkan koneksi dan pastikan jawaban lokal tersinkron.
+8. Selesaikan tes dengan beberapa soal kosong. Pastikan konfirmasi menampilkan jumlah terjawab dan belum dijawab.
+9. Periksa hasil: nilai, benar, salah, kosong, dan pembahasan per soal. Soal kosong tidak boleh dihitung sebagai jawaban terisi.
+10. Pastikan jawaban benar tidak dapat diakses sebelum percobaan dinilai dan peserta hanya dapat membuka pembahasan percobaannya sendiri.
+11. Pastikan paket baru tidak dapat dimulai selama masih ada satu percobaan CAT yang belum selesai.
+12. Pastikan timer mengirim tes otomatis ketika waktu habis dan koneksi tersedia.
