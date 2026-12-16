@@ -88,3 +88,7 @@ Workflow GitHub Actions menerbitkan halaman dari branch `main` setelah pemeriksa
 5. Periksa backup, log, kuota, serta proses moderasi konten.
 6. Tambahkan dan telaah soal oleh penelaah substansi; jangan mengaktifkan kembali 40 soal nonaktif sebelum diperbaiki dan divalidasi.
 7. Jangan membuka pendaftaran umum sebelum seluruh uji kritis berhasil.
+
+
+## Security note — legacy practice RPC
+The legacy `public.submit_practice_answer` RPC is revoked for all client roles because it returned answer keys without a tracked session. Latihan Mandiri now uses the session-scoped RPCs in the practice workflow migration. Do not re-grant the legacy RPC to authenticated or anonymous clients.
