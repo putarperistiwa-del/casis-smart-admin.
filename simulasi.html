@@ -95,7 +95,7 @@ function renderSimulations(){
  const areaLabels={akademik:'Tes Akademik',psikologi:'Tes Psikologi',jasmani:'Tes Jasmani',kesehatan:'Tes Kesehatan'};
  const list=simulations.filter(s=>s.track_id===track&&(!patterns[area]||patterns[area].test(s.title+' '+(s.description||''))));
  $('simHeading').textContent=areaLabels[area]||'Daftar simulasi';
- $('simList').innerHTML=list.length?list.map(s=>'<article class="tile"><span class="pill">'+esc(s.simulation_type)+' · '+esc(s.access_tier)+'</span><h3>'+esc(s.title)+'</h3><p class="muted">'+esc(s.description||'Simulasi latihan BINTARA SMART')+'</p><small>'+esc(s.duration_seconds?Math.ceil(s.duration_seconds/60)+' menit':'Tanpa batas waktu')+' · Norma '+esc(s.norm_year)+' / '+esc(s.norm_version)+'</small><p><button data-start="'+s.id+'">Mulai simulasi</button></p></article>').join(''):'<div class="card">Belum ada simulasi '+(areaLabels[area]||'untuk jalur ini')+' yang diterbitkan.</div>';
+ $('simList').innerHTML=list.length?list.map(s=>'<article class="tile"><span class="pill">'+esc(s.simulation_type)+' · '+esc(s.access_tier)+'</span><h3>'+esc(s.title)+'</h3><p class="muted">'+esc(s.description||'Simulasi latihan BINTARA SMART')+'</p><small>'+esc(s.duration_seconds?Math.ceil(s.duration_seconds/60)+' menit':'Tanpa batas waktu')+' · Norma '+esc(s.norm_year)+' / '+esc(s.norm_version)+'</small><p><button data-start="'+s.id+'" '+(pendingAttemptId?'disabled':'')+'>Mulai simulasi</button></p></article>').join(''):'<div class="card">Belum ada simulasi '+(areaLabels[area]||'untuk jalur ini')+' yang diterbitkan.</div>';
 }
 $('simList').onclick=async e=>{const b=e.target.closest('[data-start]');if(b)await startSimulation(b.dataset.start);};
 async function loadAttemptContent(attemptId,sim,startedAt){
