@@ -166,6 +166,47 @@ async function deleteSession(id){
  if(error){setError('Latihan belum dapat dihapus: '+error.message);return;}
  await loadSessions();
 }
+async function startSession(){
+ clearError();
+ const available=selectedPool(),requested=Number($('count').value),n=Math.min(requested,available.length);
+ const chosen=shuffle(available).slice(0,n);
+ if(!chosen.length){setError('Belum ada soal valid untuk materi ini.');return;}
+ if(activeSessionsCache.length>=10){setError('Batas 10 latihan aktif tercapai. Selesaikan atau hapus latihan yang belum selesai.');return;}
+ const questionIds=chosen.map(q=>q.id);
+ const {data,error}=await db.rpc('create_practice_session',{
+  p_question_ids:questionIds,p_category_id:$('category').value||null,
+  p_subcategory:$('subcategory').value||null,p_difficulty:$('difficulty').value,
+  p_session_kind:'regular',p_source_session_id:null
+ });
+ if(error){setError(error.message);return;}
+ currentSessionId=data.session_id;
+ const {data:sessionRow,error:sessionError}=await db.from('practice_sessions').select('*').eq('id',currentSessionId).single();
+ if(sessionError){setError(sessionError.message);return;}
+ currentSessionRow=sessionRow;currentReview=null;answerResults=new Map();
+ sessionQuestions=shuffle(chosen).map(q=>({...q,displayOptions:shuffle(q.options)}));
+ index=0;correct=0;wrong=0;
+ $('sessionsCard').classList.add('hidden');$('setupCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('questionCard').classList.remove('hidden');
+ renderQuestionNav();renderQuestion();
+}
+async function resumeSession(id){
+ const {data:s,error}=await db.from('practice_sessions').select('*').eq('id',id).eq('status','in_progress').single();
+ if(error){setError('Latihan tidak dapat dibuka: '+error.message);return;}
+ const byId=new Map(pool.map(q=>[q.id,q]));
+ const chosen=s.question_ids.map(qid=>byId.get(qid)).filter(Boolean);
+ if(!chosen.length){setError('Bank soal untuk latihan ini tidak tersedia.');return;}
+ const {data:progress,error:progressError}=await db.rpc('get_practice_session_progress',{p_session_id:id});
+ if(progressError){setError(progressError.message);return;}
+ currentSessionId=id;currentSessionRow=s;currentReview=null;
+ sessionQuestions=chosen.map(q=>({...q,displayOptions:shuffle(q.options)}));
+ answerResults=new Map((progress.answers||[]).map(a=>[a.question_id,a]));
+ correct=[...answerResults.values()].filter(a=>a.is_correct).length;
+ wrong=[...answerResults.values()].filter(a=>!a.is_correct).length;
+ const answered=new Set(answerResults.keys());
+ index=sessionQuestions.findIndex(q=>!answered.has(q.id));
+ if(index<0)index=sessionQuestions.length-1;
+ $('sessionsCard').classList.add('hidden');$('setupCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('questionCard').classList.remove('hidden');
+ renderQuestionNav();renderQuestion();
+}
 function renderQuestionNav(){
  $('questionNav').innerHTML=sessionQuestions.map((q,i)=>'<button type="button" data-q-index="'+i+'">'+(i+1)+'</button>').join('');
  $('questionNav').onclick=e=>{const b=e.target.closest('[data-q-index]');if(b)goToQuestion(Number(b.dataset.qIndex));};
