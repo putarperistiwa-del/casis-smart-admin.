@@ -496,7 +496,7 @@ async function finishSession(){
   $('repeatWrongBtn').classList.add('hidden');await loadSessions();return;
  }
  if(isOfflineSession){await syncOfflineDrafts();if(isOfflineSession){setError('Koneksi pulih, tetapi sinkronisasi belum selesai. Progres tetap tersimpan di perangkat.');return;}}
- const pendingDraft=findDraft(currentSessionId);if(pendingDraft?.pending_sync)await syncOfflineDrafts();
+ let pendingDraft=findDraft(currentSessionId);if(pendingDraft?.pending_sync){await syncOfflineDrafts();pendingDraft=findDraft(currentSessionId);if(pendingDraft?.pending_sync){setError('Jawaban masih menunggu sinkronisasi. Latihan belum akan dinilai agar jawaban tidak hilang.');return;}}
  const {data,error}=await db.rpc('complete_practice_session',{p_session_id:currentSessionId});
  if(error){setError('Hasil latihan belum dapat disimpan: '+error.message);return;}
  const {data:review,error:reviewError}=await db.rpc('get_practice_session_review',{p_session_id:currentSessionId});
@@ -586,7 +586,7 @@ window.addEventListener('online',async()=>{
  if(!user)return;
  $('saveState').textContent='Koneksi pulih — menyinkronkan jawaban...';
  await syncOfflineDrafts();await loadSessions();
- if(currentSessionId&&!$('questionCard').classList.contains('hidden'))renderQuestion();
+ if(currentSessionId&&!$('questionCard').classList.contains('hidden')){renderQuestion();$('saveState').textContent=isOfflineSession?'Sinkronisasi tertunda — jawaban tetap tersimpan di perangkat':'Tersimpan — sinkronisasi selesai';}
 });
 boot();</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
