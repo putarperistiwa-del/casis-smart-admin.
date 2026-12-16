@@ -54,7 +54,7 @@ async function setAvatar(path,name){
 }
 async function boot(){
  const {data:{session},error}=await db.auth.getSession();
- if(error||!session){location.replace('./peserta.html?next=settings.html');return;}
+ if(error||!session){const expired=localStorage.getItem('bintara-session-seen')==='1'?'&expired=1':'';location.replace('./peserta.html?next=settings.html'+expired);return;}
  user=session.user;
  const {data:p,error:pe}=await db.from('users').select('full_name,avatar_url,role,is_active').eq('id',user.id).single();
  if(pe||!p||p.role!=='peserta'||!p.is_active){note('profileMsg','Akun peserta tidak aktif atau profil tidak ditemukan.','bad');return;}
