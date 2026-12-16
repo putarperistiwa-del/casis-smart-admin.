@@ -252,7 +252,7 @@ async function loadSessions(){
    db.from('practice_sessions').select('id,category_id,subcategory,material_title,material_key,question_ids,session_kind,status,score,correct_count,wrong_count,unanswered_count,started_at,completed_at,last_activity_at,created_at').eq('user_id',user.id).eq('status','completed').order('completed_at',{ascending:false})
   ]);
   if(!active.error&&!history.error){
-   remoteActive=(active.data||[]).filter(s=>!findDraft(s.id)?.pending_delete);remoteHistory=history.data||[];remoteOk=true;
+   remoteActive=(active.data||[]).filter(s=>!findDraft(s.id)?.pending_delete);remoteHistory=history.data||[];remoteOk=true;remoteHistory.forEach(s=>removeDraft(s.id));
    const ids=remoteActive.map(s=>s.id);
    if(ids.length){
     const {data}=await db.from('user_question_practice').select('session_id,question_id,selected_answer,is_correct').in('session_id',ids);
