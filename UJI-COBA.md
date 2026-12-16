@@ -203,3 +203,11 @@ Aplikasi dapat masuk uji terbatas setelah URL/Auth dikonfigurasi, skenario A–F
 7. Pulihkan koneksi; pastikan semua jawaban tersinkron, nilai dan pembahasan dihitung server, lalu riwayat diperbarui.
 8. Uji sinkronisasi tertunda karena kuota Gratis atau batas 10 sesi; pastikan draf lokal tidak dihapus sebelum berhasil disinkronkan.
 9. Pastikan Simulasi CAT tetap menolak mulai/berjalan tanpa koneksi internet.
+
+
+## UAT — Tryout loading recovery
+1. Login lalu buka Simulasi CAT dari menu Tryout.
+2. Pastikan halaman berpindah dari “Memeriksa sesi peserta...” ke daftar simulasi setelah data berhasil dimuat.
+3. Simulasikan koneksi lambat atau kegagalan query data; setelah 12 detik halaman harus menampilkan pesan dan tombol “Coba Muat Ulang”, bukan spinner tanpa akhir.
+4. Tekan “Coba Muat Ulang” setelah koneksi pulih; pastikan daftar simulasi tampil.
+5. Pastikan error pemeriksaan akun dibedakan dari akun peserta yang benar-benar tidak aktif.
