@@ -113,7 +113,7 @@ async function loadAttemptContent(attemptId,sim,startedAt){
  if(!activeQuestions.length)throw new Error('Tidak ada soal aktif pada simulasi ini.');
  const malformed=activeQuestions.filter(q=>!Array.isArray(q.options)||q.options.length<4||q.options.length>5||new Set(q.options.map(o=>String(o?.value||''))).size!==q.options.length||q.options.some(o=>!['A','B','C','D','E'].includes(String(o?.value||''))||!String(o?.label||'').trim()||String(o.label).trim().toUpperCase()===String(o.value).trim().toUpperCase()));
  if(malformed.length)throw new Error(malformed.length+' soal memiliki format opsi yang perlu diperbaiki Admin.');
- answers={};(saved||[]).forEach(a=>{if(a.answer_payload!==null)answers[a.question_id]=a.answer_payload;});try{const pending=JSON.parse(localStorage.getItem(storageKey()+'-pending')||'{}');Object.assign(answers,pending);}catch{}
+ answers={};(saved||[]).forEach(a=>{if(a.answer_payload!==null)answers[a.question_id]=a.answer_payload;});try{const pending=JSON.parse(localStorage.getItem(storageKey()+'-pending')||'{}');Object.entries(pending).forEach(([id,value])=>{if(value===null)delete answers[id];else answers[id]=value;});}catch{}
  questionStarted={};activeQuestions.forEach(q=>questionStarted[q.id]=Date.now());
  activeAttempt=attemptId;activeSim=sim;attemptStartedAt=new Date(startedAt).getTime();
  deadline=sim.duration_seconds?attemptStartedAt+sim.duration_seconds*1000:null;
@@ -177,12 +177,13 @@ function saveAnswerFromInput(input){
 async function persistCurrentAnswer(questionId){
  if(!activeAttempt)return;
  const payload={attempt_id:activeAttempt,question_id:questionId,answer_payload:(questionId in answers)?answers[questionId]:null,response_time_ms:Math.max(0,Date.now()-(questionStarted[questionId]||Date.now()))};
- if(!navigator.onLine){localStorage.setItem(storageKey()+'-pending',JSON.stringify(answers));msg('saveStatus','Offline — jawaban menunggu koneksi');return;}
+ const pendingSnapshot={...answers,[questionId]:(questionId in answers)?answers[questionId]:null};
+ if(!navigator.onLine){localStorage.setItem(storageKey()+'-pending',JSON.stringify(pendingSnapshot));msg('saveStatus','Offline — jawaban menunggu koneksi');return;}
  msg('saveStatus','Menyimpan jawaban...');
  pendingSaves=pendingSaves.then(async()=>{
   const {error}=await db.from('simulation_answers').upsert(payload,{onConflict:'attempt_id,question_id'});
   if(error)throw error;
- }).then(()=>{msg('saveStatus','Tersimpan');localStorage.removeItem(storageKey()+'-pending');}).catch(error=>{localStorage.setItem(storageKey()+'-pending',JSON.stringify(answers));msg('saveStatus','Gagal menyimpan: '+error.message,'bad');});
+ }).then(()=>{msg('saveStatus','Tersimpan');localStorage.removeItem(storageKey()+'-pending');}).catch(error=>{localStorage.setItem(storageKey()+'-pending',JSON.stringify(pendingSnapshot));msg('saveStatus','Gagal menyimpan: '+error.message,'bad');});
  await pendingSaves;
 }
 $('questions').onchange=e=>saveAnswerFromInput(e.target);
