@@ -150,3 +150,16 @@ Aplikasi dapat masuk uji terbatas setelah URL/Auth dikonfigurasi, skenario A–F
 10. Pastikan jawaban benar tidak dapat diakses sebelum percobaan dinilai dan peserta hanya dapat membuka pembahasan percobaannya sendiri.
 11. Pastikan paket baru tidak dapat dimulai selama masih ada satu percobaan CAT yang belum selesai.
 12. Pastikan timer mengirim tes otomatis ketika waktu habis dan koneksi tersedia.
+
+
+## UAT — Latihan Mandiri, sesi, dan riwayat
+1. Pilih kategori/subkategori dan jumlah 10, 20, atau 30 soal; jika stok lebih sedikit, pastikan semua soal yang tersedia digunakan.
+2. Mulai latihan dan jawab beberapa soal. Pembahasan harus tampil langsung setelah setiap jawaban.
+3. Gunakan nomor soal, Sebelumnya, dan Selanjutnya untuk berpindah; ubah jawaban sebelum menyelesaikan latihan.
+4. Selesaikan dengan soal kosong; pastikan sistem menampilkan jumlah terjawab/kosong dan meminta konfirmasi.
+5. Pastikan hasil dan pembahasan lengkap tersimpan pada Riwayat Latihan.
+6. Tinggalkan beberapa sesi belum selesai; pastikan tampil dalam kelompok kategori, diurutkan berdasarkan aktivitas terakhir, dengan progres dan tombol Lanjutkan/Hapus.
+7. Pastikan batas 10 sesi aktif berlaku dan sesi dapat dihapus dengan konfirmasi; riwayat selesai tidak memiliki tombol hapus.
+8. Ulangi materi selesai; pastikan menjadi sesi baru dan hasil lama tetap tersimpan.
+9. Gunakan Latihan Ulang Soal Salah; pastikan hanya soal salah/kosong dari sesi sumber terakhir yang masuk, dan hasil sesi sumber tidak berubah.
+10. Ulangi latihan salah sampai semua benar; pastikan status “Semua Soal Berhasil Dikuasai” muncul.
