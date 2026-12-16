@@ -175,39 +175,122 @@ async function boot(){
  }
  await loadSessions();
 }
-async function loadSessions(){
- const [active,history]=await Promise.all([
-  db.from('practice_sessions').select('id,category_id,subcategory,material_title,material_key,question_ids,session_kind,status,score,correct_count,wrong_count,unanswered_count,started_at,completed_at,last_activity_at,created_at').eq('user_id',user.id).eq('status','in_progress').order('last_activity_at',{ascending:false}),
-  db.from('practice_sessions').select('id,category_id,subcategory,material_title,material_key,question_ids,session_kind,status,score,correct_count,wrong_count,unanswered_count,started_at,completed_at,last_activity_at,created_at').eq('user_id',user.id).eq('status','completed').order('completed_at',{ascending:false})
- ]);
- if(active.error||history.error){$('activeSessionsList').innerHTML='<div class="empty">Data latihan belum dapat dimuat.</div>';return;}
- activeSessionsCache=active.data||[];
- const ids=activeSessionsCache.map(s=>s.id),answeredCounts=new Map();
- if(ids.length){
-  const {data:answers,error}=await db.from('user_question_practice').select('session_id,question_id').in('session_id',ids);
-  if(!error)(answers||[]).forEach(a=>answeredCounts.set(a.session_id,(answeredCounts.get(a.session_id)||0)+1));
+async function syncOfflineDrafts(){
+ if(!navigator.onLine||!user)return;
+ const drafts=readDrafts();
+ for(const original of drafts){
+  let draft=findDraft(original.local_id)||original;
+  if(draft.pending_delete){
+   if(draft.remote_session_id){const {error}=await db.from('practice_sessions').delete().eq('id',draft.remote_session_id).eq('status','in_progress');if(error)continue;}
+   removeDraft(draft.local_id);continue;
+  }
+  if(!draft.pending_sync&&draft.status!=='completed')continue;
+  let remoteId=draft.remote_session_id;
+  if(!remoteId){
+   const {data,error}=await db.rpc('create_practice_session',{
+    p_question_ids:draft.question_ids,p_category_id:draft.category_id,
+    p_subcategory:draft.subcategory,p_difficulty:draft.difficulty||'all',
+    p_session_kind:draft.session_kind||'regular',p_source_session_id:draft.source_session_id||null
+   });
+   if(error)continue;
+   remoteId=data.session_id;draft={...draft,remote_session_id:remoteId,pending_sync:true};upsertDraft(draft);
+  }
+  let failed=false;
+  for(const [questionId,answer] of Object.entries(draft.answers||{})){
+   const selected=typeof answer==='string'?answer:answer.selected_answer;
+   if(!selected)continue;
+   const {data,error}=await db.rpc('submit_practice_session_answer',{
+    p_session_id:remoteId,p_question_id:questionId,p_selected_answer:selected,
+    p_duration_seconds:typeof answer==='object'?(answer.duration_seconds||0):0
+   });
+   if(error){failed=true;break;}
+   draft.answers[questionId]=data;
+   if(currentSessionId===draft.local_id||currentSessionId===remoteId)answerResults.set(questionId,data);
+  }
+  if(failed){draft.pending_sync=true;upsertDraft(draft);continue;}
+  if(draft.status==='completed'||draft.pending_complete){
+   const {data:result,error}=await db.rpc('complete_practice_session',{p_session_id:remoteId});
+   if(error)continue;
+   const {data:review,error:reviewError}=await db.rpc('get_practice_session_review',{p_session_id:remoteId});
+   if(reviewError)continue;
+   if(currentSessionId===draft.local_id||currentSessionId===remoteId){
+    currentSessionId=remoteId;isOfflineSession=false;
+    const {data:row}=await db.from('practice_sessions').select('*').eq('id',remoteId).single();
+    currentSessionRow=row||draft;showCompletedResult(result,review);
+   }
+   removeDraft(draft.local_id);continue;
+  }
+  draft={...draft,remote_session_id:remoteId,pending_sync:false,last_activity_at:new Date().toISOString()};
+  upsertDraft(draft);
+  if(currentSessionId===draft.local_id){
+   currentSessionId=remoteId;isOfflineSession=false;
+   const {data:row}=await db.from('practice_sessions').select('*').eq('id',remoteId).single();
+   currentSessionRow=row||draft;
+   answerResults=new Map(Object.entries(draft.answers||{}));
+  }
  }
- if(!activeSessionsCache.length)$('activeSessionsList').innerHTML='<div class="empty">Tidak ada latihan yang belum selesai.</div>';
+}
+async function loadSessions(){
+ let remoteActive=[],remoteHistory=[],remoteAnswers=[],remoteOk=false;
+ if(navigator.onLine){
+  const [active,history]=await Promise.all([
+   db.from('practice_sessions').select('id,category_id,subcategory,material_title,material_key,question_ids,session_kind,status,score,correct_count,wrong_count,unanswered_count,started_at,completed_at,last_activity_at,created_at').eq('user_id',user.id).eq('status','in_progress').order('last_activity_at',{ascending:false}),
+   db.from('practice_sessions').select('id,category_id,subcategory,material_title,material_key,question_ids,session_kind,status,score,correct_count,wrong_count,unanswered_count,started_at,completed_at,last_activity_at,created_at').eq('user_id',user.id).eq('status','completed').order('completed_at',{ascending:false})
+  ]);
+  if(!active.error&&!history.error){
+   remoteActive=active.data||[];remoteHistory=history.data||[];remoteOk=true;
+   const ids=remoteActive.map(s=>s.id);
+   if(ids.length){
+    const {data}=await db.from('user_question_practice').select('session_id,question_id,selected_answer,is_correct').in('session_id',ids);
+    remoteAnswers=data||[];
+   }
+   for(const s of remoteActive){
+    const existing=findDraft(s.id),answers={};
+    remoteAnswers.filter(a=>a.session_id===s.id).forEach(a=>answers[a.question_id]={selected_answer:a.selected_answer,is_correct:a.is_correct});
+    if(existing?.pending_sync){
+     Object.entries(existing.answers||{}).forEach(([qid,a])=>{if(a?.pending)answers[qid]=a;});
+    }
+    const mirror=makeDraft(s.id,s.id,s.question_ids,{...s,answers,started_at:s.started_at});
+    mirror.status='in_progress';mirror.pending_sync=!!existing?.pending_sync;
+    upsertDraft({...existing,...mirror,answers});
+   }
+  }
+ }
+ const drafts=readDrafts().filter(d=>!d.pending_delete);
+ const remoteIds=new Set(remoteActive.map(s=>s.id));
+ let activeList;
+ if(remoteOk){
+  activeList=[...remoteActive,...drafts.filter(d=>!d.remote_session_id&&d.status==='in_progress').map(d=>({...d,id:d.local_id,local_only:true}))];
+ }else{
+  activeList=drafts.filter(d=>d.status==='in_progress').map(d=>({...d,id:d.local_id,local_only:true}));
+ }
+ activeSessionsCache=activeList;
+ const answeredCounts=new Map();
+ remoteAnswers.forEach(a=>answeredCounts.set(a.session_id,(answeredCounts.get(a.session_id)||0)+1));
+ activeList.forEach(s=>{
+  if(s.local_only){answeredCounts.set(s.id,Object.keys(s.answers||{}).length);}
+ });
+ if(!activeList.length)$('activeSessionsList').innerHTML='<div class="empty">Tidak ada latihan yang belum selesai.</div>';
  else{
   const groups=new Map();
-  activeSessionsCache.forEach(s=>{const key=s.category_id?categoryGroupLabel(s.category_id):'Semua Kategori';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(s);});
+  activeList.forEach(s=>{const key=s.category_id?categoryGroupLabel(s.category_id):'Semua Kategori';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(s);});
   $('activeSessionsList').innerHTML=[...groups.entries()].map(([key,items])=>{
    const label=key;
    return '<div><b>'+escapeHtml(label)+'</b>'+items.map(s=>{
     const total=s.question_ids.length,done=Math.min(answeredCounts.get(s.id)||0,total),pct=total?Math.round(done/total*100):0;
-    return '<article class="item"><div><b>'+escapeHtml(s.material_title)+(s.session_kind==='wrong_repeat'?' · Ulang Soal Salah':'')+'</b><small>'+done+'/'+total+' soal · '+pct+'% · Aktivitas '+escapeHtml(new Date(s.last_activity_at).toLocaleString('id-ID'))+'</small></div><div><button type="button" data-resume="'+s.id+'">Lanjutkan</button> <button type="button" class="secondary" data-delete="'+s.id+'">Hapus</button></div></article>';
+    return '<article class="item"><div><b>'+escapeHtml(s.material_title)+(s.session_kind==='wrong_repeat'?' · Ulang Soal Salah':'')+'</b><small>'+done+'/'+total+' soal · '+pct+'% · Aktivitas '+escapeHtml(new Date(s.last_activity_at).toLocaleString('id-ID'))+(s.local_only?' · Tersimpan di perangkat':'')+'</small></div><div><button type="button" data-resume="'+s.id+'">Lanjutkan</button> <button type="button" class="secondary" data-delete="'+s.id+'">Hapus</button></div></article>';
    }).join('')+'</div>';
   }).join('');
  }
- $('historyList').innerHTML=(history.data||[]).length?(history.data||[]).map(s=>'<article class="item"><div><b>'+escapeHtml(s.material_title)+(s.session_kind==='wrong_repeat'?' · Ulang Soal Salah':'')+'</b><small>'+escapeHtml(new Date(s.completed_at).toLocaleString('id-ID'))+' · '+Math.max(0,Math.round((new Date(s.completed_at)-new Date(s.started_at))/60000))+' menit · '+s.correct_count+' benar · '+s.wrong_count+' salah · '+s.unanswered_count+' kosong</small></div><div><b class="score">'+Number(s.score||0).toFixed(0)+'</b><button type="button" class="secondary" data-review="'+s.id+'">Lihat Hasil</button></div></article>').join(''):'<div class="empty">Belum ada latihan yang selesai.</div>';
+ const pendingHistory=remoteOk?drafts.filter(d=>d.status==='completed'&&d.pending_complete):drafts.filter(d=>d.status==='completed');
+ const historyItems=[...remoteHistory,...pendingHistory];
+ $('historyList').innerHTML=historyItems.length?historyItems.map(s=>{
+  const pending=!!s.pending_complete;
+  const id=s.id||s.local_id;
+  return '<article class="item"><div><b>'+escapeHtml(s.material_title)+(s.session_kind==='wrong_repeat'?' · Ulang Soal Salah':'')+'</b><small>'+(pending?'Selesai offline · Menunggu sinkronisasi':escapeHtml(new Date(s.completed_at).toLocaleString('id-ID'))+' · '+Math.max(0,Math.round((new Date(s.completed_at)-new Date(s.started_at))/60000))+' menit · '+s.correct_count+' benar · '+s.wrong_count+' salah · '+s.unanswered_count+' kosong')+'</small></div><div><b class="score">'+(pending?'—':Number(s.score||0).toFixed(0))+'</b>'+(pending?'':'<button type="button" class="secondary" data-review="'+id+'">Lihat Hasil</button>')+'</div></article>';
+ }).join(''):'<div class="empty">Belum ada latihan yang selesai.</div>';
  refreshPool();
 }
-$('activeSessionsList').addEventListener('click',async e=>{
- const resume=e.target.closest('[data-resume]'),del=e.target.closest('[data-delete]');
- if(resume)await resumeSession(resume.dataset.resume);
- if(del)await deleteSession(del.dataset.delete);
-});
-$('historyList').addEventListener('click',async e=>{const b=e.target.closest('[data-review]');if(b)await openHistory(b.dataset.review);});
 async function deleteSession(id){
  if(!confirm('Hapus latihan ini? Progres yang belum selesai akan dihapus dan tidak dapat dipulihkan.'))return;
  const {error}=await db.from('practice_sessions').delete().eq('id',id).eq('status','in_progress');
