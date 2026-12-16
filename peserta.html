@@ -100,7 +100,7 @@ $('signupBtn').onclick=async()=>{
  const duplicate=(!error&&data?.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)||
   (error&&/already registered|already been registered|user already exists/i.test(error.message||''));
  if(duplicate){
-  setMsg('authMsg','Email ini sudah terdaftar. Masuk ke akun yang ada atau gunakan Lupa Password.');
+  $('signupFields').classList.add('hidden');setMsg('authMsg','Email ini sudah terdaftar. Masuk ke akun yang ada atau gunakan Lupa Password.');
   $('duplicateActions').classList.remove('hidden');return;
  }
  if(error){setMsg('authMsg','Pendaftaran gagal: '+error.message);return;}
@@ -158,15 +158,20 @@ async function boot(){
  const errorDescription=query.get('error_description')||hash.get('error_description')||'';
  const {data:{session},error}=await db.auth.getSession();
  if(error){show('auth');setMsg('authMsg','Sesi tidak dapat diperiksa: '+error.message);return;}
- if(recoveryMode||query.get('flow')==='recovery'){show('recovery');return;}
+ if(recoveryMode&&!errorCode){show('recovery');return;}
+ if(errorCode&&query.get('flow')==='recovery'){
+  show('auth');$('loginFields').classList.add('hidden');$('signupFields').classList.add('hidden');$('resetFields').classList.remove('hidden');
+  $('resetEmail').value=query.get('email')||'';setMsg('resetMsg','Tautan reset password kedaluwarsa atau tidak valid. Minta tautan reset baru.',false);return;
+ }
+ if(session){await enter(session.user);return;}
  if(errorCode){
   show('auth');$('loginFields').classList.add('hidden');$('signupFields').classList.add('hidden');$('confirmationFields').classList.remove('hidden');
   $('confirmationEmail').value=query.get('email')||'';
   const expired=/expired|otp_expired/i.test(errorCode+' '+errorDescription);
-  setMsg('confirmationMsg',expired?'Tautan konfirmasi sudah kedaluwarsa. Minta tautan baru di halaman ini.':'Tautan konfirmasi tidak valid atau tidak dapat digunakan. Kamu dapat meminta tautan baru.',false);
+  setMsg('confirmationMsg',expired?'Tautan konfirmasi kedaluwarsa atau sudah digunakan. Jika akun belum aktif, minta tautan baru. Jika sudah aktif, kembali ke Login.':'Tautan konfirmasi tidak valid. Kamu dapat meminta tautan baru atau kembali ke Login.',false);
   return;
  }
- if(session){await enter(session.user);return;}
+ if(query.get('flow')==='recovery'){show('recovery');return;}
  show('auth');
  if(query.get('type')==='signup'||query.get('flow')==='confirmed')setMsg('authMsg','Email berhasil diverifikasi. Silakan login untuk melanjutkan.',true);
 }
