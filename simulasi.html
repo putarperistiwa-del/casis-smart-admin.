@@ -62,7 +62,7 @@ async function boot(){
   const result=await db.auth.getSession();clearTimeout(loadingTimer);
   if(result.error)throw result.error;
   const session=result?.data?.session;
-  if(!session){location.replace('./peserta.html?next=simulasi.html');return;}
+  if(!session){const expired=localStorage.getItem('bintara-session-seen')==='1'?'&expired=1':'';location.replace('./peserta.html?next=simulasi.html'+expired);return;}
   user=session.user;await loadHome();
  }catch(error){clearTimeout(loadingTimer);show('login');msg('loginMsg','Sesi tidak dapat diperiksa: '+(error?.message||'kesalahan jaringan'),'bad');}
 }
