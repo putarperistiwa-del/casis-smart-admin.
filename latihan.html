@@ -50,12 +50,12 @@ button{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:11px
   <div class="primary-row"><span class="quota" id="quotaInfo">Kuota Gratis: 30 soal per hari.</span><button id="startBtn" disabled>Mulai Latihan</button></div>
  </section>
  <section class="card hidden" id="questionCard">
-  <div class="q-meta"><span id="qNumber">Soal 1 dari 5</span><span id="qDifficulty">Mudah</span></div>
+  <div class="q-meta"><span id="qNumber">Soal 1 dari 10</span><span id="qDifficulty">Latihan</span></div><div class="quota" id="saveState" aria-live="polite">Jawaban tersimpan otomatis</div>
   <div class="progress-line"><span id="progressBar"></span></div>
   <div class="question" id="prompt"></div>
   <div class="question-nav" id="questionNav" aria-label="Navigasi nomor soal"></div><div class="choices" id="choices"></div>
   <div id="feedback" class="feedback hidden" aria-live="polite"></div>
-  <div class="primary-row"><span class="quota" id="remainingInfo"></span><div><button type="button" class="secondary" id="prevBtn">Sebelumnya</button> <button type="button" class="secondary" id="nextBtn">Selanjutnya</button> <button type="button" id="finishBtn">Selesaikan Latihan</button></div></div>
+  <div class="primary-row"><span class="quota" id="remainingInfo"></span><div><button type="button" class="secondary" id="prevBtn">Sebelumnya</button> <button type="button" class="secondary" id="nextBtn">Selanjutnya</button> <button type="button" id="finishBtn">Selesaikan Latihan</button> <button type="button" class="secondary" id="exitPracticeBtn">Keluar dari Latihan</button></div></div>
  </section>
  <section class="card hidden" id="resultCard">
   <div class="result"><div class="eyebrow">HASIL LATIHAN</div><h2 style="margin:5px 0">Sesi selesai</h2><div class="score" id="score">0</div><div class="muted">Nilai latihan mandiri</div></div>
@@ -248,7 +248,7 @@ function renderQuestion(){
 async function submitAnswer(btn){
  if(savingAnswer)return;
  const q=sessionQuestions[index],selected=btn.dataset.value;
- savingAnswer=true;$('choices').querySelectorAll('button').forEach(b=>b.disabled=true);
+ savingAnswer=true;$('saveState').textContent='Menyimpan...';$('choices').querySelectorAll('button').forEach(b=>b.disabled=true);
  btn.classList.add('selected');
  const seconds=Math.max(0,Math.round((Date.now()-questionStarted)/1000));
  const {data,error}=await db.rpc('submit_practice_session_answer',{
@@ -257,10 +257,12 @@ async function submitAnswer(btn){
  savingAnswer=false;
  $('choices').querySelectorAll('button').forEach(b=>b.disabled=false);
  if(error){
+  $('saveState').textContent='Gagal menyimpan: '+error.message;
   btn.classList.remove('selected');
   const f=$('feedback');f.className='feedback bad';f.innerHTML='<strong>Jawaban belum tersimpan</strong><p>'+escapeHtml(error.message||'Terjadi kesalahan.')+'</p>';
   return;
  }
+ $('saveState').textContent='Tersimpan';
  answerResults.set(q.id,data);
  correct=[...answerResults.values()].filter(a=>a.is_correct).length;
  wrong=[...answerResults.values()].filter(a=>!a.is_correct).length;
@@ -328,6 +330,11 @@ $('startBtn').addEventListener('click',()=>startSession());
 $('choices').addEventListener('click',()=>{});
 $('prevBtn').addEventListener('click',()=>goToQuestion(index-1));
 $('nextBtn').addEventListener('click',()=>goToQuestion(index+1));
+$('exitPracticeBtn').addEventListener('click',async()=>{
+ if(confirm('Latihan belum selesai. Progres kamu sudah tersimpan. Apakah kamu ingin keluar dari latihan?')){
+  $('questionCard').classList.add('hidden');$('sessionsCard').classList.remove('hidden');$('setupCard').classList.remove('hidden');await loadSessions();
+ }
+});
 $('finishBtn').addEventListener('click',async()=>{
  const answered=answerResults.size,unanswered=sessionQuestions.length-answered;
  if(confirm('Selesaikan latihan ini?\\nTerjawab: '+answered+'\\nBelum dijawab: '+unanswered+'\\nSoal kosong dihitung tidak mendapat nilai.'))await finishSession();
@@ -344,6 +351,7 @@ $('againBtn').addEventListener('click',()=>{
  $('resultCard').classList.add('hidden');$('sessionsCard').classList.remove('hidden');$('setupCard').classList.remove('hidden');
  $('questionCard').classList.add('hidden');refreshPool();
 });
+window.addEventListener('beforeunload',e=>{if(currentSessionId&&!$('questionCard').classList.contains('hidden')){e.preventDefault();e.returnValue='';}});
 boot();</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
