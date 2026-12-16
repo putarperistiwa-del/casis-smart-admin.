@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1426"><title>BINTARA SMART — Simulasi</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--bg:#0b1426;--panel:#14213a;--panel2:#101d33;--line:#263650;--gold:#d8b45a;--muted:#a9b4c7;--white:#f5f7fb;--green:#9de0b0;--red:#ff9b9b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,sans-serif}.wrap{max-width:980px;margin:auto;padding:18px}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:22px;font-weight:900}.brand span{color:var(--gold)}.muted,small{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px}.field,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#0d192d;color:white;margin:7px 0 12px;font:inherit}button{border:0;border-radius:9px;padding:11px 15px;background:var(--gold);color:#171717;font-weight:800;cursor:pointer}button.secondary{background:#263650;color:white}button:disabled{opacity:.5;cursor:wait}.hidden{display:none!important}.notice{white-space:pre-wrap;color:#ffd27a;margin:10px 0}.ok{color:var(--green)}.bad{color:var(--red)}.pill{border:1px solid var(--line);border-radius:20px;padding:4px 9px;color:var(--gold);font-size:12px}.question{padding:16px 0;border-bottom:1px solid var(--line)}.option{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);padding:11px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer}.option input{margin-top:4px}.timer{font-size:22px;font-weight:850;color:var(--gold);font-variant-numeric:tabular-nums}.actions{display:flex;gap:9px;flex-wrap:wrap}
@@ -44,7 +44,7 @@ button.secondary{background:#f0f3f7;color:#173f70;border:1px solid var(--line)}
 </main><script>
 const URL='https://vcbhaxpbzhrqznqzwnsi.supabase.co';
 const KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
-const db=window.supabase.createClient(URL,KEY);
+let db=null;
 const $=id=>document.getElementById(id);
 let user=null,profile=null,tracks=[],simulations=[],activeAttempt=null,activeQuestions=[],activeSim=null;
 let answers={},questionStarted={},timerHandle=null,deadline=null,submittingAttempt=false,currentQuestionIndex=0,pendingAttemptId=null;
@@ -276,4 +276,37 @@ $('logout').onclick=async()=>{if(!confirm('Apakah kamu yakin ingin keluar dari a
 window.addEventListener('online',async()=>{if(activeAttempt){try{await syncAnswers();if(deadline&&Date.now()>=deadline)await submitAttempt(true);}catch(error){msg('testMsg','Koneksi kembali, tetapi sinkronisasi belum berhasil: '+error.message,'bad');}}});
 window.addEventListener('offline',()=>{if(activeAttempt)msg('testMsg','Koneksi terputus. Simpanan lokal aktif; tes akan dikirim setelah koneksi kembali.','bad');});
 window.addEventListener('beforeunload',e=>{if(activeAttempt&&!submittingAttempt){e.preventDefault();e.returnValue='';}});
-boot();</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script src="./bottom-nav.js"></script></body></html>
+async function loadSupabaseSdk(){
+ if(window.supabase?.createClient)return;
+ const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2'];
+ let lastError=null;
+ for(const src of sources){
+  try{
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const timeout=setTimeout(()=>{script.remove();reject(new Error('Waktu pemuatan pustaka habis.'));},10000);
+    script.src=src;script.async=true;
+    script.onload=()=>{clearTimeout(timeout);window.supabase?.createClient?resolve():reject(new Error('Pustaka Supabase tidak tersedia setelah dimuat.'));};
+    script.onerror=()=>{clearTimeout(timeout);script.remove();reject(new Error('Sumber pustaka tidak dapat diakses.'));};
+    document.head.appendChild(script);
+   });
+   if(window.supabase?.createClient)return;
+  }catch(error){lastError=error;}
+ }
+ throw new Error('Pustaka koneksi gagal dimuat dari dua sumber. Periksa koneksi internet, pemblokir konten, atau DNS. '+(lastError?.message||''));
+}
+async function initializeApp(){
+ show('loading');$('loading').textContent='Memuat layanan koneksi...';
+ try{
+  await loadSupabaseSdk();
+  db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  await boot();
+ }catch(error){
+  show('login');
+  msg('loginMsg','Aplikasi belum dapat menghubungi layanan autentikasi: '+(error?.message||'kesalahan tidak diketahui')+'. Muat ulang halaman setelah koneksi tersedia.','bad');
+  let retry=$('retrySdkBtn');
+  if(!retry){retry=document.createElement('button');retry.id='retrySdkBtn';retry.type='button';retry.textContent='Coba Muat Ulang';retry.className='secondary';$('loginFields').appendChild(retry);}
+  retry.onclick=()=>{retry.disabled=true;retry.textContent='Memuat ulang...';initializeApp();};
+ }
+}
+initializeApp();</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script src="./bottom-nav.js"></script></body></html>
