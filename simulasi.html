@@ -47,7 +47,7 @@ const KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
 const db=window.supabase.createClient(URL,KEY);
 const $=id=>document.getElementById(id);
 let user=null,profile=null,tracks=[],simulations=[],activeAttempt=null,activeQuestions=[],activeSim=null;
-let answers={},questionStarted={},timerHandle=null,deadline=null,submittingAttempt=false,currentQuestionIndex=0;
+let answers={},questionStarted={},timerHandle=null,deadline=null,submittingAttempt=false,currentQuestionIndex=0,pendingAttemptId=null;
 let pendingSaves=Promise.resolve(),attemptStartedAt=null;
 const storageKey=()=> 'bintara-cat-active-'+(user?.id||'guest');
 function show(id){['loading','login','home','test','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
@@ -81,6 +81,7 @@ async function loadHome(){
  if(p.selected_track_id&&tracks.some(x=>x.id===p.selected_track_id))$('track').value=p.selected_track_id;
  $('welcome').textContent=(p.full_name||user.email)+' · Paket '+p.subscription_tier;
  $('track').onchange=async()=>{await db.from('users').update({selected_track_id:$('track').value}).eq('id',user.id);renderSimulations();};
+ pendingAttemptId=openAttempt.data?.id||null;
  if(openAttempt.data){
   const sim=simulations.find(x=>x.id===openAttempt.data.simulation_id);
   $('resumeText').textContent=(sim?.title||'Simulasi sebelumnya')+' · Dimulai '+new Date(openAttempt.data.started_at).toLocaleString('id-ID')+'. Jawaban yang sudah tersimpan akan dipulihkan.';
