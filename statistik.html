@@ -103,7 +103,7 @@ async function boot(){
  const latestPractice=latestBy(practice30,s=>s.material_key,s=>s.completed_at);
  const latestCat=latestBy(cat30,a=>a.simulation_id,a=>a.graded_at);
  $('practiceMetrics').innerHTML=metricRows(summarize(latestPractice));
- $('catMetrics').innerHTML=metricRows(summarize(latestCat));
+ $('catMetrics').innerHTML=metricRows(summarize(latestCat.map(a=>({score:a.total_score}))));
 
  const categoryNames=new Map((categoryRes.data||[]).map(c=>[c.id,c.name]));
  const practiceIds=practice30.map(s=>s.id),catIds=cat30.map(a=>a.id);
@@ -156,8 +156,8 @@ async function boot(){
   ]);
   const has90=completedPractice.some(s=>Number(s.score)>=90)||completedCat.some(a=>Number(a.total_score)>=90);
   const dates=[
-   ...completedPractice.map(s=>new Date(s.completed_at).toISOString().slice(0,10)),
-   ...completedCat.map(a=>new Date(a.graded_at).toISOString().slice(0,10))
+   ...completedPractice.map(s=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(s.completed_at))),
+   ...completedCat.map(a=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(a.graded_at)))
   ];
   const streak=longestStreak(dates);
   const mastered=allPractice.some(s=>s.status==='completed'&&s.session_kind==='wrong_repeat'&&Number(s.wrong_count)===0&&Number(s.unanswered_count)===0);
