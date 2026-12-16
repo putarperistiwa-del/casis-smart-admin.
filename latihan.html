@@ -519,7 +519,7 @@ async function finishSession(){
   $('questionCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
   $('score').textContent='—';$('correctCount').textContent='—';$('wrongCount').textContent='—';$('totalCount').textContent=sessionQuestions.length;
   $('resultCard').querySelector('h2').textContent='Latihan selesai — menunggu sinkronisasi';
-  $('reviewList').innerHTML='<p class="muted">Jawaban disimpan di perangkat. Nilai dan pembahasan akan dihitung setelah koneksi kembali.</p>';
+  $('reviewList').innerHTML='<p class="muted">Terjawab: '+answerResults.size+' dari '+sessionQuestions.length+' soal. Belum dijawab: '+(sessionQuestions.length-answerResults.size)+'. Jawaban disimpan di perangkat; nilai dan pembahasan akan dihitung setelah koneksi kembali.</p>';
   $('repeatWrongBtn').classList.add('hidden');await loadSessions();return;
  }
  let pendingDraft=findDraft(currentSessionId);if(pendingDraft?.pending_sync){await syncOfflineDrafts();pendingDraft=findDraft(currentSessionId);if(pendingDraft?.pending_sync){setError('Jawaban masih menunggu sinkronisasi. Latihan belum akan dinilai agar jawaban tidak hilang.');return;}}
