@@ -110,7 +110,7 @@ function wibStart(){const now=new Date(),wib=new Date(now.getTime()+7*3600000);r
 function wibEnd(){return new Date(wibStart().getTime()+24*3600000);}
 async function boot(){
  const {data:{session},error}=await db.auth.getSession();
- if(error||!session){location.href='./peserta.html?next=latihan.html';return;}
+ if(error||!session){const expired=localStorage.getItem('bintara-session-seen')==='1'?'&expired=1':'';location.replace('./peserta.html?next=latihan.html'+expired);return;}
  user=session.user;
  const {data:p,error:pe}=await db.from('users').select('id,full_name,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single();
  if(pe||!p||!p.is_active){location.href='./peserta.html?next=latihan.html';return;}
