@@ -150,3 +150,27 @@ Aplikasi dapat masuk uji terbatas setelah URL/Auth dikonfigurasi, skenario A–F
 10. Pastikan jawaban benar tidak dapat diakses sebelum percobaan dinilai dan peserta hanya dapat membuka pembahasan percobaannya sendiri.
 11. Pastikan paket baru tidak dapat dimulai selama masih ada satu percobaan CAT yang belum selesai.
 12. Pastikan timer mengirim tes otomatis ketika waktu habis dan koneksi tersedia.
+
+
+## UAT — Latihan Mandiri, sesi, dan riwayat
+1. Pilih kategori/subkategori dan jumlah 10, 20, atau 30 soal; jika stok lebih sedikit, pastikan semua soal yang tersedia digunakan.
+2. Mulai latihan dan jawab beberapa soal. Pembahasan harus tampil langsung setelah setiap jawaban.
+3. Gunakan nomor soal, Sebelumnya, dan Selanjutnya untuk berpindah; ubah jawaban sebelum menyelesaikan latihan.
+4. Selesaikan dengan soal kosong; pastikan sistem menampilkan jumlah terjawab/kosong dan meminta konfirmasi.
+5. Pastikan hasil dan pembahasan lengkap tersimpan pada Riwayat Latihan.
+6. Tinggalkan beberapa sesi belum selesai; pastikan tampil dalam kelompok kategori, diurutkan berdasarkan aktivitas terakhir, dengan progres dan tombol Lanjutkan/Hapus.
+7. Pastikan batas 10 sesi aktif berlaku dan sesi dapat dihapus dengan konfirmasi; riwayat selesai tidak memiliki tombol hapus.
+8. Ulangi materi selesai; pastikan menjadi sesi baru dan hasil lama tetap tersimpan.
+9. Gunakan Latihan Ulang Soal Salah; pastikan hanya soal salah/kosong dari sesi sumber terakhir yang masuk, dan hasil sesi sumber tidak berubah.
+10. Ulangi latihan salah sampai semua benar; pastikan status “Semua Soal Berhasil Dikuasai” muncul.
+
+
+## UAT — Statistik dan pencapaian
+1. Akun baru tanpa aktivitas menampilkan area Statistik kosong.
+2. Setelah latihan dimulai tetapi belum selesai, bagian statistik tampil dengan keterangan belum ada hasil; Pencapaian belum tampil.
+3. Setelah latihan selesai, Statistik menampilkan ringkasan Latihan Mandiri dan Simulasi CAT secara terpisah.
+4. Empat kategori selalu tampil: Akademik, Psikologi, Jasmani, dan Kesehatan; kategori tanpa data menampilkan “Belum ada aktivitas”.
+5. Verifikasi periode 30 hari berdasarkan waktu penyelesaian terakhir, bukan waktu mulai.
+6. Ulangi materi yang sama; total materi unik tidak bertambah dan rata-rata memakai nilai penyelesaian terakhir.
+7. Pastikan tidak ada grafik atau daftar riwayat pada halaman Statistik.
+8. Pastikan Pencapaian muncul setelah hasil pertama selesai, diurutkan dari syarat paling mudah ke paling sulit, dan dihitung sepanjang masa akun.
