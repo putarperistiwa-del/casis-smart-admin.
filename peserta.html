@@ -7,7 +7,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b31">
 <title>BINTARA SMART — Ruang Belajar</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--bg:#0b1426;--panel:#14213a;--panel2:#101d33;--gold:#d8b45a;--muted:#a9b4c7;--line:#263650;--white:#f5f7fb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -82,7 +82,7 @@ const BINTARA_SUPABASE_KEY='sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT';
 if(localStorage.getItem('bintara_url')!==BINTARA_SUPABASE_URL)localStorage.setItem('bintara_url',BINTARA_SUPABASE_URL);
 if(localStorage.getItem('bintara_key')!==BINTARA_SUPABASE_KEY)localStorage.setItem('bintara_key',BINTARA_SUPABASE_KEY);
 function show(id){['config','auth','app','recovery'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
-function connect(){const url=localStorage.getItem('bintara_url'),key=localStorage.getItem('bintara_key');if(!url||!key){show('config');return false;}db=window.supabase.createClient(url,key);db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;show('recovery');}});return true;}
+function connect(){const url=localStorage.getItem('bintara_url'),key=localStorage.getItem('bintara_key');if(!url||!key){show('config');return false;}if(!window.supabase?.createClient)throw new Error('Pustaka autentikasi belum termuat. Periksa koneksi internet lalu muat ulang.');db=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recoveryMode=true;show('recovery');}});return true;}
 function setMsg(id,msg,ok=false){$(id).textContent=msg;$(id).className=ok?'notice success':'notice';}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 $('saveConfig').onclick=()=>{const u=$('projectUrl').value.trim().replace(/\/$/,''),k=$('publishableKey').value.trim();if(!u.startsWith('https://')||!k.startsWith('sb_publishable_')){setMsg('configMsg','Project URL atau Publishable Key tidak valid.');return;}localStorage.setItem('bintara_url',u);localStorage.setItem('bintara_key',k);boot();};
@@ -93,7 +93,9 @@ $('signupBtn').onclick=async()=>{
  if(name.length<2||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<8||password!==confirmPassword){
   setMsg('authMsg',password!==confirmPassword?'Konfirmasi password tidak cocok.':'Isi nama, email valid, dan password minimal 8 karakter.');return;
  }
+ if(!db){setMsg('authMsg','Layanan akun belum siap. Tunggu sampai pemuatan selesai atau muat ulang halaman.');return;}
  $('signupBtn').disabled=true;setMsg('authMsg','Membuat akun...');
+ try{
  const confirmationUrl=new URL('./peserta.html?next=dashboard.html',window.location.href).href;
  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:confirmationUrl}});
  $('signupBtn').disabled=false;
@@ -108,7 +110,18 @@ $('signupBtn').onclick=async()=>{
  $('signupFields').classList.add('hidden');$('loginFields').classList.add('hidden');$('resetFields').classList.add('hidden');
  $('confirmationFields').classList.remove('hidden');$('confirmationEmail').value=email;
  setMsg('confirmationMsg','Pendaftaran berhasil. Buka email dan klik tautan konfirmasi. Halaman ini tetap terbuka sampai kamu melanjutkan sendiri.',true);
-};$('loginBtn').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||!password){setMsg('authMsg','Masukkan email dan password.');return;}$('loginBtn').disabled=true;setMsg('authMsg','Memeriksa akun...');const {data,error}=await db.auth.signInWithPassword({email,password});$('loginBtn').disabled=false;if(error){$('password').value='';setMsg('authMsg','Email atau password tidak benar. Periksa kembali dan coba lagi.');return;}await enter(data.user);};
+ }catch(error){$('signupBtn').disabled=false;setMsg('authMsg','Pendaftaran gagal: '+(error?.message||'kesalahan jaringan')+'. Periksa koneksi lalu coba lagi.');}
+};$('loginBtn').onclick=async()=>{
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||!password){setMsg('authMsg','Masukkan email dan password.');return;}
+ if(!db){setMsg('authMsg','Layanan akun belum siap. Tunggu sampai pemuatan selesai atau muat ulang halaman.');return;}
+ $('loginBtn').disabled=true;setMsg('authMsg','Memeriksa akun...');
+ try{const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error){$('password').value='';setMsg('authMsg','Login gagal: '+error.message);return;}
+  await enter(data.user);
+ }catch(error){setMsg('authMsg','Login gagal: '+(error?.message||'kesalahan jaringan')+'. Coba kembali.');}
+ finally{$('loginBtn').disabled=false;}
+};
 $('resetBtn').onclick=()=>{const email=$('email').value.trim();$('loginFields').classList.add('hidden');$('signupFields').classList.add('hidden');$('resetFields').classList.remove('hidden');$('resetEmail').value=email;setMsg('resetMsg','');};
 $('duplicateLoginBtn').onclick=()=>{$('duplicateActions').classList.add('hidden');$('loginFields').classList.remove('hidden');$('signupFields').classList.add('hidden');$('email').value=$('newEmail').value.trim();};
 $('duplicateResetBtn').onclick=()=>{$('duplicateActions').classList.add('hidden');$('signupFields').classList.add('hidden');$('loginFields').classList.add('hidden');$('resetFields').classList.remove('hidden');$('resetEmail').value=$('newEmail').value.trim();};
@@ -176,5 +189,29 @@ async function boot(){
  if(query.get('expired')==='1')setMsg('authMsg','Sesi kamu telah berakhir. Silakan login kembali.');
  if(query.get('type')==='signup'||query.get('flow')==='confirmed')setMsg('authMsg','Email berhasil diverifikasi. Silakan login untuk melanjutkan.',true);
 }
-boot();
+async function loadSupabaseSdk(){
+ if(window.supabase?.createClient)return;
+ const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2'];
+ let lastError=null;
+ for(const src of sources){
+  try{
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const timeout=setTimeout(()=>{script.remove();reject(new Error('Waktu pemuatan pustaka autentikasi habis.'));},10000);
+    script.src=src;script.async=true;
+    script.onload=()=>{clearTimeout(timeout);window.supabase?.createClient?resolve():reject(new Error('Pustaka autentikasi tidak tersedia.'));};
+    script.onerror=()=>{clearTimeout(timeout);script.remove();reject(new Error('Sumber pustaka tidak dapat diakses.'));};
+    document.head.appendChild(script);
+   });
+   if(window.supabase?.createClient)return;
+  }catch(error){lastError=error;}
+ }
+ throw new Error('Layanan login gagal dimuat dari dua sumber. '+(lastError?.message||'Periksa koneksi internet/DNS.'));
+}
+async function initializeAuth(){
+ show('auth');setMsg('authMsg','Memuat layanan akun...');
+ try{await loadSupabaseSdk();await boot();}
+ catch(error){show('auth');setMsg('authMsg','Login dan pendaftaran belum siap: '+(error?.message||'kesalahan tidak diketahui')+' Muat ulang halaman untuk mencoba lagi.');}
+}
+initializeAuth();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script src="./bottom-nav.js"></script></body></html>
