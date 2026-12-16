@@ -109,11 +109,11 @@ function categoryGroupLabel(categoryId){
 function draftsKey(){return 'bintara-practice-drafts-'+user.id;}
 function bankKey(){return 'bintara-practice-bank-'+user.id;}
 function readDrafts(){try{return JSON.parse(localStorage.getItem(draftsKey())||'[]');}catch{return [];}}
-function writeDrafts(items){localStorage.setItem(draftsKey(),JSON.stringify(items));}
+function writeDrafts(items){try{localStorage.setItem(draftsKey(),JSON.stringify(items));return true;}catch(e){setError('Penyimpanan lokal perangkat penuh atau tidak tersedia. Hubungkan ke internet sebelum melanjutkan.');return false;}}
 function upsertDraft(draft){
  const items=readDrafts(),i=items.findIndex(x=>x.local_id===draft.local_id);
  if(i>=0)items[i]=draft;else items.push(draft);
- writeDrafts(items);
+ return writeDrafts(items);
 }
 function findDraft(id){return readDrafts().find(x=>x.local_id===id||x.remote_session_id===id)||null;}
 function removeDraft(id){writeDrafts(readDrafts().filter(x=>x.local_id!==id&&x.remote_session_id!==id));}
@@ -344,7 +344,7 @@ async function startSession(){
  }else{
   localId='offline-'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2));
   currentSessionRow=makeDraft(localId,null,questionIds,meta);
-  upsertDraft(currentSessionRow);
+  if(!upsertDraft(currentSessionRow))return;
  }
  currentSessionId=localId;isOfflineSession=!navigator.onLine;currentReview=null;answerResults=new Map();
  if(remoteId){
@@ -462,7 +462,7 @@ async function submitAnswer(btn){
   if(!draft){setError('Draf latihan offline tidak ditemukan.');return;}
   const answer={selected_answer:selected,offline:true,pending:true,duration_seconds:seconds};
   const updated={...draft,answers:{...(draft.answers||{}),[q.id]:answer},pending_sync:true,last_activity_at:new Date().toISOString()};
-  upsertDraft(updated);currentSessionRow=updated;answerResults.set(q.id,answer);
+  if(!upsertDraft(updated)){ $('saveState').textContent='Gagal menyimpan di perangkat';return;}currentSessionRow=updated;answerResults.set(q.id,answer);
   $('choices').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.value===selected));
   $('saveState').textContent='Offline — Menunggu koneksi';
   renderFeedback(answer);updateQuestionNav();return;
@@ -515,7 +515,7 @@ async function finishSession(){
   const draft=findDraft(currentSessionId)||currentSessionRow;
   if(!draft){setError('Progres offline tidak ditemukan di perangkat.');return;}
   const saved={...draft,status:'completed',pending_complete:true,pending_sync:true,completed_at:new Date().toISOString(),last_activity_at:new Date().toISOString(),answers:Object.fromEntries(answerResults)};
-  upsertDraft(saved);currentSessionRow=saved;
+  if(!upsertDraft(saved)){setError('Hasil offline tidak dapat disimpan pada perangkat.');return;}currentSessionRow=saved;
   $('questionCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
   $('score').textContent='—';$('correctCount').textContent='—';$('wrongCount').textContent='—';$('totalCount').textContent=sessionQuestions.length;
   $('resultCard').querySelector('h2').textContent='Latihan selesai — menunggu sinkronisasi';
