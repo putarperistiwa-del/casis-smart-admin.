@@ -77,7 +77,8 @@ async function boot(){
 $('retryHomeBtn').onclick=()=>location.reload();
 async function loadHome(){
  const {data:p,error}=await db.from('users').select('full_name,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single();
- if(error||!p||p.role!=='peserta'||!p.is_active){show('login');msg('loginMsg','Akun ini tidak memiliki akses peserta aktif.','bad');return;}
+ if(error){show('home');msg('homeMsg','Gagal memeriksa data akun: '+error.message,'bad');$('retryHomeBtn').classList.remove('hidden');return;}
+ if(!p||p.role!=='peserta'||!p.is_active){show('login');msg('loginMsg','Akun ini tidak memiliki akses peserta aktif.','bad');return;}
  profile=p;
  const [t,s,openAttempt]=await Promise.all([
   db.from('selection_tracks').select('id,name').eq('id','BINTARA').eq('is_active',true).order('name'),
