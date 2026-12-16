@@ -51,7 +51,7 @@ function initials(name){return String(name||'BS').trim().split(/\s+/).slice(0,2)
 function showMessage(text){$('message').textContent=text;$('message').classList.remove('hidden');setTimeout(()=>$('message').classList.add('hidden'),4000);}
 async function boot(){
  const {data:{session},error}=await db.auth.getSession();
- if(error||!session){location.replace('./peserta.html?next=profile.html');return;}
+ if(error||!session){const expired=localStorage.getItem('bintara-session-seen')==='1'?'&expired=1':'';location.replace('./peserta.html?next=profile.html'+expired);return;}
  const user=session.user;
  const {data:p,error:pe}=await db.from('users').select('full_name,avatar_url,role,is_active').eq('id',user.id).single();
  if(pe||!p||p.role!=='peserta'||!p.is_active){$('fullName').textContent='Akun tidak aktif';$('accountStatus').textContent='Tidak aktif';return;}
@@ -63,6 +63,6 @@ async function boot(){
  }
  const toast=sessionStorage.getItem('bintara_profile_toast');if(toast){sessionStorage.removeItem('bintara_profile_toast');showMessage(toast);}
 }
-$('logout').onclick=async()=>{if(!confirm('Apakah kamu yakin ingin keluar dari akun?'))return;const {error}=await db.auth.signOut();if(error){showMessage('Gagal keluar: '+error.message);return;}location.replace('./dashboard.html');};
+$('logout').onclick=async()=>{if(!confirm('Apakah kamu yakin ingin keluar dari akun?'))return;const {error}=await db.auth.signOut();if(error){showMessage('Gagal keluar: '+error.message);return;}localStorage.removeItem('bintara-session-seen');location.replace('./dashboard.html');};
 boot();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script><script src="./bottom-nav.js"></script></body></html>
