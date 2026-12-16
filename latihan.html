@@ -32,6 +32,7 @@ button{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:11px
 <header class="top"><div class="top-inner"><a class="brand" href="./dashboard.html">BINTARA <span>SMART</span></a><nav><a href="./dashboard.html">Beranda</a><a href="./belajar.html">Materi</a></nav></div></header>
 <main>
  <div class="heading"><div><div class="eyebrow">LATIHAN PESERTA</div><h1>Latihan Mandiri</h1><div class="muted">Jawaban dan pembahasan ditampilkan langsung setelah Anda menjawab.</div></div><span class="plan" id="planBadge">Memeriksa akun…</span></div>
+ <section class="card" id="sessionsCard"><h2 style="font-size:17px;margin:0 0 8px">Lanjutkan Latihan</h2><div id="activeSessionsList" class="list"><div class="empty">Memuat latihan yang belum selesai...</div></div><h2 style="font-size:17px;margin:18px 0 8px">Riwayat Latihan</h2><div id="historyList" class="list"><div class="empty">Memuat riwayat latihan...</div></div></section>
  <section class="card" id="setupCard">
   <h2 style="font-size:17px;margin:0 0 5px">Atur latihan</h2>
   <p class="muted" style="font-size:13px;margin:0 0 14px">Pilih materi latihan. Soal dan urutan pilihan akan diacak.</p>
@@ -41,7 +42,7 @@ button{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:11px
    <label>Tingkat kesulitan<select class="field" id="difficulty"><option value="all">Semua tingkat (stok tersedia)</option><option value="easy">Mudah</option><option value="medium">Sedang</option><option value="hard">Sulit</option></select></label>
   </div>
   <div class="grid" style="margin-top:12px">
-   <label>Jumlah soal<select class="field" id="count"><option value="5">5 soal</option><option value="10">10 soal</option><option value="20">20 soal</option><option value="50">50 soal</option></select></label>
+   <label>Jumlah soal<select class="field" id="count"><option value="10">10 soal</option><option value="20">20 soal</option><option value="30">30 soal</option></select></label>
    <div style="grid-column:span 2;align-self:end" class="quota" id="poolInfo">Memeriksa ketersediaan soal…</div>
   </div>
   <div class="warning" id="bankNotice">Bank soal yang dapat digunakan akan disaring berdasarkan format pilihan dan kunci jawaban yang valid.</div>
@@ -59,7 +60,7 @@ button{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:11px
  <section class="card hidden" id="resultCard">
   <div class="result"><div class="eyebrow">HASIL LATIHAN</div><h2 style="margin:5px 0">Sesi selesai</h2><div class="score" id="score">0</div><div class="muted">Nilai latihan mandiri</div></div>
   <div class="stats"><div class="stat"><b id="correctCount">0</b><span class="quota">Benar</span></div><div class="stat"><b id="wrongCount">0</b><span class="quota">Salah</span></div><div class="stat"><b id="totalCount">0</b><span class="quota">Dijawab</span></div></div>
-  <p class="muted" style="font-size:13px">Setiap jawaban telah disimpan ke riwayat latihan akun Anda. Nilai ini adalah hasil latihan internal, bukan prediksi atau standar kelulusan resmi.</p>
+  <p class="muted" style="font-size:13px">Setiap jawaban dan hasil sesi disimpan pada akun Anda. Nilai ini adalah hasil latihan internal, bukan prediksi atau standar kelulusan resmi.</p><div id="reviewList"></div><button id="repeatWrongBtn" class="secondary hidden">Latihan Ulang Soal Salah</button>
   <div class="primary-row"><a href="./dashboard.html">Kembali ke Beranda</a><button id="againBtn">Atur Latihan Lagi</button></div>
  </section>
  <div class="foot">BINTARA SMART adalah platform persiapan independen, bukan aplikasi resmi Polri.</div>
@@ -72,6 +73,7 @@ const db=window.supabase.createClient(URL,KEY);
 const $=id=>document.getElementById(id);
 const letters=['A','B','C','D','E'];
 let user=null,profile=null,pool=[],sessionQuestions=[],index=0,correct=0,wrong=0,questionStarted=0,feedbackShown=null;
+let categoryNameById=new Map(),activeSessionsCache=[],currentSessionId=null,currentSessionRow=null,currentReview=null;
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function validOptions(options){
  if(!Array.isArray(options)||options.length<4||options.length>5)return false;
@@ -79,62 +81,91 @@ function validOptions(options){
  return values.every(v=>letters.includes(v))&&new Set(values).size===values.length&&options.every(o=>typeof o.label==='string'&&o.label.trim());
 }
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function setError(message){$('setupError').textContent=message;$('setupError').classList.remove('hidden');}
+function setError(text){$('setupError').textContent=text;$('setupError').classList.remove('hidden');}
 function clearError(){$('setupError').textContent='';$('setupError').classList.add('hidden');}
 function selectedPool(){
  const category=$('category').value,sub=$('subcategory').value,difficulty=$('difficulty').value;
  return pool.filter(q=>(!category||q.category_id===category)&&(!sub||q.subcategory===sub)&&(difficulty==='all'||q.difficulty===difficulty));
 }
 function refreshPool(){
- const available=selectedPool().length;$('poolInfo').textContent=available+' soal valid tersedia untuk pilihan ini.';
- [...$('count').options].forEach(o=>{o.disabled=Number(o.value)>available;});
- if(Number($('count').value)>available){const first=[...$('count').options].find(o=>!o.disabled);if(first)$('count').value=first.value;}
- $('startBtn').disabled=available<5;
- if(available<5)$('poolInfo').textContent=available+' soal valid tersedia. Minimal 5 soal diperlukan; pilih kategori lain.';
+ const available=selectedPool().length,requested=Number($('count').value);
+ $('poolInfo').textContent=available+' soal valid tersedia untuk pilihan ini.';
+ if(available>0&&available<requested)$('poolInfo').textContent='Stok hanya '+available+' soal; sistem akan menggunakan seluruh soal yang tersedia.';
+ $('startBtn').disabled=available<1||activeSessionsCache.length>=10;
+ if(activeSessionsCache.length>=10)$('poolInfo').textContent='Batas 10 latihan aktif tercapai. Selesaikan atau hapus satu latihan terlebih dahulu.';
 }
 function refreshSubcategories(){
  const category=$('category').value;const values=[...new Set(pool.filter(q=>!category||q.category_id===category).map(q=>q.subcategory).filter(Boolean))].sort();
  $('subcategory').innerHTML='<option value="">Semua subkategori</option>'+values.map(v=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(v.replaceAll('_',' '))+'</option>').join('');
  refreshPool();
 }
+function wibStart(){const now=new Date(),wib=new Date(now.getTime()+7*3600000);return new Date(Date.UTC(wib.getUTCFullYear(),wib.getUTCMonth(),wib.getUTCDate())-7*3600000);}
+function wibEnd(){return new Date(wibStart().getTime()+24*3600000);}
 async function boot(){
  const {data:{session},error}=await db.auth.getSession();
- if(error||!session){location.href='./peserta.html';return;}
+ if(error||!session){location.href='./peserta.html?next=latihan.html';return;}
  user=session.user;
  const {data:p,error:pe}=await db.from('users').select('id,full_name,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single();
- if(pe||!p||!p.is_active){alert('Akun tidak aktif atau profil tidak dapat dibaca.');location.href='./peserta.html';return;}
+ if(pe||!p||!p.is_active){location.href='./peserta.html?next=latihan.html';return;}
  profile=p;
- if(p.selected_track_id&&p.selected_track_id!=='BINTARA'){alert('Halaman ini khusus jalur Bintara.');location.href='./dashboard.html';return;}
+ if(p.selected_track_id&&p.selected_track_id!=='BINTARA'){location.href='./dashboard.html';return;}
  $('planBadge').textContent=p.subscription_tier==='GRATIS'?'GRATIS':'PREMIUM';
  const [qResult,cResult]=await Promise.all([
   db.from('questions').select('id,category_id,subcategory,prompt,options,difficulty').eq('track_id','BINTARA').eq('is_active',true),
   db.from('learning_categories').select('id,name').eq('track_id','BINTARA').eq('is_active',true)
  ]);
  if(qResult.error){setError('Bank soal tidak dapat dimuat: '+qResult.error.message);return;}
- const all=qResult.data||[];
- pool=all.filter(q=>validOptions(q.options));
+ const all=qResult.data||[];pool=all.filter(q=>validOptions(q.options));
  const invalid=all.length-pool.length;
- const categoryNames=new Map((cResult.data||[]).map(c=>[c.id,c.name]));
+ categoryNameById=new Map((cResult.data||[]).map(c=>[c.id,c.name]));
  const categoryIds=[...new Set(pool.map(q=>q.category_id).filter(Boolean))];
- $('category').innerHTML='<option value="">Semua kategori</option>'+categoryIds.map(id=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(categoryNames.get(id)||'Kategori lain')+'</option>').join('');
+ $('category').innerHTML='<option value="">Semua kategori</option>'+categoryIds.map(id=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(categoryNameById.get(id)||'Kategori lain')+'</option>').join('');
  refreshSubcategories();
- const difficultyCounts={easy:pool.filter(q=>q.difficulty==='easy').length,medium:pool.filter(q=>q.difficulty==='medium').length,hard:pool.filter(q=>q.difficulty==='hard').length}; $('bankNotice').textContent=pool.length+' soal valid siap digunakan ('+difficultyCounts.easy+' mudah, '+difficultyCounts.medium+' sedang, '+difficultyCounts.hard+' sulit).'+(invalid>0?' '+invalid+' soal aktif disembunyikan karena format opsi belum valid.':'');
+ const difficultyCounts={easy:pool.filter(q=>q.difficulty==='easy').length,medium:pool.filter(q=>q.difficulty==='medium').length,hard:pool.filter(q=>q.difficulty==='hard').length};
+ $('bankNotice').textContent=pool.length+' soal valid siap digunakan ('+difficultyCounts.easy+' mudah, '+difficultyCounts.medium+' sedang, '+difficultyCounts.hard+' sulit).'+(invalid>0?' '+invalid+' soal aktif disembunyikan karena format opsi belum valid.':'');
  const {count,error:countError}=await db.from('user_question_practice').select('id',{count:'exact',head:true}).eq('user_id',user.id).gte('practiced_at',wibStart().toISOString()).lt('practiced_at',wibEnd().toISOString());
  if(!countError&&p.subscription_tier==='GRATIS')$('quotaInfo').textContent='Kuota Gratis hari ini: '+Math.max(30-(count||0),0)+' dari 30 soal tersisa.';
+ await loadSessions();
 }
-function wibStart(){const now=new Date(),wib=new Date(now.getTime()+7*3600000);return new Date(Date.UTC(wib.getUTCFullYear(),wib.getUTCMonth(),wib.getUTCDate())-7*3600000);}
-function wibEnd(){return new Date(wibStart().getTime()+24*3600000);}
-$('category').addEventListener('change',refreshSubcategories);
-$('subcategory').addEventListener('change',refreshPool);
-$('difficulty').addEventListener('change',refreshPool);
-$('count').addEventListener('change',refreshPool);
-$('startBtn').addEventListener('click',()=>{
- clearError();const available=selectedPool(),n=Number($('count').value);
- if(available.length<n){setError('Jumlah soal melebihi bank soal valid yang tersedia untuk filter ini.');return;}
- sessionQuestions=shuffle(available).slice(0,n).map(q=>({...q,displayOptions:shuffle(q.options)}));
- index=0;correct=0;wrong=0;
- $('setupCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('questionCard').classList.remove('hidden');renderQuestion();
+async function loadSessions(){
+ const [active,history]=await Promise.all([
+  db.from('practice_sessions').select('id,category_id,subcategory,material_title,material_key,question_ids,session_kind,status,score,correct_count,wrong_count,unanswered_count,started_at,completed_at,last_activity_at,created_at').eq('user_id',user.id).eq('status','in_progress').order('last_activity_at',{ascending:false}),
+  db.from('practice_sessions').select('id,category_id,subcategory,material_title,material_key,question_ids,session_kind,status,score,correct_count,wrong_count,unanswered_count,started_at,completed_at,last_activity_at,created_at').eq('user_id',user.id).eq('status','completed').order('completed_at',{ascending:false}).limit(50)
+ ]);
+ if(active.error||history.error){$('activeSessionsList').innerHTML='<div class="empty">Data latihan belum dapat dimuat.</div>';return;}
+ activeSessionsCache=active.data||[];
+ const ids=activeSessionsCache.map(s=>s.id),answeredCounts=new Map();
+ if(ids.length){
+  const {data:answers,error}=await db.from('user_question_practice').select('session_id,question_id').in('session_id',ids);
+  if(!error)(answers||[]).forEach(a=>answeredCounts.set(a.session_id,(answeredCounts.get(a.session_id)||0)+1));
+ }
+ if(!activeSessionsCache.length)$('activeSessionsList').innerHTML='<div class="empty">Tidak ada latihan yang belum selesai.</div>';
+ else{
+  const groups=new Map();
+  activeSessionsCache.forEach(s=>{const key=s.category_id||'all';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(s);});
+  $('activeSessionsList').innerHTML=[...groups.entries()].map(([key,items])=>{
+   const label=key==='all'?'Semua Kategori':(categoryNameById.get(key)||'Kategori lainnya');
+   return '<div><b>'+escapeHtml(label)+'</b>'+items.map(s=>{
+    const total=s.question_ids.length,done=Math.min(answeredCounts.get(s.id)||0,total),pct=total?Math.round(done/total*100):0;
+    return '<article class="item"><div><b>'+escapeHtml(s.material_title)+(s.session_kind==='wrong_repeat'?' · Ulang Soal Salah':'')+'</b><small>'+done+'/'+total+' soal · '+pct+'% · Aktivitas '+escapeHtml(new Date(s.last_activity_at).toLocaleString('id-ID'))+'</small></div><div><button type="button" data-resume="'+s.id+'">Lanjutkan</button> <button type="button" class="secondary" data-delete="'+s.id+'">Hapus</button></div></article>';
+   }).join('')+'</div>';
+  }).join('');
+ }
+ $('historyList').innerHTML=(history.data||[]).length?(history.data||[]).map(s=>'<article class="item"><div><b>'+escapeHtml(s.material_title)+(s.session_kind==='wrong_repeat'?' · Ulang Soal Salah':'')+'</b><small>'+escapeHtml(new Date(s.completed_at).toLocaleString('id-ID'))+' · '+s.correct_count+' benar · '+s.wrong_count+' salah · '+s.unanswered_count+' kosong</small></div><div><b class="score">'+Number(s.score||0).toFixed(0)+'</b><button type="button" class="secondary" data-review="'+s.id+'">Lihat Hasil</button></div></article>').join(''):'<div class="empty">Belum ada latihan yang selesai.</div>';
+ refreshPool();
+}
+$('activeSessionsList').addEventListener('click',async e=>{
+ const resume=e.target.closest('[data-resume]'),del=e.target.closest('[data-delete]');
+ if(resume)await resumeSession(resume.dataset.resume);
+ if(del)await deleteSession(del.dataset.delete);
 });
+$('historyList').addEventListener('click',async e=>{const b=e.target.closest('[data-review]');if(b)await openHistory(b.dataset.review);});
+async function deleteSession(id){
+ if(!confirm('Hapus latihan ini? Progres yang belum selesai akan dihapus dan tidak dapat dipulihkan.'))return;
+ const {error}=await db.from('practice_sessions').delete().eq('id',id).eq('status','in_progress');
+ if(error){setError('Latihan belum dapat dihapus: '+error.message);return;}
+ await loadSessions();
+}
 function renderQuestion(){
  const q=sessionQuestions[index];questionStarted=Date.now();feedbackShown=null;
  $('qNumber').textContent='Soal '+(index+1)+' dari '+sessionQuestions.length;
@@ -145,13 +176,55 @@ function renderQuestion(){
  $('choices').innerHTML=q.displayOptions.map((o,i)=>'<button type="button" class="choice" data-value="'+escapeHtml(o.value)+'"><span class="letter">'+letters[i]+'</span><span>'+escapeHtml(o.label)+'</span></button>').join('');
  $('choices').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>submitAnswer(btn)));
 }
+async function startSession(sessionKind='regular',sourceSessionId=null,questionIdsOverride=null){
+ clearError();
+ const available=selectedPool(),requested=Number($('count').value),n=Math.min(requested,available.length);
+ const chosen=questionIdsOverride?questionIdsOverride.map(id=>pool.find(q=>q.id===id)).filter(Boolean):shuffle(available).slice(0,n);
+ if(!chosen.length){setError('Belum ada soal valid untuk materi ini.');return;}
+ if(activeSessionsCache.length>=10){setError('Batas 10 latihan aktif tercapai. Selesaikan atau hapus latihan yang belum selesai.');return;}
+ const questionIds=chosen.map(q=>q.id);
+ const {data,error}=await db.rpc('create_practice_session',{
+  p_question_ids:questionIds,p_category_id:$('category').value||null,
+  p_subcategory:$('subcategory').value||null,p_difficulty:$('difficulty').value,
+  p_session_kind:sessionKind,p_source_session_id:sourceSessionId
+ });
+ if(error){setError(error.message);return;}
+ currentSessionId=data.session_id;
+ const {data:sessionRow,error:sessionError}=await db.from('practice_sessions').select('*').eq('id',currentSessionId).single();
+ if(sessionError){setError(sessionError.message);return;}
+ currentSessionRow=sessionRow;
+ sessionQuestions=shuffle(chosen).map(q=>({...q,displayOptions:shuffle(q.options)}));
+ index=0;correct=0;wrong=0;
+ $('sessionsCard').classList.add('hidden');$('setupCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('questionCard').classList.remove('hidden');
+ renderQuestion();
+}
+async function resumeSession(id){
+ const {data:s,error}=await db.from('practice_sessions').select('*').eq('id',id).eq('status','in_progress').single();
+ if(error){setError('Latihan tidak dapat dibuka: '+error.message);return;}
+ const {data:rows,error:ae}=await db.from('user_question_practice').select('question_id,is_correct,selected_answer').eq('session_id',id);
+ if(ae){setError(ae.message);return;}
+ const byId=new Map(pool.map(q=>[q.id,q]));
+ const chosen=s.question_ids.map(qid=>byId.get(qid)).filter(Boolean);
+ if(!chosen.length){setError('Bank soal untuk latihan ini tidak tersedia.');return;}
+ currentSessionId=id;currentSessionRow=s;
+ sessionQuestions=chosen.map(q=>({...q,displayOptions:shuffle(q.options)}));
+ correct=(rows||[]).filter(x=>x.is_correct===true).length;
+ wrong=(rows||[]).filter(x=>x.is_correct===false).length;
+ const answered=new Set((rows||[]).map(x=>x.question_id));
+ index=sessionQuestions.findIndex(q=>!answered.has(q.id));
+ if(index<0){await finishSession();return;}
+ $('sessionsCard').classList.add('hidden');$('setupCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('questionCard').classList.remove('hidden');
+ renderQuestion();
+}
 async function submitAnswer(btn){
  if(feedbackShown)return;
  const q=sessionQuestions[index],selected=btn.dataset.value;
  $('choices').querySelectorAll('button').forEach(b=>b.disabled=true);
  btn.classList.add('selected');
  const seconds=Math.max(0,Math.round((Date.now()-questionStarted)/1000));
- const {data,error}=await db.rpc('submit_practice_answer',{p_question_id:q.id,p_selected_answer:selected,p_duration_seconds:seconds});
+ const {data,error}=await db.rpc('submit_practice_session_answer',{
+  p_session_id:currentSessionId,p_question_id:q.id,p_selected_answer:selected,p_duration_seconds:seconds
+ });
  if(error){
   $('choices').querySelectorAll('button').forEach(b=>b.disabled=false);
   btn.classList.remove('selected');
@@ -159,38 +232,89 @@ async function submitAnswer(btn){
   return;
  }
  feedbackShown=data;
- const isCorrect=!!data.is_correct;
- if(isCorrect)correct++;else wrong++;
+ if(data.is_correct)correct++;else wrong++;
  const rightOption=q.displayOptions.find(o=>o.value===data.correct_answer);
  const rightIndex=q.displayOptions.findIndex(o=>o.value===data.correct_answer);
  const rightLabel=rightIndex>=0?letters[rightIndex]:data.correct_answer;
  $('choices').querySelectorAll('button').forEach(b=>{
   if(b.dataset.value===data.correct_answer)b.classList.add('correct');
-  else if(b.dataset.value===selected&&!isCorrect)b.classList.add('wrong');
+  else if(b.dataset.value===selected&&!data.is_correct)b.classList.add('wrong');
  });
- const f=$('feedback');f.className='feedback '+(isCorrect?'good':'bad');
- f.innerHTML='<strong>'+(isCorrect?'Jawaban benar':'Jawaban belum tepat')+'</strong><div>Jawaban benar: <b>'+escapeHtml(rightLabel)+'. '+escapeHtml(rightOption?.label||'')+'</b></div><p>'+escapeHtml(data.explanation||'Pembahasan belum tersedia.')+'</p>';
+ const f=$('feedback');f.className='feedback '+(data.is_correct?'good':'bad');
+ f.innerHTML='<strong>'+(data.is_correct?'Jawaban benar':'Jawaban belum tepat')+'</strong><div>Jawaban benar: <b>'+escapeHtml(rightLabel)+'. '+escapeHtml(rightOption?.label||'')+'</b></div><p>'+escapeHtml(data.explanation||'Pembahasan belum tersedia.')+'</p>';
  $('remainingInfo').textContent=data.daily_remaining===null?'Kuota Premium: tanpa batas.':'Sisa kuota hari ini: '+data.daily_remaining+' soal.';
  $('nextBtn').textContent=index===sessionQuestions.length-1?'Lihat Hasil':'Soal Berikutnya';
  $('nextBtn').classList.remove('hidden');
 }
+async function finishSession(){
+ if(!currentSessionId)return;
+ const {data,error}=await db.rpc('complete_practice_session',{p_session_id:currentSessionId});
+ if(error){setError('Hasil latihan belum dapat disimpan: '+error.message);return;}
+ const {data:review,error:reviewError}=await db.rpc('get_practice_session_review',{p_session_id:currentSessionId});
+ if(reviewError){setError('Pembahasan belum dapat dimuat: '+reviewError.message);return;}
+ currentReview=review;
+ $('questionCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+ $('score').textContent=Number(data.score||0).toFixed(0);
+ $('correctCount').textContent=data.correct;$('wrongCount').textContent=data.wrong;$('totalCount').textContent=data.total;
+ $('reviewList').innerHTML=renderReview(review.questions||[]);
+ $('repeatWrongBtn').classList.toggle('hidden',!(review.questions||[]).some(q=>!q.is_correct));
+ if(currentSessionRow?.session_kind==='wrong_repeat'&&Number(data.wrong)===0&&Number(data.unanswered)===0){
+  $('resultCard').querySelector('h2').textContent='Semua Soal Berhasil Dikuasai';
+ }else{$('resultCard').querySelector('h2').textContent='Sesi selesai';}
+ await loadSessions();
+}
+function renderReview(items){
+ return '<h3 style="font-size:16px;margin-top:18px">Pembahasan Soal</h3>'+items.map((q,i)=>{
+  const opts=Array.isArray(q.options)?q.options:[],correctValue=String(q.correct_answer||'');
+  const selectedValue=q.selected_answer===null?'Tidak dijawab':String(q.selected_answer??'');
+  const correctLabel=opts.find(o=>String(o.value)===correctValue)?.label||correctValue;
+  const selectedLabel=opts.find(o=>String(o.value)===selectedValue)?.label||selectedValue;
+  return '<article class="tile" style="border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0"><b>Soal '+(i+1)+'</b><p>'+escapeHtml(q.prompt)+'</p><p>Jawaban kamu: <b>'+escapeHtml(selectedLabel)+'</b></p><p>Jawaban benar: <b>'+escapeHtml(correctLabel)+'</b></p><p class="'+(q.is_correct?'success':'error')+'">'+(q.is_correct?'Benar':(q.selected_answer===null?'Tidak dijawab':'Salah'))+'</p><p class="muted">'+escapeHtml(q.explanation||'Pembahasan belum tersedia.')+'</p></article>';
+ }).join('');
+}
+async function openHistory(id){
+ const {data:s,error}=await db.from('practice_sessions').select('*').eq('id',id).eq('status','completed').single();
+ if(error){setError(error.message);return;}
+ currentSessionId=id;currentSessionRow=s;
+ const {data:review,error:re}=await db.rpc('get_practice_session_review',{p_session_id:id});
+ if(re){setError(re.message);return;}
+ currentReview=review;
+ $('questionCard').classList.add('hidden');$('setupCard').classList.add('hidden');$('sessionsCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+ $('score').textContent=Number(review.score||0).toFixed(0);
+ $('correctCount').textContent=review.correct;$('wrongCount').textContent=review.wrong;$('totalCount').textContent=review.total;
+ $('reviewList').innerHTML=renderReview(review.questions||[]);
+ $('repeatWrongBtn').classList.toggle('hidden',!(review.questions||[]).some(q=>!q.is_correct));
+ $('resultCard').querySelector('h2').textContent=review.session_kind==='wrong_repeat'&&Number(review.wrong)===0?'Semua Soal Berhasil Dikuasai':'Hasil Latihan';
+}
+async function repeatWrongQuestions(){
+ if(!currentSessionRow||!currentReview)return;
+ const ids=(currentReview.questions||[]).filter(q=>!q.is_correct).map(q=>q.question_id);
+ if(!ids.length)return;
+ const {data,error}=await db.rpc('create_practice_session',{
+  p_question_ids:ids,p_category_id:currentSessionRow.category_id,
+  p_subcategory:currentSessionRow.subcategory,p_difficulty:'all',
+  p_session_kind:'wrong_repeat',p_source_session_id:currentSessionId
+ });
+ if(error){setError(error.message);return;}
+ await loadSessions();await resumeSession(data.session_id);
+}
+$('category').addEventListener('change',refreshSubcategories);
+$('subcategory').addEventListener('change',refreshPool);
+$('difficulty').addEventListener('change',refreshPool);
+$('count').addEventListener('change',refreshPool);
+$('startBtn').addEventListener('click',()=>startSession());
+$('choices').addEventListener('click',()=>{});
 $('nextBtn').addEventListener('click',()=>{
  if(!feedbackShown)return;
  if(index<sessionQuestions.length-1){index++;renderQuestion();return;}
  finishSession();
 });
-function finishSession(){
- $('questionCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
- const total=sessionQuestions.length,score=Math.round(correct/total*100);
- $('score').textContent=score;
- $('correctCount').textContent=correct;$('wrongCount').textContent=wrong;$('totalCount').textContent=total;
-}
+$('repeatWrongBtn').addEventListener('click',repeatWrongQuestions);
 $('againBtn').addEventListener('click',()=>{
- $('resultCard').classList.add('hidden');$('setupCard').classList.remove('hidden');
- refreshPool();
+ $('resultCard').classList.add('hidden');$('sessionsCard').classList.remove('hidden');$('setupCard').classList.remove('hidden');
+ $('questionCard').classList.add('hidden');refreshPool();
 });
-boot();
-</script>
+boot();</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>
