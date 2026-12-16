@@ -174,3 +174,20 @@ Aplikasi dapat masuk uji terbatas setelah URL/Auth dikonfigurasi, skenario A–F
 6. Ulangi materi yang sama; total materi unik tidak bertambah dan rata-rata memakai nilai penyelesaian terakhir.
 7. Pastikan tidak ada grafik atau daftar riwayat pada halaman Statistik.
 8. Pastikan Pencapaian muncul setelah hasil pertama selesai, diurutkan dari syarat paling mudah ke paling sulit, dan dihitung sepanjang masa akun.
+
+
+## UAT — Akun, konfirmasi email, dan profil
+1. Buka Akun saat belum login; pastikan langsung masuk ke formulir Login.
+2. Coba login dengan password salah; email tetap terisi, password dikosongkan, dan pesan tampil inline.
+3. Buka Daftar; pastikan ada empat field wajib: nama, email, password, konfirmasi password.
+4. Daftarkan email baru; setelah berhasil, pastikan layar konfirmasi tetap terbuka dan menampilkan instruksi.
+5. Gunakan email yang sudah terdaftar; pastikan pesan duplikasi dan tautan Masuk/Lupa Password tersedia.
+6. Minta ulang email konfirmasi dari halaman yang sama; pastikan ada cooldown dan status pengiriman.
+7. Uji tautan konfirmasi valid, kedaluwarsa, tidak valid, dan sudah digunakan. Tautan valid mengarahkan otomatis ke Beranda jika sesi tersedia.
+8. Uji Lupa Password: permintaan hanya meminta email; halaman pemulihan meminta password baru dan konfirmasi; setelah sukses peserta harus login manual.
+9. Login dari Tryout, Latihan, Statistik, dan Akun; pastikan setelah login kembali ke tujuan yang diminta.
+10. Edit nama dan foto profil; uji JPG/PNG/WebP, file lebih dari 2 MB, foto hapus, dan tidak ada perubahan.
+11. Pastikan email tampil read-only, foto hanya dapat diakses pemilik akun, dan foto tampil sebagai inisial jika belum ada.
+12. Ubah password dengan password saat ini benar/salah dan konfirmasi cocok/tidak cocok.
+13. Keluar dari Akun; uji Batal dan Ya, Keluar. Progres tersimpan tetap ada.
+14. Buka Kebijakan Privasi dan Ketentuan Penggunaan dari halaman Akun.
