@@ -190,7 +190,7 @@ async function startSession(){
  const {data:sessionRow,error:sessionError}=await db.from('practice_sessions').select('*').eq('id',currentSessionId).single();
  if(sessionError){setError(sessionError.message);return;}
  currentSessionRow=sessionRow;currentReview=null;answerResults=new Map();
- sessionQuestions=shuffle(chosen).map(q=>({...q,displayOptions:shuffle(q.options)}));
+ sessionQuestions=chosen.map(q=>({...q,displayOptions:shuffle(q.options)}));
  index=0;correct=0;wrong=0;
  $('sessionsCard').classList.add('hidden');$('setupCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('questionCard').classList.remove('hidden');
  renderQuestionNav();renderQuestion();
