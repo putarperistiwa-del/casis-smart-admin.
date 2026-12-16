@@ -73,7 +73,7 @@ const db=window.supabase.createClient(URL,KEY);
 const $=id=>document.getElementById(id);
 const letters=['A','B','C','D','E'];
 let user=null,profile=null,pool=[],sessionQuestions=[],index=0,correct=0,wrong=0,questionStarted=0,feedbackShown=null;
-let categoryNameById=new Map(),activeSessionsCache=[],currentSessionId=null,currentSessionRow=null,currentReview=null,answerResults=new Map(),savingAnswer=false,isOfflineSession=false;
+let categoryNameById=new Map(),activeSessionsCache=[],currentSessionId=null,currentSessionRow=null,currentReview=null,answerResults=new Map(),savingAnswer=false,isOfflineSession=false,syncingOfflinePromise=null;
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function validOptions(options){
  if(!Array.isArray(options)||options.length<4||options.length>5)return false;
@@ -177,6 +177,8 @@ async function boot(){
 }
 async function syncOfflineDrafts(){
  if(!navigator.onLine||!user)return;
+ if(syncingOfflinePromise){await syncingOfflinePromise;return;}
+ syncingOfflinePromise=(async()=>{
  const drafts=readDrafts();
  for(const original of drafts){
   let draft=findDraft(original.local_id)||original;
@@ -242,6 +244,8 @@ async function syncOfflineDrafts(){
    answerResults=new Map(Object.entries(draft.answers||{}));
   }
  }
+ })();
+ try{await syncingOfflinePromise;}catch(error){setError('Sinkronisasi offline gagal: '+(error?.message||'kesalahan jaringan'));}finally{syncingOfflinePromise=null;}
 }
 async function loadSessions(){
  if(navigator.onLine&&readDrafts().some(d=>d.pending_sync||d.pending_delete||d.status==='completed'))await syncOfflineDrafts();
