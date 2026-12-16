@@ -73,7 +73,7 @@ const db=window.supabase.createClient(URL,KEY);
 const $=id=>document.getElementById(id);
 const letters=['A','B','C','D','E'];
 let user=null,profile=null,pool=[],sessionQuestions=[],index=0,correct=0,wrong=0,questionStarted=0,feedbackShown=null;
-let categoryNameById=new Map(),activeSessionsCache=[],currentSessionId=null,currentSessionRow=null,currentReview=null,answerResults=new Map(),savingAnswer=false,isOfflineSession=false;
+let categoryNameById=new Map(),activeSessionsCache=[],currentSessionId=null,currentSessionRow=null,currentReview=null,answerResults=new Map(),savingAnswer=false,isOfflineSession=false,syncingOffline=false;
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function validOptions(options){
  if(!Array.isArray(options)||options.length<4||options.length>5)return false;
