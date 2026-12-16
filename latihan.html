@@ -323,7 +323,7 @@ async function openHistory(id){
 }
 async function repeatWrongQuestions(){
  if(!currentSessionRow||!currentReview)return;
- const ids=(currentReview.questions||[]).filter(q=>!q.is_correct).map(q=>q.question_id);
+ const ids=shuffle((currentReview.questions||[]).filter(q=>!q.is_correct).map(q=>q.question_id));
  if(!ids.length)return;
  const {data,error}=await db.rpc('create_practice_session',{
   p_question_ids:ids,p_category_id:currentSessionRow.category_id,
