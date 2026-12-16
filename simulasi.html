@@ -38,7 +38,7 @@ button.secondary{background:#f0f3f7;color:#173f70;border:1px solid var(--line)}
 <header class="top"><div class="brand">BINTARA <span>SMART</span> · Tryout</div></header>
 <section id="loading" class="card">Memeriksa sesi peserta...</section>
 <section id="login" class="card hidden"><h2 id="authHeading">Masuk untuk simulasi</h2><p class="muted">Masuk untuk melanjutkan tes, atau buat akun peserta jika belum terdaftar.</p><div id="loginFields"><label>Email<input id="email" class="field" type="email" autocomplete="username"></label><label>Password<input id="password" class="field" type="password" autocomplete="current-password"></label><button id="loginBtn">Masuk</button><button id="showSignup" class="secondary">Belum punya akun? Daftar</button></div><div id="signupFields" class="hidden"><label>Nama lengkap<input id="fullName" class="field" autocomplete="name"></label><label>Email<input id="newEmail" class="field" type="email" autocomplete="email"></label><label>Password<input id="newPassword" class="field" type="password" minlength="8" autocomplete="new-password"></label><button id="signupBtn">Buat akun peserta</button><button id="showLogin" class="secondary">Sudah punya akun? Masuk</button></div><p id="loginMsg" class="notice" role="status" aria-live="polite"></p></section>
-<section id="home" class="hidden"><div class="card"><div class="row"><div><h2 id="simHeading">Daftar simulasi</h2><p id="welcome" class="muted"></p></div><button class="secondary" id="logout">Keluar</button></div><label>Jalur seleksi<select id="track" class="field"></select></label><p id="homeMsg" class="notice"></p></div><div id="resumeBox" class="card hidden"><h3>Simulasi belum selesai</h3><p id="resumeText" class="muted"></p><button id="resumeBtn">Lanjutkan Simulasi</button></div><div id="simList" class="grid"></div></section>
+<section id="home" class="hidden"><div class="card"><div class="row"><div><h2 id="simHeading">Daftar simulasi</h2><p id="welcome" class="muted"></p></div><button class="secondary" id="logout">Keluar</button></div><label>Jalur seleksi<select id="track" class="field"></select></label><p id="homeMsg" class="notice"></p><button type="button" id="retryHomeBtn" class="secondary hidden">Coba Muat Ulang</button></div><div id="resumeBox" class="card hidden"><h3>Simulasi belum selesai</h3><p id="resumeText" class="muted"></p><button id="resumeBtn">Lanjutkan Simulasi</button></div><div id="simList" class="grid"></div></section>
 <section id="test" class="hidden"><div class="card"><div class="row"><div><h2 id="testTitle"></h2><p id="testDesc" class="muted"></p></div><div class="timer" id="timer">--:--</div></div><p class="muted">Pilih satu jawaban untuk setiap soal. Jawaban dinilai setelah tombol kirim ditekan.</p><div class="row"><span id="saveStatus" class="muted">Jawaban tersimpan otomatis</span><span id="questionCounter" class="muted"></span></div><div id="questionNav" class="question-nav" aria-label="Navigasi nomor soal"></div><div id="questions"></div><div class="actions"><button type="button" class="secondary" id="prevQuestionBtn">Sebelumnya</button><button type="button" class="secondary" id="nextQuestionBtn">Selanjutnya</button><button id="submitBtn">Selesaikan simulasi</button><button class="secondary" id="cancelBtn">Keluar dari tes</button></div><p id="testMsg" class="notice"></p></div></section>
 <section id="result" class="hidden"><div class="card"><h2>Hasil simulasi</h2><div id="resultBody"></div><button id="backBtn">Kembali ke daftar simulasi</button></div></section>
 </main><script>
@@ -57,15 +57,24 @@ function fmt(sec){sec=Math.max(0,sec|0);return String(Math.floor(sec/60)).padSta
 function readAnswer(raw){try{return typeof raw==='string'?JSON.parse(raw):raw;}catch{return raw;}}
 function answerLabel(value){if(value===undefined||value===null||value==='')return 'Belum dijawab';if(Array.isArray(value))return value.join(', ');return String(value);}
 async function boot(){
- const loadingTimer=setTimeout(()=>{show('login');msg('loginMsg','Pemeriksaan sesi terlalu lama. Periksa koneksi lalu coba kembali.','bad');},12000);
+ let phase='session';
+ const loadingTimer=setTimeout(()=>{
+  if(phase==='session'){show('login');msg('loginMsg','Pemeriksaan sesi terlalu lama. Periksa koneksi lalu coba kembali.','bad');}
+  else{show('home');msg('homeMsg','Pemuatan data Tryout terlalu lama. Periksa koneksi lalu tekan Coba Muat Ulang.','bad');$('retryHomeBtn').classList.remove('hidden');}
+ },12000);
  try{
-  const result=await db.auth.getSession();clearTimeout(loadingTimer);
+  const result=await db.auth.getSession();
   if(result.error)throw result.error;
   const session=result?.data?.session;
-  if(!session){const expired=localStorage.getItem('bintara-session-seen')==='1'?'&expired=1':'';location.replace('./peserta.html?next=simulasi.html'+expired);return;}
-  user=session.user;await loadHome();
- }catch(error){clearTimeout(loadingTimer);show('login');msg('loginMsg','Sesi tidak dapat diperiksa: '+(error?.message||'kesalahan jaringan'),'bad');}
+  if(!session){clearTimeout(loadingTimer);const expired=localStorage.getItem('bintara-session-seen')==='1'?'&expired=1':'';location.replace('./peserta.html?next=simulasi.html'+expired);return;}
+  user=session.user;phase='data';await loadHome();clearTimeout(loadingTimer);
+ }catch(error){
+  clearTimeout(loadingTimer);
+  if(phase==='data'){show('home');msg('homeMsg','Gagal memuat data Tryout: '+(error?.message||'kesalahan jaringan'),'bad');$('retryHomeBtn').classList.remove('hidden');}
+  else{show('login');msg('loginMsg','Sesi tidak dapat diperiksa: '+(error?.message||'kesalahan jaringan'),'bad');}
+ }
 }
+$('retryHomeBtn').onclick=()=>location.reload();
 async function loadHome(){
  const {data:p,error}=await db.from('users').select('full_name,role,is_active,subscription_tier,selected_track_id').eq('id',user.id).single();
  if(error||!p||p.role!=='peserta'||!p.is_active){show('login');msg('loginMsg','Akun ini tidak memiliki akses peserta aktif.','bad');return;}
@@ -75,7 +84,7 @@ async function loadHome(){
   db.from('chained_simulations').select('id,track_id,title,description,simulation_type,access_tier,duration_seconds,norm_year,norm_version').eq('track_id','BINTARA').eq('is_published',true).order('created_at',{ascending:false}),
   db.from('simulation_attempts').select('id,simulation_id,started_at').eq('user_id',user.id).eq('track_id','BINTARA').eq('status','in_progress').order('started_at',{ascending:false}).limit(1).maybeSingle()
  ]);
- if(t.error||s.error){show('home');msg('homeMsg','Gagal memuat data: '+(t.error||s.error).message);return;}
+ if(t.error||s.error||openAttempt.error){show('home');msg('homeMsg','Gagal memuat data: '+(t.error||s.error||openAttempt.error).message);$('retryHomeBtn').classList.remove('hidden');return;}
  tracks=t.data||[];simulations=s.data||[];
  $('track').innerHTML=tracks.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
  if(p.selected_track_id&&tracks.some(x=>x.id===p.selected_track_id))$('track').value=p.selected_track_id;
@@ -87,7 +96,7 @@ async function loadHome(){
   $('resumeText').textContent=(sim?.title||'Simulasi sebelumnya')+' · Dimulai '+new Date(openAttempt.data.started_at).toLocaleString('id-ID')+'. Jawaban yang sudah tersimpan akan dipulihkan.';
   $('resumeBox').classList.remove('hidden');$('resumeBtn').onclick=()=>resumeAttempt(openAttempt.data.id);
  }else{$('resumeBox').classList.add('hidden');}
- renderSimulations();show('home');
+ renderSimulations();$('retryHomeBtn').classList.add('hidden');show('home');
 }
 function renderSimulations(){
  const track=$('track').value,area=new URLSearchParams(location.search).get('area')||'semua';
