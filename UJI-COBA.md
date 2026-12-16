@@ -191,3 +191,15 @@ Aplikasi dapat masuk uji terbatas setelah URL/Auth dikonfigurasi, skenario A–F
 12. Ubah password dengan password saat ini benar/salah dan konfirmasi cocok/tidak cocok.
 13. Keluar dari Akun; uji Batal dan Ya, Keluar. Progres tersimpan tetap ada.
 14. Buka Kebijakan Privasi dan Ketentuan Penggunaan dari halaman Akun.
+
+
+## UAT — Mode offline Latihan Mandiri
+1. Saat online, login dan buka Latihan Mandiri agar bank soal tanpa kunci jawaban tersimpan pada perangkat.
+2. Mulai sesi online, jawab beberapa soal, lalu putuskan koneksi.
+3. Jawab dan ubah beberapa soal saat offline; pastikan status menunjukkan jawaban menunggu koneksi dan pembahasan tidak membocorkan kunci.
+4. Pindah soal, keluar dengan konfirmasi, muat ulang halaman dalam keadaan offline, lalu lanjutkan sesi dari draf lokal.
+5. Mulai sesi baru ketika offline menggunakan bank soal yang sudah tersimpan.
+6. Selesaikan sesi saat offline; pastikan hasil ditandai menunggu sinkronisasi dan tidak menampilkan nilai yang belum diverifikasi server.
+7. Pulihkan koneksi; pastikan semua jawaban tersinkron, nilai dan pembahasan dihitung server, lalu riwayat diperbarui.
+8. Uji sinkronisasi tertunda karena kuota Gratis atau batas 10 sesi; pastikan draf lokal tidak dihapus sebelum berhasil disinkronkan.
+9. Pastikan Simulasi CAT tetap menolak mulai/berjalan tanpa koneksi internet.
