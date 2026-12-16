@@ -19,59 +19,159 @@
 .empty{padding:17px;background:#f7f8fa;border:1px dashed #d1d9e3;border-radius:11px;color:var(--muted);font-size:13px}
 .list{display:grid;gap:8px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #edf0f4}.item:last-child{border-bottom:0}.item b{display:block;font-size:13px}.item small{color:var(--muted);font-size:11px}.score{color:#183d62;font-weight:900;white-space:nowrap}.tag{display:inline-flex;padding:4px 8px;background:#f6f0dd;border:1px solid #eadcb0;color:#765d22;border-radius:30px;font-size:10px}
 .toplinks{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toplinks a{background:#183b61;color:white;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:800}
+.stat-section{margin-top:14px}.stat-block{padding:4px 0 14px;border-bottom:1px solid #edf0f4;margin-bottom:12px}.stat-block:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}.stat-block h3{font-size:14px;margin:4px 0 10px;color:#183453}.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat-metric{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:11px}.stat-metric small{display:block;font-size:10px;color:var(--muted)}.stat-metric strong{display:block;font-size:21px;color:#17395d;margin-top:4px}.stat-empty{background:#f7f8fa;border:1px dashed #d1d9e3;border-radius:10px;padding:13px;color:var(--muted);font-size:12px}.achievement-item{padding:10px 0;border-bottom:1px solid #edf0f4;display:flex;justify-content:space-between;gap:12px}.achievement-item:last-child{border-bottom:0}.achievement-item b{display:block;font-size:13px}.achievement-item small{display:block;color:var(--muted);font-size:11px}.achievement-status{font-size:11px;font-weight:800;white-space:nowrap;color:#536273}.achievement-status.earned{color:#17633b}
 .note{text-align:center;color:var(--muted);font-size:10px;margin:20px 5px}
 .bottom{position:fixed;z-index:40;left:0;right:0;bottom:0;background:linear-gradient(105deg,#0d2948,#153758);border-top:4px solid var(--gold);padding:8px max(9px,calc((100% - 800px)/2)) calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 -5px 15px #0c29451d}
 .bottom a{color:#aebed0;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px}.bottom a.active{color:#e8c75c}.bottom svg{width:23px;height:23px;fill:currentColor}
 @media(min-width:650px){.metrics{grid-template-columns:repeat(4,1fr)}.metric{padding:18px}}
 </style><link rel="stylesheet" href="./app-theme.css"><link rel="stylesheet" href="./bottom-nav.css"></head><body>
 <header class="top"><div class="brand"><img src="./icon.svg" alt="">BINTARA SMART</div><h1>Statistik Persiapan</h1><p id="welcome">Memuat aktivitas peserta...</p></header>
-<main class="wrap">
-<section class="metrics">
- <div class="metric"><small>Materi selesai</small><strong id="doneModules">—</strong><span id="totalModules">Dari modul terbit</span></div>
- <div class="metric"><small>Simulasi dikerjakan</small><strong id="attemptCount">—</strong><span>Percobaan tersimpan</span></div>
- <div class="metric"><small>Rata-rata skor</small><strong id="averageScore">—</strong><span>Hanya hasil yang sudah dinilai</span></div>
- <div class="metric"><small>Catatan latihan fisik</small><strong id="fitnessCount">—</strong><span>Catatan tersimpan</span></div>
-</section>
-<section class="card"><h2 class="heading">Progres materi</h2><div class="progress-label"><span>Materi yang ditandai selesai</span><b id="progressText">0%</b></div><div class="bar"><span id="progressBar"></span></div><p id="progressNote" class="muted"></p></section>
-<section class="card"><h2 class="heading">Ringkasan latihan mandiri</h2><div class="metrics"><div class="metric"><small>Soal dijawab</small><strong id="practiceCount">—</strong><span>1000 jawaban terakhir</span></div><div class="metric"><small>Akurasi latihan</small><strong id="practiceAccuracy">—</strong><span id="practiceDetail">Persentase jawaban benar</span></div></div><p class="muted" style="font-size:12px;margin:12px 0 0"><a href="./latihan.html">Lanjutkan latihan mandiri →</a></p></section>
-<section class="card"><h2 class="heading">Riwayat simulasi</h2><div class="list" id="attemptList"><div class="empty">Memuat riwayat...</div></div></section>
-<section class="card"><h2 class="heading">Catatan kesamaptaan terakhir</h2><div class="list" id="fitnessList"><div class="empty">Memuat catatan...</div></div></section>
-<div class="toplinks"><a href="./simulasi.html">Mulai tryout</a><a href="./belajar.html">Lanjutkan belajar</a><a href="./peserta.html">Ruang peserta</a></div>
-<p class="note">Statistik ini menghitung data yang tersimpan pada akun. Skor latihan bukan nilai resmi seleksi dan tidak memprediksi kelulusan.</p>
+<main class="wrap" id="statsContent">
+ <section class="card stat-section"><h2 class="heading">Berdasarkan Jenis Latihan</h2>
+  <div class="stat-block"><h3>Latihan Mandiri</h3><div id="practiceMetrics" class="metrics"></div></div>
+  <div class="stat-block"><h3>Simulasi CAT</h3><div id="catMetrics" class="metrics"></div></div>
+ </section>
+ <section class="card stat-section"><h2 class="heading">Berdasarkan Kategori Materi</h2>
+  <div class="stat-block"><h3>Tes Akademik</h3><div id="academicMetrics" class="metrics"></div></div>
+  <div class="stat-block"><h3>Tes Psikologi</h3><div id="psychologyMetrics" class="metrics"></div></div>
+  <div class="stat-block"><h3>Tes Jasmani</h3><div id="physicalMetrics" class="metrics"></div></div>
+  <div class="stat-block"><h3>Tes Kesehatan</h3><div id="healthMetrics" class="metrics"></div></div>
+ </section>
+ <section class="card stat-section hidden" id="achievementSection"><h2 class="heading">Pencapaian</h2><div id="achievementList" class="list"></div></section>
+ <p class="note">Statistik menggunakan hasil penyelesaian terakhir setiap materi dalam 30 hari terakhir. Pencapaian dihitung sepanjang masa akun. Nilai latihan bukan standar kelulusan resmi Polri.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const db=window.supabase.createClient('https://vcbhaxpbzhrqznqzwnsi.supabase.co','sb_publishable_cJChaUQoysRDkDG5OoRntA_fLHo08eT');
 const $=id=>document.getElementById(id);
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function localDate(value){const d=new Date(value);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+const cutoff=Date.now()-30*24*60*60*1000;
+function metricRows(stats){
+ if(!stats.count)return '<div class="stat-empty">Belum ada aktivitas dalam 30 hari terakhir.</div>';
+ return '<div class="stat-grid"><div class="stat-metric"><small>Total materi selesai</small><strong>'+stats.count+'</strong></div><div class="stat-metric"><small>Rata-rata nilai</small><strong>'+stats.average.toFixed(1)+'</strong></div><div class="stat-metric"><small>Nilai tertinggi</small><strong>'+stats.highest.toFixed(1)+'</strong></div></div>';
+}
+function summarize(rows){
+ const values=rows.map(x=>Number(x.score)).filter(Number.isFinite);
+ return {count:values.length,average:values.length?values.reduce((a,b)=>a+b,0)/values.length:0,highest:values.length?Math.max(...values):0};
+}
+function latestBy(rows,keyFn,dateFn){
+ const map=new Map();
+ for(const row of rows){const key=keyFn(row),date=new Date(dateFn(row)).getTime();const old=map.get(key);if(!old||date>new Date(dateFn(old)).getTime())map.set(key,row);}
+ return [...map.values()];
+}
+function bucketForCategory(name){
+ const s=String(name||'').toLowerCase();
+ if(s.includes('psikologi')||s.includes('kecermatan')||s.includes('konsentrasi'))return 'psychology';
+ if(s.includes('jasmani')||s.includes('kesamaptaan'))return 'physical';
+ if(s.includes('kesehatan'))return 'health';
+ return 'academic';
+}
+function longestStreak(dates){
+ const days=[...new Set(dates)].sort();
+ if(!days.length)return 0;
+ let longest=1,current=1;
+ for(let i=1;i<days.length;i++){
+  const a=new Date(days[i-1]+'T00:00:00Z').getTime(),b=new Date(days[i]+'T00:00:00Z').getTime();
+  if(b-a===86400000){current++;longest=Math.max(longest,current);}else current=1;
+ }
+ return longest;
+}
 async function boot(){
- const {data:{session},error:se}=await db.auth.getSession();if(se){$('welcome').textContent='Sesi tidak dapat diperiksa: '+se.message;return;}if(!session){location.replace('./peserta.html?next=statistik.html');return;}
+ const {data:{session},error:se}=await db.auth.getSession();
+ if(se){$('welcome').textContent='Sesi tidak dapat diperiksa: '+se.message;return;}
+ if(!session){location.replace('./peserta.html?next=statistik.html');return;}
  const user=session.user;
- const [profile,modules,progress,attempts,fitness,practice]=await Promise.all([
+ const [profile,practiceRes,attemptRes,categoryRes]=await Promise.all([
   db.from('users').select('full_name,role,is_active').eq('id',user.id).single(),
-  db.from('study_modules').select('id,title').eq('track_id','BINTARA').eq('is_published',true),
-  db.from('user_module_progress').select('module_id,status,completed_at').eq('user_id',user.id),
-  db.from('simulation_attempts').select('id,simulation_id,status,total_score,submitted_at,created_at').eq('user_id',user.id).eq('track_id','BINTARA').order('created_at',{ascending:false}).limit(30),
-  db.from('physical_fitness_logs').select('id,test_date,run_distance_m,pull_up_count,sit_up_count,push_up_count,shuttle_run_seconds').eq('user_id',user.id).eq('track_id','BINTARA').order('test_date',{ascending:false}).limit(20),
-   db.from('user_question_practice').select('is_correct,practiced_at').eq('user_id',user.id).order('practiced_at',{ascending:false}).limit(1000)
+  db.from('practice_sessions').select('id,category_id,material_key,material_title,question_ids,session_kind,status,score,correct_count,wrong_count,unanswered_count,started_at,completed_at,last_activity_at').eq('user_id',user.id).order('completed_at',{ascending:false}),
+  db.from('simulation_attempts').select('id,simulation_id,status,total_score,started_at,submitted_at,graded_at').eq('user_id',user.id).eq('track_id','BINTARA').order('graded_at',{ascending:false}),
+  db.from('learning_categories').select('id,name').eq('track_id','BINTARA')
  ]);
- const error=[profile,modules,progress,attempts,fitness,practice].find(x=>x.error);if(error){$('welcome').textContent='Data belum dapat dimuat: '+error.error.message;return;}
+ const err=[profile,practiceRes,attemptRes,categoryRes].find(x=>x.error);
+ if(err){$('welcome').textContent='Data statistik belum dapat dimuat: '+err.error.message;return;}
  const p=profile.data;if(!p||p.role!=='peserta'||!p.is_active){$('welcome').textContent='Akun peserta tidak aktif.';return;}
- $('welcome').textContent=(p.full_name||user.email)+' · Bintara PTU/SPKT';
- const practiceRows=practice.data||[];const practiceScored=practiceRows.filter(x=>typeof x.is_correct==='boolean');const practiceCorrect=practiceScored.filter(x=>x.is_correct).length;$('practiceCount').textContent=practiceRows.length;$('practiceAccuracy').textContent=practiceScored.length?Math.round(practiceCorrect/practiceScored.length*100)+'%':'—';$('practiceDetail').textContent=practiceScored.length?practiceCorrect+' benar dari '+practiceScored.length+' jawaban terakhir':'Belum ada jawaban latihan tersimpan.';
-  const done=(progress.data||[]).filter(x=>x.status==='completed'&&(modules.data||[]).some(m=>m.id===x.module_id)).length;
- const total=(modules.data||[]).length,pct=total?Math.round(done/total*100):0;
- $('doneModules').textContent=done;$('totalModules').textContent='Dari '+total+' modul terbit';$('attemptCount').textContent=(attempts.data||[]).length;$('fitnessCount').textContent=(fitness.data||[]).length;
- const scores=(attempts.data||[]).filter(x=>x.status==='graded'&&x.total_score!==null).map(x=>Number(x.total_score)).filter(Number.isFinite);
- $('averageScore').textContent=scores.length?(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):'—';
- $('progressText').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('progressNote').textContent=done+' dari '+total+' materi telah ditandai selesai.';
- const simulationIds=[...new Set((attempts.data||[]).map(x=>x.simulation_id))];
- const names={};
- if(simulationIds.length){const {data,error}=await db.from('chained_simulations').select('id,title').in('id',simulationIds);if(!error)(data||[]).forEach(s=>names[s.id]=s.title);}
- $('attemptList').innerHTML=(attempts.data||[]).length?(attempts.data||[]).map(a=>'<div class="item"><div><b>'+esc(names[a.simulation_id]||'Simulasi BINTARA SMART')+'</b><small>'+esc(a.submitted_at?new Date(a.submitted_at).toLocaleString('id-ID'):'Belum dikirim')+' · '+esc(a.status)+'</small></div><span class="score">'+(a.total_score===null?'—':Number(a.total_score).toFixed(1))+'</span></div>').join(''):'<div class="empty">Belum ada percobaan simulasi. Mulai dari menu Tryout.</div>';
- $('fitnessList').innerHTML=(fitness.data||[]).length?(fitness.data||[]).map(x=>'<div class="item"><div><b>'+esc(x.test_date)+'</b><small>Lari '+esc(x.run_distance_m??'—')+' m · Pull-up '+esc(x.pull_up_count??'—')+' · Push-up '+esc(x.push_up_count??'—')+'</small></div><span class="tag">'+(x.shuttle_run_seconds===null?'Catatan fisik':esc(x.shuttle_run_seconds)+' dtk')+'</span></div>').join(''):'<div class="empty">Belum ada catatan latihan fisik.</div>';
+ $('welcome').textContent=(p.full_name||user.email)+' · Bintara PTU/SPKT · 30 hari terakhir';
+ const allPractice=practiceRes.data||[],allAttempts=attemptRes.data||[];
+ const anyActivity=allPractice.length>0||allAttempts.length>0;
+ if(!anyActivity){$('statsContent').innerHTML='';return;}
+ const completedPractice=allPractice.filter(s=>s.status==='completed'&&s.session_kind==='regular'&&s.completed_at);
+ const completedCat=allAttempts.filter(a=>a.status==='graded'&&a.graded_at);
+ const activePractice=allPractice.some(s=>s.status==='in_progress');
+ const activeCat=allAttempts.some(a=>a.status==='in_progress');
+ const practice30=completedPractice.filter(s=>new Date(s.completed_at).getTime()>=cutoff);
+ const cat30=completedCat.filter(a=>new Date(a.graded_at).getTime()>=cutoff);
+ const latestPractice=latestBy(practice30,s=>s.material_key,s=>s.completed_at);
+ const latestCat=latestBy(cat30,a=>a.simulation_id,a=>a.graded_at);
+ $('practiceMetrics').innerHTML=metricRows(summarize(latestPractice));
+ $('catMetrics').innerHTML=metricRows(summarize(latestCat));
+
+ const categoryNames=new Map((categoryRes.data||[]).map(c=>[c.id,c.name]));
+ const practiceIds=practice30.map(s=>s.id),catIds=cat30.map(a=>a.id);
+ const practiceQuestionIds=[...new Set(practice30.flatMap(s=>s.question_ids||[]))];
+ const [practiceAnswers,steps]=await Promise.all([
+  practiceIds.length?db.from('user_question_practice').select('session_id,question_id,is_correct').in('session_id',practiceIds):Promise.resolve({data:[],error:null}),
+  cat30.length?db.from('chained_simulation_steps').select('simulation_id,question_ids').in('simulation_id',[...new Set(cat30.map(a=>a.simulation_id))]):Promise.resolve({data:[],error:null})
+ ]);
+ if(practiceAnswers.error||steps.error){$('welcome').textContent='Statistik kategori belum dapat dimuat.';return;}
+ const catQuestionIds=[...new Set((steps.data||[]).flatMap(s=>s.question_ids||[]))];
+ const allQuestionIds=[...new Set([...practiceQuestionIds,...catQuestionIds])];
+ const [questionMeta,catAnswers]=await Promise.all([
+  allQuestionIds.length?db.from('questions').select('id,category_id').in('id',allQuestionIds):Promise.resolve({data:[],error:null}),
+  catIds.length?db.from('simulation_answers').select('attempt_id,question_id,is_correct').in('attempt_id',catIds):Promise.resolve({data:[],error:null})
+ ]);
+ if(questionMeta.error||catAnswers.error){$('welcome').textContent='Pemetaan kategori belum dapat dimuat.';return;}
+ const qCategory=new Map((questionMeta.data||[]).map(q=>[q.id,bucketForCategory(categoryNames.get(q.category_id))]));
+ const pAnswerMap=new Map((practiceAnswers.data||[]).map(a=>[a.session_id+'|'+a.question_id,a.is_correct===true]));
+ const catAnswerMap=new Map((catAnswers.data||[]).map(a=>[a.attempt_id+'|'+a.question_id,a.is_correct===true]));
+ const categoryRows={academic:[],psychology:[],physical:[],health:[]};
+ for(const s of practice30){
+  const groups=new Map();
+  for(const qid of s.question_ids||[]){const bucket=qCategory.get(qid)||'academic';if(!groups.has(bucket))groups.set(bucket,[]);groups.get(bucket).push(qid);}
+  for(const [bucket,qids] of groups){
+   const correct=qids.filter(qid=>pAnswerMap.get(s.id+'|'+qid)===true).length;
+   categoryRows[bucket].push({key:'practice|'+s.material_key+'|'+bucket,date:s.completed_at,score:correct/qids.length*100});
+  }
+ }
+ const stepsBySim=new Map();
+ (steps.data||[]).forEach(st=>{if(!stepsBySim.has(st.simulation_id))stepsBySim.set(st.simulation_id,[]);stepsBySim.get(st.simulation_id).push(...(st.question_ids||[]));});
+ for(const a of cat30){
+  const qids=[...new Set(stepsBySim.get(a.simulation_id)||[])],groups=new Map();
+  for(const qid of qids){const bucket=qCategory.get(qid)||'academic';if(!groups.has(bucket))groups.set(bucket,[]);groups.get(bucket).push(qid);}
+  for(const [bucket,ids] of groups){
+   const correct=ids.filter(qid=>catAnswerMap.get(a.id+'|'+qid)===true).length;
+   categoryRows[bucket].push({key:'cat|'+a.simulation_id+'|'+bucket,date:a.graded_at,score:correct/ids.length*100});
+  }
+ }
+ const categoryTargets={academic:'academicMetrics',psychology:'psychologyMetrics',physical:'physicalMetrics',health:'healthMetrics'};
+ for(const [bucket,target] of Object.entries(categoryTargets)){
+  const latest=latestBy(categoryRows[bucket],r=>r.key,r=>r.date);
+  $(target).innerHTML=metricRows(summarize(latest));
+ }
+
+ const completedAny=completedPractice.length>0||completedCat.length>0;
+ if(completedAny){
+  const uniqueMaterials=new Set([
+   ...completedPractice.map(s=>'practice|'+s.material_key),
+   ...completedCat.map(a=>'cat|'+a.simulation_id)
+  ]);
+  const has90=completedPractice.some(s=>Number(s.score)>=90)||completedCat.some(a=>Number(a.total_score)>=90);
+  const dates=[
+   ...completedPractice.map(s=>new Date(s.completed_at).toISOString().slice(0,10)),
+   ...completedCat.map(a=>new Date(a.graded_at).toISOString().slice(0,10))
+  ];
+  const streak=longestStreak(dates);
+  const mastered=allPractice.some(s=>s.status==='completed'&&s.session_kind==='wrong_repeat'&&Number(s.wrong_count)===0&&Number(s.unanswered_count)===0);
+  const achievements=[
+   {name:'10 Materi Selesai',condition:'Menyelesaikan 10 materi latihan yang berbeda.',earned:uniqueMaterials.size>=10},
+   {name:'Nilai Unggul',condition:'Mendapat nilai minimal 90 pada satu hasil latihan.',earned:has90},
+   {name:'Konsisten 7 Hari',condition:'Menyelesaikan latihan pada 7 hari berturut-turut.',earned:streak>=7},
+   {name:'Menguasai Soal Salah',condition:'Menjawab benar seluruh soal dalam satu sesi Latihan Ulang Soal Salah.',earned:mastered}
+  ];
+  $('achievementSection').classList.remove('hidden');
+  $('achievementList').innerHTML=achievements.map(a=>'<div class="achievement-item"><div><b>'+esc(a.name)+'</b><small>'+esc(a.condition)+'</small></div><span class="achievement-status '+(a.earned?'earned':'')+'">'+(a.earned?'Diperoleh':'Belum diperoleh')+'</span></div>').join('');
+ }else{
+  $('achievementSection').classList.add('hidden');
+ }
 }
 boot();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-</script><script src="./bottom-nav.js"></script></body></html>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script><script src="./bottom-nav.js"></script></body></html>
