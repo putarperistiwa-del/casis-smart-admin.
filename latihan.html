@@ -99,6 +99,13 @@ function refreshSubcategories(){
  $('subcategory').innerHTML='<option value="">Semua subkategori</option>'+values.map(v=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(v.replaceAll('_',' '))+'</option>').join('');
  refreshPool();
 }
+function categoryGroupLabel(categoryId){
+ const name=String(categoryNameById.get(categoryId)||'').toLowerCase();
+ if(name.includes('psikologi')||name.includes('kecermatan')||name.includes('konsentrasi'))return 'Tes Psikologi';
+ if(name.includes('jasmani')||name.includes('kesamaptaan'))return 'Tes Jasmani';
+ if(name.includes('kesehatan'))return 'Tes Kesehatan';
+ return 'Tes Akademik';
+}
 function wibStart(){const now=new Date(),wib=new Date(now.getTime()+7*3600000);return new Date(Date.UTC(wib.getUTCFullYear(),wib.getUTCMonth(),wib.getUTCDate())-7*3600000);}
 function wibEnd(){return new Date(wibStart().getTime()+24*3600000);}
 async function boot(){
@@ -142,9 +149,9 @@ async function loadSessions(){
  if(!activeSessionsCache.length)$('activeSessionsList').innerHTML='<div class="empty">Tidak ada latihan yang belum selesai.</div>';
  else{
   const groups=new Map();
-  activeSessionsCache.forEach(s=>{const key=s.category_id||'all';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(s);});
+  activeSessionsCache.forEach(s=>{const key=s.category_id?categoryGroupLabel(s.category_id):'Semua Kategori';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(s);});
   $('activeSessionsList').innerHTML=[...groups.entries()].map(([key,items])=>{
-   const label=key==='all'?'Semua Kategori':(categoryNameById.get(key)||'Kategori lainnya');
+   const label=key;
    return '<div><b>'+escapeHtml(label)+'</b>'+items.map(s=>{
     const total=s.question_ids.length,done=Math.min(answeredCounts.get(s.id)||0,total),pct=total?Math.round(done/total*100):0;
     return '<article class="item"><div><b>'+escapeHtml(s.material_title)+(s.session_kind==='wrong_repeat'?' · Ulang Soal Salah':'')+'</b><small>'+done+'/'+total+' soal · '+pct+'% · Aktivitas '+escapeHtml(new Date(s.last_activity_at).toLocaleString('id-ID'))+'</small></div><div><button type="button" data-resume="'+s.id+'">Lanjutkan</button> <button type="button" class="secondary" data-delete="'+s.id+'">Hapus</button></div></article>';
