@@ -129,11 +129,11 @@ Aplikasi dapat masuk uji terbatas setelah URL/Auth dikonfigurasi, skenario A–F
 
 ## Alur akses awal dan konfirmasi akun (pembaruan)
 - Membuka URL utama mengarahkan pengguna ke dashboard/beranda.
-- Halaman simulasi menyediakan login dan pendaftaran untuk pengguna yang belum masuk.
+- Halaman simulasi memeriksa sesi dan mengarahkan pengguna tanpa sesi ke peserta.html; login dan pendaftaran dikelola pada halaman peserta.
 - Pendaftaran menampilkan pesan keberhasilan dan instruksi membuka email untuk konfirmasi; pesan tidak langsung ditutup oleh perpindahan form.
 - Tautan konfirmasi diarahkan ke peserta.html?next=dashboard.html. Halaman peserta memastikan profil dibuat, lalu mengarahkan ke dashboard.
 - Setelah login, halaman simulasi memuat daftar paket sesuai area yang dipilih.
-- Service worker shell cache diperbarui ke v27 agar file baru tidak tertahan cache lama.
+- Service worker shell cache diperbarui ke v28 agar file baru tidak tertahan cache lama.
 
 
 ## UAT — Simulasi CAT (autosave dan pembahasan)
