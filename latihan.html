@@ -288,13 +288,24 @@ async function finishSession(){
  await loadSessions();
 }
 function renderReview(items){
- return '<h3 style="font-size:16px;margin-top:18px">Pembahasan Soal</h3>'+items.map((q,i)=>{
+ const groups=new Map();
+ items.forEach(q=>{
+  const name=q.subcategory||'Belum dikategorikan';
+  if(!groups.has(name))groups.set(name,{total:0,wrong:0});
+  const g=groups.get(name);g.total++;if(!q.is_correct)g.wrong++;
+ });
+ const analysis=[...groups.entries()].sort((a,b)=>b[1].wrong-a[1].wrong||b[1].total-a[1].total);
+ const score=Number(currentReview?.score||0);
+ const recommendation=score>=90?'Lanjutkan ke materi berikutnya.':score>=80?'Lanjutkan ke materi berikutnya atau ulangi materi ini.':score>=70?'Disarankan mengulang materi ini.':score>=60?'Fokus pada submateri dengan kesalahan terbanyak.':'Ulangi materi dari awal sebelum melanjutkan.';
+ const analysisHtml='<section class="card"><h3 style="font-size:16px;margin:0 0 8px">Analisis Kelemahan</h3>'+analysis.map(([name,g])=>'<div class="item"><div><b>'+escapeHtml(name)+'</b><small>'+(g.wrong===0?'Dikuasai':g.wrong+' salah dari '+g.total+' soal')+'</small></div><span class="score">'+(g.wrong===0?'Tuntas':g.wrong+' salah')+'</span></div>').join('')+'<p class="muted" style="font-size:12px;margin:12px 0 0"><b>Rekomendasi:</b> '+escapeHtml(recommendation)+'</p></section>';
+ const questionsHtml='<h3 style="font-size:16px;margin-top:18px">Pembahasan Soal</h3>'+items.map((q,i)=>{
   const opts=Array.isArray(q.options)?q.options:[],correctValue=String(q.correct_answer||'');
   const selectedValue=q.selected_answer===null?'Tidak dijawab':String(q.selected_answer??'');
   const correctLabel=opts.find(o=>String(o.value)===correctValue)?.label||correctValue;
   const selectedLabel=opts.find(o=>String(o.value)===selectedValue)?.label||selectedValue;
   return '<article class="tile" style="border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0"><b>Soal '+(i+1)+'</b><p>'+escapeHtml(q.prompt)+'</p><p>Jawaban kamu: <b>'+escapeHtml(selectedLabel)+'</b></p><p>Jawaban benar: <b>'+escapeHtml(correctLabel)+'</b></p><p class="'+(q.is_correct?'success':'error')+'">'+(q.is_correct?'Benar':(q.selected_answer===null?'Tidak dijawab':'Salah'))+'</p><p class="muted">'+escapeHtml(q.explanation||'Pembahasan belum tersedia.')+'</p></article>';
  }).join('');
+ return analysisHtml+questionsHtml;
 }
 async function openHistory(id){
  const {data:s,error}=await db.from('practice_sessions').select('*').eq('id',id).eq('status','completed').single();
