@@ -11,7 +11,7 @@ Dokumen ini adalah panduan pemeriksaan akhir untuk build web responsif/PWA BINTA
 - Supabase project aktif. Seluruh tabel yang diaudit memiliki RLS aktif.
 - Bank soal BINTARA: 25 soal aktif; seluruhnya memiliki format opsi valid, kunci jawaban privat, kategori, dan pembahasan. Sebanyak 40 soal lama yang formatnya rusak dinonaktifkan, bukan dihapus.
 - Komposisi soal aktif: 14 mudah, 9 sedang, 2 sulit. Filter kategori dan subkategori sudah diisi dengan kategori database yang sesuai.
-- Lima simulasi CAT BINTARA diterbitkan. Simulasi baru **Tryout Dasar Bintara PTU/SPKT — 10 Soal** berisi 10 soal, durasi 15 menit, paket Gratis.
+- Lima simulasi CAT BINTARA diterbitkan: **Tes Awal Bintara PTU/SPKT — 3 Soal** (5 menit), **Tryout Dasar Bintara PTU/SPKT — 10 Soal** (15 menit), Latihan Ujian Komputer (3 soal), Latihan Mental Ideologi (3 soal), dan Latihan Akademik CAT (6 soal). Semuanya berstatus Gratis. Tes Awal menggunakan tiga soal yang dapat diedit admin melalui Bank Soal.
 - Latihan Mandiri memakai RPC server untuk memeriksa jawaban dan kuota Gratis 30 jawaban per hari berdasarkan WIB.
 - Halaman Statistik menampilkan ringkasan jumlah soal latihan dan akurasi dari maksimal 1.000 jawaban terakhir, selain progres materi, simulasi, dan catatan fisik.
 - Permintaan lupa password hanya meminta email. Password baru dibuat setelah pengguna membuka tautan reset dari email.
@@ -82,7 +82,7 @@ Pemeriksaan SQL/RPC bukan pengganti uji browser dengan sesi pengguna sungguhan. 
 
 | ID | Langkah | Hasil yang diharapkan |
 |---|---|---|
-| D01 | Buka menu Tryout | Lima simulasi BINTARA yang diterbitkan tampil |
+| D01 | Buka menu Tryout | Lima simulasi BINTARA yang diterbitkan tampil |\n| D01a | Pilih Tes Awal Bintara PTU/SPKT — 3 Soal | Tiga soal tampil dan timer 5 menit berjalan |
 | D02 | Pilih Tryout Dasar Bintara PTU/SPKT — 10 Soal | Sepuluh soal tampil dan timer 15 menit berjalan |
 | D03 | Jawab sebagian soal lalu kirim | Nilai dihitung server; soal kosong dihitung tidak dijawab |
 | D04 | Biarkan waktu habis | Sistem mengirim jawaban otomatis saat timer mencapai nol |
